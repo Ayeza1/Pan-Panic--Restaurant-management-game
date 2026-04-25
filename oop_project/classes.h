@@ -3,6 +3,7 @@
 using namespace std;
 
 class Game {
+	Restaurant* restaurant;
 	float timeLeft;
 	int level;
 public:
@@ -13,20 +14,23 @@ public:
 };
 
 class Restaurant {
-	Customer customer;
-	Station stations[];
+	Customer* customer;
+	int level;
+	Station stations[5];
 public:
-	void addCustomer();
+	Restaurant(int level);
+	void addCustomer(Customer customer);
 	bool serveCustomer();
 	Station getStation();
 };
 
 class Customer {
+public:
 	string name;
 	float patience;
 	Order order;
 	int orderID;
-public:
+	Customer();
 	void arrival();
 	void update();
 	void patienceDisplay();
@@ -38,6 +42,7 @@ class Order {
 	bool status;
 	int orderID;
 public:
+	Order(int id);
 	void addItem();
 	void removeItem();
 	bool isComplete();
