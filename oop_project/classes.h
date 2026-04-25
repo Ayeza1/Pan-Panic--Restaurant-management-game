@@ -14,7 +14,7 @@ public:
 };
 
 class Restaurant {
-	Customer* customers[5];//max 5 customers
+	Customer* customers;
 	Station stations[4];//4 fixed stations 
 	int level;
 public:
@@ -39,10 +39,12 @@ public:
 
 class Order {
 	MenuItem* items[3];//max 3 items in an order
+	bool* cooked;
+	int numItems;
 	bool status;
 	int orderID;
 public:
-	Order(int id);//orderId= customer number in array
+	Order(int id);//orderId = customer number in array
 	void addItem(MenuItem* i);
 	void removeItem();
 	bool Complete();
@@ -68,7 +70,7 @@ public:
 };
 
 class MenuBook {
-	MenuItem* menu[10];
+	MenuItem* menu;
 	int count;
 public:
 	MenuBook(int size);
