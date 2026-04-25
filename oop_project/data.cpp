@@ -1,4 +1,4 @@
-#include "header.h"
+#include "classes.h"
 #include<iostream>
 using namespace std;
 
@@ -9,6 +9,7 @@ Food burger("Burger", 250, 10, false);
 Food fries("Fries", 150, 5, false);
 Drinks cola("Cola", 100, 5, false);
 MenuBook list(3);
+
 int main()
 {
 	burger.addIngredients(&burgerIng);
@@ -18,4 +19,3 @@ int main()
 	list.addItems(&fries);
 	list.addItems(&cola);
 }
-

@@ -72,4 +72,31 @@ void Restaurant::addCustomer(Customer customer)
 	Order order(customer.orderID);
 }
 
+Order::Order(int id) {
+	orderID = id;
+	numItems = 0;
+	status = false;
+	for (int i = 0; i < numItems; i++) {
+		items[i] = nullptr;
+		cooked[i] = false;
+	}
+}
+
+void Order::addItem(MenuItem* i) {
+	if (numItems < 3) {
+		items[numItems] = i;
+		cooked[numItems] = false;
+		numItems++;
+	}
+}
+
+bool Order::Complete() {
+	if (numItems == 0)
+		return false;
+	for (int i = 0; i < numItems; i++) {
+		if (cooked[i] == false)
+			return false;
+	}
+	return true;
+}
 
