@@ -14,9 +14,9 @@ public:
 };
 
 class Restaurant {
-	Customer* customer;
+	Customer* customers[5];//max 5 customers
+	Station stations[4];//4 fixed stations 
 	int level;
-	Station stations[5];
 public:
 	Restaurant(int level);
 	void addCustomer(Customer customer);
@@ -38,14 +38,14 @@ public:
 };
 
 class Order {
-	MenuItem items;
+	MenuItem* items[3];//max 3 items in an order
 	bool status;
 	int orderID;
 public:
-	Order(int id);
-	void addItem();
+	Order(int id);//orderId= customer number in array
+	void addItem(MenuItem* i);
 	void removeItem();
-	bool isComplete();
+	bool Complete();
 	void findItem();
 	void display();
 	bool match();
@@ -54,6 +54,8 @@ public:
 class MenuItem {
 	string name;
 	float price;
+	int stationid;// identifies which station the food goes to
+
 	float cookingTime;
 	bool ready;
 	string* ingredients;
@@ -66,7 +68,7 @@ public:
 };
 
 class MenuBook {
-	MenuItem* menu;
+	MenuItem* menu[10];
 	int count;
 public:
 	MenuBook(int size);
@@ -103,6 +105,6 @@ class Station {
 public:
 	void startCooking();
 	void update();
-	bool isReady();
-	bool isBurned();
+	bool Ready();
+	bool Burned();
 };
