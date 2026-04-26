@@ -2,56 +2,7 @@
 #include<iostream>
 using namespace std;
 
-class Game {
-	Restaurant* restaurant;
-	float timeLeft;
-	int level;
-public:
-	void run();
-	void arrival();
-	void orderComplete();
-	void nextLevel();
-};
-
-class Restaurant {
-	Customer* customers;
-	Station stations[4];//4 fixed stations 
-	int level;
-public:
-	Restaurant(int level);
-	void addCustomer(Customer customer);
-	bool serveCustomer();
-	Station getStation();
-};
-
-class Customer {
-public:
-	string name;
-	float patience;
-	Order order;
-	int orderID;
-	Customer();
-	void arrival();
-	void update();
-	void patienceDisplay();
-	void orderComplete();
-};
-
-class Order {
-	MenuItem* items[3];//max 3 items in an order
-	bool* cooked;
-	int numItems;
-	bool status;
-	int orderID;
-public:
-	Order(int id);//orderId = customer number in array
-	void addItem(MenuItem* i);
-	void removeItem();
-	bool Complete();
-	void findItem();
-	void display();
-	bool match();
-};
+int level;// global 
 
 class MenuItem {
 	string name;
@@ -69,15 +20,6 @@ public:
 	void addIngredients(string arr[]);
 };
 
-class MenuBook {
-	MenuItem* menu;
-	int count;
-public:
-	MenuBook(int size);
-	void addItems(MenuItem* obj);
-	void displayItem();
-};
-
 class Food : public MenuItem {
 public:
 	Food(string name, float price, float cookingTime, bool ready);
@@ -92,6 +34,58 @@ public:
 	//float getCookTime();
 };
 
+class MenuBook {
+	MenuItem* menu;
+	int count;
+public:
+	MenuBook(int size);
+	void addItems(MenuItem* obj);
+	void displayItem();
+	~MenuBook();
+};
+
+class Order {
+	MenuItem* items[3];
+	bool cooked[3];
+	int numItems;
+	bool status;
+	int orderID;
+public:
+	Order(int id);//orderId = customer number in array
+	void addItem();
+	void removeItem();
+	bool Complete();
+	void findItem();
+	void display();
+	bool match();
+};
+
+class Station {
+	int stationid;
+	float cookTimer;// ready state and burntimer start
+	float burnTimer;// 
+	statelist state;
+public:
+	enum statelist = { IDLE, COOKING, COOKEED, BURNT };
+	void startCooking();
+	void update();
+	bool Ready();
+	bool Burned();
+};
+
+class Customer {
+public:
+	string name;
+	float patience;
+	Order order;
+	int orderID;
+	Customer();
+	void arrival();
+	void update();
+	void patienceDisplay();
+	void orderComplete();
+};
+
 class ScoreManager {
 	float totalEarnings;
 	int currentScore;
@@ -101,12 +95,38 @@ public:
 	int getTotalScore();
 };
 
-class Station {
-	bool state;
-	float cookTimer;
+class Restaurant {
+	Customer* customers;
+	Station stations[4];//4 fixed stations 
+	int level;
 public:
-	void startCooking();
-	void update();
-	bool Ready();
-	bool Burned();
+	Restaurant(int level);
+	void addCustomer(Customer customer);
+	//bool serveCustomer();cf 
+	Station getStation();
 };
+
+class Game {
+	Restaurant* restaurant;
+	MenuBook menulist;
+	Food burger;
+	Food fries;
+	Drinks cola;
+	float timeLeft;
+public:
+	Game();
+	void run();
+	void arrival();
+	void orderComplete();
+	void nextLevel();
+};
+
+
+
+
+
+
+
+
+
+
