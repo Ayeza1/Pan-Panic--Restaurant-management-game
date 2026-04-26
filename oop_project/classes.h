@@ -2,45 +2,55 @@
 #include<iostream>
 using namespace std;
 
-class Game {
-	Restaurant* restaurant;
-	float timeLeft;
-	int level;
-public:
-	void run();
-	void arrival();
-	void orderComplete();
-	void nextLevel();
+
+enum class SlotStates {
+	Idle, Occupied, Done
 };
 
-class Restaurant {
-	Customer* customers[5];//max 5 customers
-	Station stations[4];//4 fixed stations 
-	int level;
-public:
-	Restaurant(int level);
-	void addCustomer(Customer customer);
-	bool serveCustomer();
-	Station getStation();
-};
-
-class Customer {
-public:
+class MenuItem {
 	string name;
-	float patience;
-	Order order;
-	int orderID;
-	Customer();
-	void arrival();
-	void update();
-	void patienceDisplay();
-	void orderComplete();
+	float price;
+	bool ready;
+	string* ingredients;
+public:
+	int stationid;// identifies which station the food goes to
+	float cookingTime;
+	MenuItem(string name = " ", float price = 0.0, float cookingTime = 0.0, bool ready = false, int id = 0);
+	string getName();
+	float getPrice();
+	float cookTime();
+	void addIngredients(string arr[]);
+};
+
+class Food : public MenuItem {
+public:
+	Food(string name, float price, float cookingTime, bool ready, int id);
+	//float getPrice();
+	//float getCookTime();
+};
+
+class Drinks : public MenuItem {
+public:
+	Drinks(string name, float price, float cookingTime, bool ready, int id);
+	//float getPrice();
+	//float getCookTime();
+};
+
+class MenuBook {
+	MenuItem* menu;
+	int count;
+public:
+	MenuBook(int size);
+	void addItems(MenuItem* obj);
+	void displayItem();
 };
 
 class Order {
 	MenuItem* items[3];//max 3 items in an order
 	bool status;
 	int orderID;
+	int numItems;
+	bool cooked[3];
 public:
 	Order(int id);//orderId= customer number in array
 	void addItem(MenuItem* i);
@@ -51,43 +61,53 @@ public:
 	bool match();
 };
 
-class MenuItem {
+class Station {
+	SlotStates* states;//during construction size is decided states:isle, cooking, burnt
+	float* cookTimer;
+	int slots; //total number of slots of the station
+	//add a burn timer which starts after the cooktimer is over and order hasnt been delivered
+public:
+	Station(int id);
+	int id;
+	int freeSlot();
+	void startCooking(MenuItem item); //once id matches, graphics, loop through all states, find first ready and turn it false, starts corresponding timer
+	void update();
+	bool Ready(); //loop thorugh all states and if cooktimer is complete for one, change the mennuItem of the same id to ready
+	bool Burned();//loop thorugh all states and if burntimer is complete for one, change the mennuItem of the same id to burnt
+};
+
+class Customer {
+public:
 	string name;
-	float price;
-	int stationid;// identifies which station the food goes to
-
-	float cookingTime;
-	bool ready;
-	string* ingredients;
-public:
-	MenuItem(string name = " ", float price = 0.0, float cookingTime = 0.0, bool ready = false);
-	string getName();
-	float getPrice();
-	float cookTime();
-	void addIngredients(string arr[]);
+	float patience;
+	Order* order;
+	int orderID;
+	Customer();
+	void arrival();
+	void update();
+	void patienceDisplay();
+	bool orderComplete();
 };
 
-class MenuBook {
-	MenuItem* menu[10];
-	int count;
+class Restaurant {
+	Customer* customer;
+	Station stations[4];  //4 fixed stations 
+	int level;
 public:
-	MenuBook(int size);
-	void addItems(MenuItem* obj);
-	void displayItem();
+	Restaurant(int level);
+	void addCustomer(Customer customer);
+	//bool serveCustomer(Customer customer);  repetitve?since we already have orderComplete() in Customer
+	Station* getStation(MenuItem item);//matches station id to menutem id for each menuitem in order
 };
 
-class Food : public MenuItem {
+class Game {
+	Restaurant* restaurant;
+	float timeLeft;
 public:
-	Food(string name, float price, float cookingTime, bool ready);
-	//float getPrice();
-	//float getCookTime();
-};
-
-class Drinks : public MenuItem {
-public:
-	Drinks(string name, float price, float cookingTime, bool ready);
-	//float getPrice();
-	//float getCookTime();
+	void run();
+	//void arrival();
+	void orderComplete();
+	void nextLevel();
 };
 
 class ScoreManager {
@@ -99,12 +119,4 @@ public:
 	int getTotalScore();
 };
 
-class Station {
-	bool state;
-	float cookTimer;
-public:
-	void startCooking();
-	void update();
-	bool Ready();
-	bool Burned();
-};
+
