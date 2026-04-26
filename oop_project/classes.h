@@ -2,7 +2,7 @@
 #include<iostream>
 using namespace std;
 
-
+int level = 1; //global
 enum class SlotStates {
 	Idle, Occupied, Done
 };
@@ -42,7 +42,9 @@ class MenuBook {
 public:
 	MenuBook(int size);
 	void addItems(MenuItem* obj);
+	MenuItem* getitem();
 	void displayItem();
+	~MenuBook();
 };
 
 class Order {
@@ -52,8 +54,8 @@ class Order {
 	int numItems;
 	bool cooked[3];
 public:
-	Order(int id);//orderId= customer number in array
-	void addItem(MenuItem* i);
+	Order();
+	void generateOrder(int id, MenuBook& m); //orderId=cusotmer number in array
 	void removeItem();
 	bool Complete();
 	void findItem();
@@ -64,6 +66,7 @@ public:
 class Station {
 	SlotStates* states;//during construction size is decided states:isle, cooking, burnt
 	float* cookTimer;
+	float burnTimer;
 	int slots; //total number of slots of the station
 	//add a burn timer which starts after the cooktimer is over and order hasnt been delivered
 public:
@@ -93,6 +96,7 @@ class Restaurant {
 	Customer* customer;
 	Station stations[4];  //4 fixed stations 
 	int level;
+	int custCount;
 public:
 	Restaurant(int level);
 	void addCustomer(Customer customer);
@@ -102,10 +106,15 @@ public:
 
 class Game {
 	Restaurant* restaurant;
+	MenuBook menulist;
+	Food burger;
+	Food fries;
+	Drinks cola;
 	float timeLeft;
 public:
+	Game();
 	void run();
-	//void arrival();
+	void arrival();
 	void orderComplete();
 	void nextLevel();
 };

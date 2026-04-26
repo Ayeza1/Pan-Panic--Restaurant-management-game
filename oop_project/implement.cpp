@@ -12,30 +12,30 @@ Restaurant::Restaurant(int level) : level(level)
 	stations[3] = Station(4);
 	if (level == 1)
 	{
-		customer = new Customer[3];
+		customers = new Customer[3];
 		for (int i = 0; i < 3; i++)
 		{
-			customer[i].patience = 20;
-			customer[i].orderID = i;
+			customers[i].patience = 20;
+			customers[i].orderID = i;
 		}
 		//order array size is fixed per level
 	}
 	else if (level == 2)
 	{
-		customer = new Customer[7];
+		customers = new Customer[7];
 		for (int i = 0; i < 7; i++)
 		{
-			customer[i].patience = 15;
-			customer[i].orderID = i;
+			customers[i].patience = 15;
+			customers[i].orderID = i;
 		}
 	}
 	else if (level == 3)
 	{
-		customer = new Customer[12];
+		customers = new Customer[12];
 		for (int i = 0; i < 12; i++)
 		{
-			customer[i].patience = 10;
-			customer[i].orderID = i;
+			customers[i].patience = 10;
+			customers[i].orderID = i;
 		}
 	}
 }
@@ -75,18 +75,20 @@ float MenuItem::cookTime()
 }
 void Customer::arrival()
 {
+
 	//graphics of customer entering screen and reaching the correct position for order to be generated
 }
-void Restaurant::addCustomer(Customer customer)
+void Restaurant::addCustomer(Customer customer, MenuBook& m)
 {
 	customer.arrival();
 	int i = rand() % 12;
 	customer.name = names[i];  //add srand in main
-	Order order(customer.orderID);
+	Order o;
+	o.generateOrder(customer.orderID, m);
 }
 
-Order::Order(int id) {
-	orderID = id;
+Order::Order() {
+	orderID = 0;
 	numItems = 0;
 	status = false;
 	for (int i = 0; i < numItems; i++) {
@@ -165,3 +167,20 @@ void Station::startCooking(MenuItem item)
 
 
 
+Game::Game():menulist(3), burger("Burger", 250, 10, false), fries("Fries", 150, 5, false), cola("Cola", 100, 5, false) {
+	string burgerIng = { "Bun", "Patty" };
+	string friesIng = { "Fries, Salt" };
+	string colaIng = { "Cola", "Ice" };
+	burger.addIngredients(&burgerIng);
+	fries.addIngredients(&friesIng);
+	cola.addIngredients(&colaIng);
+	menulist.addItems(&burger);
+	menulist.addItems(&fries);
+	menulist.addItems(&cola);
+
+}
+
+MenuItem* MenuBook::getitem() {
+	int num = (rand() % count) + 1;
+	return &menu[num];
+}
