@@ -1,6 +1,7 @@
 #include "classes.h"
 
 string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saaria", "Ruhaan", "Haseeb", "Ashar", "Iqbal", "Usman" };
+int level;
 MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
@@ -39,7 +40,8 @@ Restaurant::Restaurant(int level) : level(level)
 		}
 	}
 }
-Customer::Customer() { order = new Order(orderID); }
+
+Customer::Customer() {}
 Station::Station(int id = 0) : id(id)
 {
 	if (id == 1)
@@ -97,14 +99,19 @@ Order::Order() {
 	}
 }
 
-void Order::addItem(MenuItem* i) {
-	
-	if (numItems < 3) {
-		items[numItems] = i;
-		cooked[numItems] = false;
-		numItems++;
+void Order::generateOrder(int id, MenuBook& m) {//randomly generate an item from the menubook and add it to the items array
+	orderID = id;
+	numItems = (rand() % level) + 1; 
+	status = false;
+	for (int i = 0; i < 3; i++) {
+		items[i] = nullptr;
+		cooked[i] = false;
+	}
+	for (int i = 0; i < numItems; i++) {
+		items[i] = m.getitem();  
 	}
 }
+	
 
 bool Order::Complete() {
 	if (numItems == 0)
@@ -164,10 +171,7 @@ void Station::startCooking(MenuItem item)
 	}
 }
 
-
-
-
-Game::Game():menulist(3), burger("Burger", 250, 10, false), fries("Fries", 150, 5, false), cola("Cola", 100, 5, false) {
+Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 150, 5, false, 2), cola("Cola", 100, 5, false, 3) {
 	string burgerIng = { "Bun", "Patty" };
 	string friesIng = { "Fries, Salt" };
 	string colaIng = { "Cola", "Ice" };

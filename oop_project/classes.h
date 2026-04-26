@@ -93,13 +93,13 @@ public:
 };
 
 class Restaurant {
-	Customer* customer;
+	Customer* customers;
 	Station stations[4];  //4 fixed stations 
 	int level;
 	int custCount;
 public:
 	Restaurant(int level);
-	void addCustomer(Customer customer);
+	void addCustomer(Customer customer, MenuBook& m);
 	//bool serveCustomer(Customer customer);  repetitve?since we already have orderComplete() in Customer
 	Station* getStation(MenuItem item);//matches station id to menutem id for each menuitem in order
 };
