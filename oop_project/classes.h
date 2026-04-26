@@ -2,7 +2,7 @@
 #include<iostream>
 using namespace std;
 
-int level;// global 
+int level=1;// global 
 
 class MenuItem {
 	string name;
@@ -40,6 +40,7 @@ class MenuBook {
 public:
 	MenuBook(int size);
 	void addItems(MenuItem* obj);
+	MenuItem* getitem();
 	void displayItem();
 	~MenuBook();
 };
@@ -51,8 +52,8 @@ class Order {
 	bool status;
 	int orderID;
 public:
-	Order(int id);//orderId = customer number in array
-	void addItem();
+	Order();
+	void generateOrder(int id, MenuBook& m);//orderId = customer number in array
 	void removeItem();
 	bool Complete();
 	void findItem();
@@ -61,13 +62,12 @@ public:
 };
 
 class Station {
-	int stationid;
-	float cookTimer;// ready state and burntimer start
+	float *cookTimer;// ready state and burntimer start
 	float burnTimer;// 
-	statelist state;
 public:
-	enum statelist = { IDLE, COOKING, COOKEED, BURNT };
-	void startCooking();
+	int id;
+
+	void startCooking(MenuItem item);
 	void update();
 	bool Ready();
 	bool Burned();
@@ -77,13 +77,13 @@ class Customer {
 public:
 	string name;
 	float patience;
-	Order order;
+	Order *order;
 	int orderID;
 	Customer();
 	void arrival();
 	void update();
 	void patienceDisplay();
-	void orderComplete();
+	bool orderComplete();
 };
 
 class ScoreManager {
@@ -98,12 +98,13 @@ public:
 class Restaurant {
 	Customer* customers;
 	Station stations[4];//4 fixed stations 
+	int custCount;//
 	int level;
 public:
 	Restaurant(int level);
-	void addCustomer(Customer customer);
-	//bool serveCustomer();cf 
-	Station getStation();
+	void addCustomer(Customer customer, MenuBook &m);
+	//bool serveCustomer();
+	Station* getStation(MenuItem item);
 };
 
 class Game {

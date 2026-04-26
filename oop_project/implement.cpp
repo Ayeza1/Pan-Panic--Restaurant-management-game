@@ -9,33 +9,34 @@ Restaurant::Restaurant(int level) : level(level)
 {
 	if (level == 1)
 	{
-		customer = new Customer[3];
+		customers = new Customer[3];
 		for (int i = 0; i < 3; i++)
 		{
-			customer[i].patience = 20;
-			customer[i].orderID = i;
+			customers[i].patience = 20;
+			customers[i].orderID = i;
 		}
 	}
 	else if (level == 2)
 	{
-		customer = new Customer[7];
+		customers = new Customer[7];
 		for (int i = 0; i < 7; i++)
 		{
-			customer[i].patience = 15;
-			customer[i].orderID = i;
+			customers[i].patience = 15;
+			customers[i].orderID = i;
 		}
 	}
 	else if (level == 3)
 	{
-		customer = new Customer[12];
+		customers = new Customer[12];
 		for (int i = 0; i < 12; i++)
 		{
-			customer[i].patience = 10;
-			customer[i].orderID = i;
+			customers[i].patience = 10;
+			customers[i].orderID = i;
 		}
 	}
 }
-Customer::Customer() {}
+Customer::Customer() {
+}
 MenuBook::MenuBook(int size)
 {
 	menu = new MenuItem[size];
@@ -43,7 +44,7 @@ MenuBook::MenuBook(int size)
 }
 void MenuBook::addItems(MenuItem* obj)
 {
-	menu[count++] = obj;
+	menu[count++] = *obj;
 }
 void MenuItem::addIngredients(string arr[])
 {
@@ -66,17 +67,18 @@ void Customer::arrival()
 
 	//graphics of customer entering screen and reaching the correct position for order to be generated
 }
-void Restaurant::addCustomer(Customer customer)
+void Restaurant::addCustomer(Customer customer, MenuBook& m)
 {
 	customer.arrival();
 	int i = rand() % 12;
 	customer.name = names[i];  //add srand in main
-	Order order(customer.orderID);
+	Order o;
+	o.generateOrder(customer.orderID, m);
 }
 
-Order::Order(int id) {
-	orderID = id;
-	numItems = (rand()%level+2)+1;
+Order::Order() {
+	orderID = 0;
+	numItems = 0;
 	status = false;
 	for (int i = 0; i < numItems; i++) {
 		items[i] = nullptr;
@@ -84,10 +86,18 @@ Order::Order(int id) {
 	}
 }
 
-void Order::addItem() {//randomly generate an item from the menubook and add it to the items array
-	for (int i = 0; i < numItems; i++) {
-		for()
+void Order::generateOrder(int id, MenuBook& m) {//randomly generate an item from the menubook and add it to the items array
+	orderID = id;
+	numItems = (rand() % level) + 1; 
+	status = false;
+	for (int i = 0; i < 3; i++) {
+		items[i] = nullptr;
+		cooked[i] = false;
 	}
+	for (int i = 0; i < numItems; i++) {
+		items[i] = m.getitem();  
+	}
+}
 	
 }
 
@@ -101,14 +111,10 @@ bool Order::Complete() {
 	return true;
 }
 
-Game::Game() {
-	MenuBook menulist(3);
+Game::Game():menulist(3), burger("Burger", 250, 10, false), fries("Fries", 150, 5, false), cola("Cola", 100, 5, false) {
 	string burgerIng = { "Bun", "Patty" };
 	string friesIng = { "Fries, Salt" };
 	string colaIng = { "Cola", "Ice" };
-	Food burger("Burger", 250, 10, false);
-	Food fries("Fries", 150, 5, false);
-	Drinks cola("Cola", 100, 5, false);
 	burger.addIngredients(&burgerIng);
 	fries.addIngredients(&friesIng);
 	cola.addIngredients(&colaIng);
@@ -116,4 +122,9 @@ Game::Game() {
 	menulist.addItems(&fries);
 	menulist.addItems(&cola);
 
+}
+
+MenuItem* MenuBook::getitem() {
+	int num = (rand() % count) + 1;
+	return &menu[num];
 }
