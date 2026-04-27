@@ -86,8 +86,9 @@ void Restaurant::addCustomer(Customer customer, MenuBook& m)
 	customer.arrival();
 	int i = rand() % 12;
 	customer.setName(names[i]);  //add srand in main
-	customer.order=new Order();
-	customer.order.generateOrder(customer.getOrderId(), m);
+	Order* o = new Order;
+	customer.setOrder(*o);
+	customer.getOrder()->generateOrder(customer.getOrderId(), m);
 }
 
 Order::Order() {
@@ -167,7 +168,7 @@ void Station::startCooking(MenuItem* item)
 	if (slot != -1)
 	{
 		states[slot] = SlotStates::Occupied;
-		cookTimer[slot] = item.getCookingTime();
+		cookTimer[slot] = item->getCookingTime();
 		itemtomake[slot]=item;
 	}
 }
@@ -200,8 +201,8 @@ string* MenuItem::getIngredients() { return ingredients; }
 int MenuItem::getStationId() { return stationid; }
 int MenuBook::getSize() { return size; }
 int MenuBook::getCount() { return count; }
-MenuItem* MenuBook::getMenu() { return menu; }
-MenuItem* Order::getItems() { return items; }
+MenuItem* MenuBook::getMenu() { return *menu; }
+MenuItem* Order::getItems() { return *items; }
 bool Order::getStatus() { return status; }
 int Order::getOrderID() { return orderID; }
 int Order::getNumItems() { return numItems; }
@@ -236,7 +237,7 @@ void MenuItem::setState(bool s) { ready = s; }
 void MenuItem::setStationId(int id) { stationid = id; }
 void MenuBook::setSize(int s) { size = s; }
 void MenuBook::setCount(int c) { count = c; }
-void Order::setItems(MenuItem i, int x) { items[x] = i; }
+void Order::setItems(MenuItem i, int x) { items[x] = &i; }
 void Order::setStatus(bool s) { status = s; }
 void Order::setOrderID(int id) { orderID = id; }
 void Order::setNumItems(int n) { numItems = n; }
