@@ -4,11 +4,13 @@ string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saar
 MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
-Station::Station(int id = 0) : id(id)
+Station::Station(int id = 0, int slots=1) : id(id), slots(slots)
 {
-	if (id == 1)
-	{
-		//create states array for the number of slots for respective station
+	for (int i = 0; i < 4; i++) {
+		states[i] = SlotStates::Idle;
+		cookTimer[i] = 0;
+		burnTimer[i] = 0;
+		itemtomake[i] = nullptr;
 	}
 }
 Restaurant::Restaurant(int level) : level(level)
@@ -53,7 +55,7 @@ MenuBook::MenuBook(int size) : size(size) { count = 0; }
 void MenuBook::addItems(MenuItem* obj)
 {
 	if(count<size)
-		menu[count++] = *obj;
+		menu[count++] = obj;// stores pointer to menu item
 }
 void MenuItem::addIngredients(string arr[], int n)
 {
@@ -84,8 +86,8 @@ void Restaurant::addCustomer(Customer customer, MenuBook& m)
 	customer.arrival();
 	int i = rand() % 12;
 	customer.name = names[i];  //add srand in main
-	Order o;
-	o.generateOrder(customer.orderID, m);
+	customer.order = new Order();
+	customer.order->generateOrder(customer.orderID, m);
 }
 
 Order::Order() {
@@ -93,6 +95,7 @@ Order::Order() {
 	numItems = 0;
 	status = false;
 	for (int i = 0; i < numItems; i++) {
+		items[i] = nullptr;
 		cooked[i] = false;
 	}
 }
@@ -105,7 +108,7 @@ void Order::generateOrder(int id, MenuBook& m) {//randomly generate an item from
 		cooked[i] = false;
 	}
 	for (int i = 0; i < numItems; i++) {
-		items[i] = *m.getitem();  
+		items[i] = m.getitem();  
 	}
 }
 	
@@ -158,13 +161,14 @@ int Station::freeSlot()
 	}
 	return -1;
 }
-void Station::startCooking(MenuItem item)
+void Station::startCooking(MenuItem* item)
 {
 	int slot = freeSlot();
 	if (slot != -1)
 	{
 		states[slot] = SlotStates::Occupied;
-		cookTimer[slot] = item.cookingTime;
+		cookTimer[slot] = item->cookingTime;
+		itemtomake[slot] = item;
 	}
 }
 
@@ -182,7 +186,11 @@ Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 15
 }
 
 MenuItem* MenuBook::getitem() {
-	int num = (rand() % count) + 1;
-	return &menu[num];
+	if (count == 0) {
+		cout << "No item\n";
+		return nullptr;
+	}
+	int num = (rand() % count);
+	return menu[num];
 }
 
