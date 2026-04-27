@@ -1,10 +1,16 @@
 #include "classes.h"
 
 string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saaria", "Ruhaan", "Haseeb", "Ashar", "Iqbal", "Usman" };
-int level;
 MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
+Station::Station(int id = 0) : id(id)
+{
+	if (id == 1)
+	{
+		//create states array for the number of slots for respective station
+	}
+}
 Restaurant::Restaurant(int level) : level(level)
 {
 	stations[0] = Station(1);
@@ -13,7 +19,7 @@ Restaurant::Restaurant(int level) : level(level)
 	stations[3] = Station(4);
 	if (level == 1)
 	{
-		customers = new Customer[3];
+		maxC = 3;
 		for (int i = 0; i < 3; i++)
 		{
 			customers[i].patience = 20;
@@ -23,7 +29,7 @@ Restaurant::Restaurant(int level) : level(level)
 	}
 	else if (level == 2)
 	{
-		customers = new Customer[7];
+		maxC = 7;
 		for (int i = 0; i < 7; i++)
 		{
 			customers[i].patience = 15;
@@ -32,8 +38,8 @@ Restaurant::Restaurant(int level) : level(level)
 	}
 	else if (level == 3)
 	{
-		customers = new Customer[12];
-		for (int i = 0; i < 12; i++)
+		maxC = 10;
+		for (int i = 0; i < 10; i++)
 		{
 			customers[i].patience = 10;
 			customers[i].orderID = i;
@@ -42,26 +48,19 @@ Restaurant::Restaurant(int level) : level(level)
 }
 
 Customer::Customer() {}
-Station::Station(int id = 0) : id(id)
-{
-	if (id == 1)
-	{
-		//create states array for the number of slots for respective station
-	}
-}
 
-MenuBook::MenuBook(int size)
-{
-	menu = new MenuItem[size];
-	count = 0;
-}
+MenuBook::MenuBook(int size) : size(size) { count = 0; }
 void MenuBook::addItems(MenuItem* obj)
 {
-	menu[count++] = *obj;
+	if(count<size)
+		menu[count++] = *obj;
 }
-void MenuItem::addIngredients(string arr[])
+void MenuItem::addIngredients(string arr[], int n)
 {
-	ingredients = arr;
+	for (int i = 0; i < n; i++)
+	{
+		ingredients[i] = arr[i];
+	}
 }
 string MenuItem::getName()
 {
@@ -94,7 +93,6 @@ Order::Order() {
 	numItems = 0;
 	status = false;
 	for (int i = 0; i < numItems; i++) {
-		items[i] = nullptr;
 		cooked[i] = false;
 	}
 }
@@ -104,11 +102,10 @@ void Order::generateOrder(int id, MenuBook& m) {//randomly generate an item from
 	numItems = (rand() % level) + 1; 
 	status = false;
 	for (int i = 0; i < 3; i++) {
-		items[i] = nullptr;
 		cooked[i] = false;
 	}
 	for (int i = 0; i < numItems; i++) {
-		items[i] = m.getitem();  
+		items[i] = *m.getitem();  
 	}
 }
 	
@@ -137,7 +134,7 @@ void Game::nextLevel() //function to move to next level, tentative
 }
 bool Customer::orderComplete() //function to check if order is cooked and matched to correct customer
 {
-	if (order->Complete() && order->match())
+	if (order->Complete())
 	{
 		//graphics for delivering order to customer
 		return true;
@@ -175,9 +172,9 @@ Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 15
 	string burgerIng = { "Bun", "Patty" };
 	string friesIng = { "Fries, Salt" };
 	string colaIng = { "Cola", "Ice" };
-	burger.addIngredients(&burgerIng);
-	fries.addIngredients(&friesIng);
-	cola.addIngredients(&colaIng);
+	burger.addIngredients(&burgerIng, 2);
+	fries.addIngredients(&friesIng, 2);
+	cola.addIngredients(&colaIng, 2);
 	menulist.addItems(&burger);
 	menulist.addItems(&fries);
 	menulist.addItems(&cola);
@@ -188,3 +185,4 @@ MenuItem* MenuBook::getitem() {
 	int num = (rand() % count) + 1;
 	return &menu[num];
 }
+
