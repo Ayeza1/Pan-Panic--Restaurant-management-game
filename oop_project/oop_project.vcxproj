@@ -130,9 +130,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="data.cpp" />
     <ClCompile Include="implement.cpp" />
-    <ClCompile Include="lalala.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="classes.h" />
