@@ -11,15 +11,24 @@ class MenuItem {
 	string name;
 	float price;
 	bool ready;
-	string ingredients[10];
-public:
+	string ingredients[10];	
 	int stationid;// identifies which station the food goes to
 	float cookingTime;
+public:
 	MenuItem(string name = " ", float price = 0.0, float cookingTime = 0.0, bool ready = false, int id = 0);
 	string getName();
 	float getPrice();
+	float getCookingTime();
+	bool getState();
+	string* getIngredients();
+	int getStationId();
 	float cookTime();
 	void addIngredients(string arr[], int n);
+	void setName(string n);
+	void setPrice(float p);
+	void setCookingTime(float t);
+	void setState(bool s);
+	void setStationId(int id);
 };
 
 class Food : public MenuItem {
@@ -43,8 +52,13 @@ class MenuBook {
 public:
 	MenuBook(int size);
 	void addItems(MenuItem* obj);
-	MenuItem* getitem();
+	MenuItem* getitem(); //not a getter
 	//void displayItem();
+	int getSize();
+	int getCount();
+	MenuItem* getMenu();
+	void setSize(int s);
+	void setCount(int c);
 };
 
 class Order {
@@ -61,35 +75,63 @@ public:
 	//void findItem();
 	//void display();
 	//bool match();
+	MenuItem* getItems();
+	bool getStatus();
+	int getOrderID();
+	int getNumItems();
+	bool* getCooked();
+	void setItems(MenuItem i, int ind);
+	void setStatus(bool s);
+	void setOrderID(int id);
+	void setNumItems(int n);
+	void setCooked(bool c, int ind);
 };
 
 class Station {
-	SlotStates states[3];//during construction size is decided states:isle, cooking, burnt
+	SlotStates states[10];//during construction size is decided states:idle, cooking, burnt
 	float cookTimer[10];
 	float burnTimer[10];
+	int id;
 	int slots; //total number of slots of the station
 	//add a burn timer which starts after the cooktimer is over and order hasnt been delivered
 public:
 	Station(int id);
-	int id;
 	int freeSlot();
 	void startCooking(MenuItem item); //once id matches, graphics, loop through all states, find first ready and turn it false, starts corresponding timer
 	//void update();
 	//bool Ready(); //loop thorugh all states and if cooktimer is complete for one, change the mennuItem of the same id to ready
 	//bool Burned();//loop thorugh all states and if burntimer is complete for one, change the mennuItem of the same id to burnt
+	SlotStates* getStates();
+	float* getCookTimer();
+	float* getBurnTimer();
+	int getSlots();
+	int getId();
+	void setStates(SlotStates s, int i);
+	void setCookTimer(float t, int i);
+	void setBurnTimer(float t, int i);
+	void setSlots(int s);
+	void setId(int id);
 };
 
 class Customer {
-public:
 	string name;
 	float patience;
 	Order* order;
 	int orderID;
+public:
 	Customer();
 	void arrival();
 	//void update();
 	//void patienceDisplay();
 	bool orderComplete();
+	string getName();
+	float getPatience();
+	Order* getOrder();
+	int getOrderId();
+	void setName(string n);
+	void setPatience(float p);
+	void setOrder(Order o);
+	void setOrderId(int id);
 };
 
 class Restaurant {
@@ -103,6 +145,16 @@ public:
 	void addCustomer(Customer customer, MenuBook& m);
 	//bool serveCustomer(Customer customer);  repetitve?since we already have orderComplete() in Customer
 	Station* getStation(MenuItem item);//matches station id to menutem id for each menuitem in order
+	Customer* getCustomers();
+	Station* getStations();
+	int getLevel();
+	int getMaxC();
+	int getCustCount();
+	void setCustomers(Customer c,int i);
+	void setStations(Station s, int i);
+	void setLevel(int l);
+	void setMaxC(int m);
+	void setCustCount(int c);
 };
 
 class Game {
@@ -118,6 +170,13 @@ public:
 	void arrival();
 	void orderComplete();
 	void nextLevel();
+	Restaurant* getRestaurant();
+	MenuBook getMenuList();
+	Food getBurger();
+	Food getFries();
+	Drinks getCola();
+	float getTimeLeft();
+	void setTimeLeft(float t);
 };
 
 class ScoreManager {
@@ -127,6 +186,10 @@ public:
 	//float calculateScore(float patienceLeft, float maxPatience, float basePrice);
 	//void addEarnings(float amount);
 	//int getTotalScore();
+	float getTotalEarnings();
+	int getCurrentScore();
+	void setTotalEarnings(int s);
+	void setCurrentScore(int s);
 };
 
 

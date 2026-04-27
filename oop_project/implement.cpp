@@ -22,8 +22,8 @@ Restaurant::Restaurant(int level) : level(level)
 		maxC = 3;
 		for (int i = 0; i < 3; i++)
 		{
-			customers[i].patience = 20;
-			customers[i].orderID = i;
+			customers[i].setPatience(20);
+			customers[i].setOrderId(i);
 		}
 		//order array size is fixed per level
 	}
@@ -32,8 +32,8 @@ Restaurant::Restaurant(int level) : level(level)
 		maxC = 7;
 		for (int i = 0; i < 7; i++)
 		{
-			customers[i].patience = 15;
-			customers[i].orderID = i;
+			customers[i].setPatience(15);
+			customers[i].setOrderId(i);
 		}
 	}
 	else if (level == 3)
@@ -41,8 +41,8 @@ Restaurant::Restaurant(int level) : level(level)
 		maxC = 10;
 		for (int i = 0; i < 10; i++)
 		{
-			customers[i].patience = 10;
-			customers[i].orderID = i;
+			customers[i].setPatience(10);
+			customers[i].setOrderId(i);
 		}
 	}
 }
@@ -83,9 +83,9 @@ void Restaurant::addCustomer(Customer customer, MenuBook& m)
 {
 	customer.arrival();
 	int i = rand() % 12;
-	customer.name = names[i];  //add srand in main
+	customer.setName(names[i]);  //add srand in main
 	Order o;
-	o.generateOrder(customer.orderID, m);
+	o.generateOrder(customer.getOrderId(), m);
 }
 
 Order::Order() {
@@ -144,7 +144,7 @@ Station* Restaurant::getStation(MenuItem item)
 {
 	for (int i = 0; i < 4; i++)
 	{
-		if (stations[i].id == item.stationid)
+		if (stations[i].getId() == item.getStationId())
 			return &stations[i];
 	}
 	return nullptr;
@@ -164,7 +164,7 @@ void Station::startCooking(MenuItem item)
 	if (slot != -1)
 	{
 		states[slot] = SlotStates::Occupied;
-		cookTimer[slot] = item.cookingTime;
+		cookTimer[slot] = item.getCookingTime();
 	}
 }
 
@@ -186,3 +186,66 @@ MenuItem* MenuBook::getitem() {
 	return &menu[num];
 }
 
+float MenuItem::getCookingTime() { return cookingTime; }
+bool MenuItem::getState() { return ready; }
+string* MenuItem::getIngredients() { return ingredients; }
+int MenuItem::getStationId() { return stationid; }
+int MenuBook::getSize() { return size; }
+int MenuBook::getCount() { return count; }
+MenuItem* MenuBook::getMenu() { return menu; }
+MenuItem* Order::getItems() { return items; }
+bool Order::getStatus() { return status; }
+int Order::getOrderID() { return orderID; }
+int Order::getNumItems() { return numItems; }
+bool* Order::getCooked() { return cooked; }
+SlotStates* Station::getStates() { return states; }
+float* Station::getCookTimer() { return cookTimer; }
+float* Station::getBurnTimer() { return burnTimer; }
+int Station::getSlots() { return slots; }
+int Station::getId() { return id; }
+string Customer::getName() { return name; }
+float Customer::getPatience() { return patience; }
+Order* Customer::getOrder() { return order; }
+int Customer::getOrderId() { return orderID; }
+Customer* Restaurant::getCustomers() { return customers; }
+Station* Restaurant::getStations() { return stations; }
+int Restaurant::getLevel() { return level; }
+int Restaurant::getMaxC() { return maxC; }
+int Restaurant::getCustCount() { return custCount; }
+Restaurant* Game::getRestaurant() { return restaurant; }
+MenuBook Game::getMenuList() { return menulist; }
+Food Game::getBurger() { return burger; }
+Food Game::getFries() { return fries; }
+Drinks Game::getCola() { return cola; }
+float Game::getTimeLeft() { return timeLeft; }
+float ScoreManager::getTotalEarnings() { return totalEarnings; }
+int ScoreManager::getCurrentScore() { return currentScore; }
+
+void MenuItem::setName(string n) { name = n; }
+void MenuItem::setPrice(float p) { price = p; }
+void MenuItem::setCookingTime(float t) { cookingTime = t; }
+void MenuItem::setState(bool s) { ready = s; }
+void MenuItem::setStationId(int id) { stationid = id; }
+void MenuBook::setSize(int s) { size = s; }
+void MenuBook::setCount(int c) { count = c; }
+void Order::setItems(MenuItem i, int x) { items[x] = i; }
+void Order::setStatus(bool s) { status = s; }
+void Order::setOrderID(int id) { orderID = id; }
+void Order::setNumItems(int n) { numItems = n; }
+void Order::setCooked(bool c, int i) { cooked[i] = c; }
+void Station::setStates(SlotStates s, int i) { states[i] = s; }
+void Station::setCookTimer(float t, int i) { cookTimer[i] = t; }
+void Station::setBurnTimer(float t, int i) { burnTimer[i] = t; }
+void Station::setSlots(int s) { slots = s; }
+void Station::setId(int id) { id = id; }
+void Customer::setPatience(float p) { patience = p; }
+void Customer::setOrder(Order o) { order = &o; }
+void Customer::setOrderId(int id) { orderID = id; }
+void Restaurant::setCustomers(Customer c, int i) { customers[i] = c; }
+void Restaurant::setStations(Station s, int i) { stations[i] = s; }
+void Restaurant::setLevel(int l) { level = l; }
+void Restaurant::setMaxC(int m) { maxC = m; }
+void Restaurant::setCustCount(int c) { custCount = c; }
+void Game::setTimeLeft(float t) { timeLeft = t; }
+void ScoreManager::setTotalEarnings(int s) { totalEarnings = s; }
+void ScoreManager::setCurrentScore(int s) { currentScore = s; }
