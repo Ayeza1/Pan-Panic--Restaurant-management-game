@@ -46,7 +46,7 @@ public:
 };
 
 class MenuBook {
-	MenuItem menu[10];
+	MenuItem* menu[10];
 	int size;
 	int count;
 public:
@@ -62,7 +62,7 @@ public:
 };
 
 class Order {
-	MenuItem items[3];//max 3 items in an order
+	MenuItem* items[3];//max 3 items in an order
 	bool status;
 	int orderID;
 	int numItems;
@@ -88,16 +88,17 @@ public:
 };
 
 class Station {
-	SlotStates states[10];//during construction size is decided states:idle, cooking, burnt
-	float cookTimer[10];
-	float burnTimer[10];
+	SlotStates states[4];//during construction size is decided states:isle, cooking, burnt
+	float cookTimer[4];
+	float burnTimer[4];
+	MenuItem* itemtomake[4];
 	int id;
 	int slots; //total number of slots of the station
 	//add a burn timer which starts after the cooktimer is over and order hasnt been delivered
 public:
-	Station(int id);
+	Station(int id,int slots);
 	int freeSlot();
-	void startCooking(MenuItem item); //once id matches, graphics, loop through all states, find first ready and turn it false, starts corresponding timer
+	void startCooking(MenuItem* item); //once id matches, graphics, loop through all states, find first ready and turn it false, starts corresponding timer
 	//void update();
 	//bool Ready(); //loop thorugh all states and if cooktimer is complete for one, change the mennuItem of the same id to ready
 	//bool Burned();//loop thorugh all states and if burntimer is complete for one, change the mennuItem of the same id to burnt
