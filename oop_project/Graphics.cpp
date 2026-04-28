@@ -8,13 +8,13 @@ int main()
 {
     GameState currentState = HOME; 
    
-   
+
     FloatRect playBounds({ 800.f, 200.f }, { 300.f, 150.f });
    
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
 
     // TEXTURES 
-    Texture stationTexture, lawnTexture, backTexture;
+    Texture stationTexture, lawnTexture;
     Texture panTexture, fryerTexture;
     Texture homeTexture;
 
@@ -24,30 +24,89 @@ int main()
     Texture cus3NeutralTexture, cus3HappyTexture, cus3SatisfiedTexture, cus3AngryTexture, cus3DecideTexture;
    
     // Load textures
-    stationTexture.loadFromFile("assets/cooking_stationL.png");
-    lawnTexture.loadFromFile("assets/gemlawn2.png");
-    panTexture.loadFromFile("assets/pan_clear.png");
-    fryerTexture.loadFromFile("assets/fryer without fries.png");
-    homeTexture.loadFromFile("assets/home.png");
+    if(!stationTexture.loadFromFile("assets/cooking_stationL.png")) {
+        cout << "Error loading cooking_stationL.png" << endl;
+        return -1;
+    }
+    if(!lawnTexture.loadFromFile("assets/gemlawn2.png")) {
+        cout << "Error loading gemlawn2.png" << endl;
+        return -1;
+    }
+    if(!panTexture.loadFromFile("assets/pan_clear.png")) {
+        cout << "Error loading pan_clear.png" << endl;
+        return -1;
+    }
+    if(!fryerTexture.loadFromFile("assets/fryer without fries.png")) {
+        cout << "Error loading fryer without fries.png" << endl;
+        return -1;
+    }
+    if(!homeTexture.loadFromFile("assets/home.png")) {
+        cout << "Error loading home.png" << endl;
+        return -1;
+    }
       
-    cus1NeutralTexture.loadFromFile("assets/cus1 neutral.png");
-    cus1HappyTexture.loadFromFile("assets/cus1 happy.png");
-    cus1SatisfiedTexture.loadFromFile("assets/cus1 satisfied.png");
-    cus1AngryTexture.loadFromFile("assets/cus1 angry.png");
-    cus1DecideTexture.loadFromFile("assets/cus1 decide.png");
+    if(!cus1NeutralTexture.loadFromFile("assets/cus1 neutral.png")) {
+        cout << "Error loading cus1 neutral.png" << endl;
+        return -1;
+    }
+    if(!cus1HappyTexture.loadFromFile("assets/cus1 happy.png")) {
+        cout << "Error loading cus1 happy.png" << endl;
+        return -1;
+    }
+    if(!cus1SatisfiedTexture.loadFromFile("assets/cus1 satisfied.png")) {
+        cout << "Error loading cus1 satisfied.png" << endl;
+        return -1;
+    }
+    if(!cus1AngryTexture.loadFromFile("assets/cus1 angry.png")) {
+        cout << "Error loading cus1 angry.png" << endl;
+        return -1;
+    }
+    if(!cus1DecideTexture.loadFromFile("assets/cus1 decide.png")) {
+        cout << "Error loading cus1 decide.png" << endl;
+        return -1;
+    }
 
-    cus2NeutralTexture.loadFromFile("assets/cus2 neutral.png");
-    cus2HappyTexture.loadFromFile("assets/cus2 happy.png");
-    cus2SatisfiedTexture.loadFromFile("assets/cus2 satisfied.png");
-    cus2AngryTexture.loadFromFile("assets/cus2 angry.png");
-    cus2DecideTexture.loadFromFile("assets/cus2 decide.png");
+    if(!cus2NeutralTexture.loadFromFile("assets/cus2 neutral.png")) {
+        cout << "Error loading cus2 neutral.png" << endl;
+        return -1;
+    }
+    if(!cus2HappyTexture.loadFromFile("assets/cus2 happy.png")) {
+        cout << "Error loading cus2 happy.png" << endl;
+        return -1;
+    }
+    if(!cus2SatisfiedTexture.loadFromFile("assets/cus2 satisfied.png")) {
+        cout << "Error loading cus2 satisfied.png" << endl;
+        return -1;
+    }
+    if(!cus2AngryTexture.loadFromFile("assets/cus2 angry.png")) {
+        cout << "Error loading cus2 angry.png" << endl;
+        return -1;
+    }
+    if(!cus2DecideTexture.loadFromFile("assets/cus2 decide.png")) {
+        cout << "Error loading cus2 decide.png" << endl;
+        return -1;
+    }
 
-    cus3NeutralTexture.loadFromFile("assets/cus3 neutral.png");
-    cus3HappyTexture.loadFromFile("assets/cus3 happy.png");
-    cus3SatisfiedTexture.loadFromFile("assets/cus3 satisfied.png");
-    cus3AngryTexture.loadFromFile("assets/cus3 angry.png");
-    cus3DecideTexture.loadFromFile("assets/cus3 decide.png");
-
+    if(!cus3NeutralTexture.loadFromFile("assets/cus3 neutral.png")) {
+        cout << "Error loading cus3 neutral.png" << endl;
+        return -1;
+    }
+    if(!cus3HappyTexture.loadFromFile("assets/cus3 happy.png")) {
+        cout << "Error loading cus3 happy.png" << endl;
+        return -1;
+    }
+    if(!cus3SatisfiedTexture.loadFromFile("assets/cus3 satisfied.png")) {
+        cout << "Error loading cus3 satisfied.png" << endl;
+        return -1;
+    }
+    if(!cus3AngryTexture.loadFromFile("assets/cus3 angry.png")) {
+        cout << "Error loading cus3 angry.png" << endl;
+        return -1;
+    }
+    if(!cus3DecideTexture.loadFromFile("assets/cus3 decide.png")) {
+        cout << "Error loading cus3 decide.png" << endl;
+        return -1;
+    }
 
 
     // SPRITES 
@@ -61,8 +120,22 @@ int main()
 
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
+	Sprite cus1HappySprite(cus1HappyTexture);
+	Sprite cus1SatisfiedSprite(cus1SatisfiedTexture);
+	Sprite cus1AngrySprite(cus1AngryTexture);
+	Sprite cus1DecideSprite(cus1DecideTexture);
+
     Sprite cus2NeutralSprite(cus2NeutralTexture);
+	Sprite cus2HappySprite(cus2HappyTexture);
+	Sprite cus2SatisfiedSprite(cus2SatisfiedTexture);
+	Sprite cus2AngrySprite(cus2AngryTexture);
+	Sprite cus2DecideSprite(cus2DecideTexture);
+
     Sprite cus3NeutralSprite(cus3NeutralTexture);
+	Sprite cus3HappySprite(cus3HappyTexture);
+	Sprite cus3SatisfiedSprite(cus3SatisfiedTexture);
+	Sprite cus3AngrySprite(cus3AngryTexture);
+	Sprite cus3DecideSprite(cus3DecideTexture);
 
     // SCALING & POSITION
 	//Home Screen
@@ -113,7 +186,7 @@ int main()
     pan2.setPosition({ 475.f, 635.f });
     pan3.setPosition({ 585.f, 705.f });
 
-    // Frier
+    // Fryer
     float frierScale = 200.f / fryerTexture.getSize().x;
     fryerSprite.setScale({ frierScale, frierScale });
     fryerSprite.setPosition({ 90.f, 590.f });
