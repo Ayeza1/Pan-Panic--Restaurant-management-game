@@ -1,12 +1,14 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
-
+#include "classes.h"
 using namespace std;
 using namespace sf;
 
 int main()
 {
-    RenderWindow window(VideoMode({ 1900, 950 }), "SFML Game Combined");
+    Game g;
+    Clock clock;
+    RenderWindow window(VideoMode({ 1900, 950 }), "SFML Game Combined", sf::Style::Default);
 
     // TEXTURES 
     Texture stationTexture, lawnTexture, backTexture;
@@ -117,6 +119,7 @@ int main()
     {
         while (const optional event = window.pollEvent())
         {
+            float timecount = clock.restart().asSeconds();
             if (event->is<Event::Closed>())
                 window.close();
         }
