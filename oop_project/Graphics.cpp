@@ -17,6 +17,9 @@ int main()
     Texture stationTexture, lawnTexture;
     Texture panTexture, fryerTexture;
     Texture homeTexture;
+    //Food Texture
+    Texture cheeseTexture;
+    Texture lettuceTexture;
 
     // Customer textures
     Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
@@ -107,6 +110,14 @@ int main()
         cout << "Error loading cus3 decide.png" << endl;
         return -1;
     }
+    if (!cheeseTexture.loadFromFile("assets/cheese.png")) {
+        cout << "Error loading cheese.png" << endl;
+        return -1;
+    }
+    if (!lettuceTexture.loadFromFile("assets/lattuce.png")) {
+        cout << "Error loading lattuce.png" << endl;
+        return -1;
+    }
 
 
     // SPRITES 
@@ -117,6 +128,10 @@ int main()
     Sprite fryerSprite(fryerTexture);
 
     Sprite homeSprite(homeTexture);
+
+    //food
+    Sprite cheeseSprite(cheeseTexture);
+    Sprite lettuceSprite(lettuceTexture);
 
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
@@ -191,6 +206,17 @@ int main()
     fryerSprite.setScale({ frierScale, frierScale });
     fryerSprite.setPosition({ 90.f, 590.f });
 
+    //Food
+    float cheeseScale = 100.f / cheeseTexture.getSize().x;
+    cheeseSprite.setScale({ cheeseScale,cheeseScale });
+    cheeseSprite.setPosition({ 280.f, 838.f });
+    cheeseSprite.setRotation(degrees(15.f));
+
+    float lettuceScale = 80.f / lettuceTexture.getSize().x;
+    lettuceSprite.setScale({ lettuceScale,lettuceScale });
+    lettuceSprite.setPosition({ 930.f,845.f });
+    lettuceSprite.setRotation(degrees(-15.f));
+
   
     
     while (window.isOpen())
@@ -250,6 +276,8 @@ int main()
             window.draw(cus1NeutralSprite);
             window.draw(cus2NeutralSprite);
             window.draw(cus3NeutralSprite);
+            window.draw(cheeseSprite);
+            window.draw(lettuceSprite);
         }
 
         window.display();
