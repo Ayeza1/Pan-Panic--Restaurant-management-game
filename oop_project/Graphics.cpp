@@ -1,6 +1,6 @@
 ﻿#include <SFML/Graphics.hpp>
 #include <iostream>
-
+#include "classes.h"
 using namespace std;
 using namespace sf;
 enum GameState { HOME, GAME };
@@ -12,6 +12,10 @@ int main()
     FloatRect playBounds({ 800.f, 200.f }, { 300.f, 150.f });
    
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
+
+    Game g;
+    Clock clock;
+    RenderWindow window(VideoMode({ 1900, 950 }), "SFML Game Combined", sf::Style::Default);
 
     // TEXTURES 
     Texture stationTexture, lawnTexture;
@@ -223,6 +227,7 @@ int main()
     {
         while (const optional event = window.pollEvent())
         {
+            float timecount = clock.restart().asSeconds();
             if (event->is<Event::Closed>())
                 window.close();
 
