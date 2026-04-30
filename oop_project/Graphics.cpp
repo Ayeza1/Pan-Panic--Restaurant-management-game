@@ -1,6 +1,6 @@
 ﻿#include <SFML/Graphics.hpp>
 #include <iostream>
-//#include "classes.h"
+#include "classes.h"
 using namespace std;
 using namespace sf;
 enum GameState { HOME, GAME };
@@ -12,9 +12,6 @@ int main()
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
    
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
-
-   //Game g;
-   //Clock clock;
   
     Game g;
     Clock clock;
