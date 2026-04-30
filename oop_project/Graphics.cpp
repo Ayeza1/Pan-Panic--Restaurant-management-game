@@ -16,6 +16,9 @@ int main()
    //Game g;
    //Clock clock;
   
+    Game g;
+    Clock clock;
+
     // TEXTURES 
     Texture stationTexture, lawnTexture;
     Texture panTexture, fryerTexture;
