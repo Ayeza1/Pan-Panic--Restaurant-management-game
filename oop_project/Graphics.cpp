@@ -43,6 +43,14 @@ int main()
     Texture saltedFriesTexture;
     Texture friesBoxTexture;
     Texture saltSprinklerTexture;
+    Texture uncookedpattyTexture;
+	Texture cookedpattyTexture;
+    Texture fullburgerTexture;
+
+    //Utensils Texture
+	Texture emptydrinkTexture;
+    Texture platestackTexture;
+    Texture plateTexture;
  
     // Customer textures
     Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
@@ -201,6 +209,27 @@ int main()
         cout << "Error loading salt_sprinkler.png" << endl;
         return -1;
     }
+    if (!uncookedpattyTexture.loadFromFile("assets/uncooked_patty.png")) {
+        cout << "Error loading empty bun.png" << endl;
+        return -1;
+    }
+    if (!cookedpattyTexture.loadFromFile("assets/cooked_patty.png")) {
+        cout << "Error loading empty bun.png" << endl;
+        return -1;
+    }
+    if (!emptydrinkTexture.loadFromFile("assets/empty drink.png")) {
+        cout << "Error loading empty drink.png" << endl;
+        return -1;
+    }
+    if (!platestackTexture.loadFromFile("assets/plate_stack.png")) {
+        cout << "Error loading plate stack.png" << endl;
+        return -1;
+    }
+    if (!plateTexture.loadFromFile("assets/plate.png")) {
+        cout << "Error loading plate.png" << endl;
+        return -1;
+    }
+
 
     // SPRITES 
     Sprite stationSprite(stationTexture);
@@ -229,6 +258,18 @@ int main()
     Sprite bunPattyTomatoesLattuceSprite(bunPattyTomatoesLattuceTexture);
     Sprite fullBurgerSprite(fullBurgerTexture);
 
+    Sprite cookedPattySprite(cookedpattyTexture);
+    Sprite uncookedPatty1Sprite(uncookedpattyTexture);
+    Sprite uncookedPatty2Sprite(uncookedpattyTexture);
+	Sprite emptyDrink1Sprite(emptydrinkTexture);
+	Sprite emptyDrink2Sprite(emptydrinkTexture);
+	Sprite emptyDrink3Sprite(emptydrinkTexture);
+    Sprite platestackSprite(platestackTexture);
+    Sprite plateSprite(plateTexture);
+    Sprite plate1Sprite(plateTexture);
+    Sprite plate2Sprite(plateTexture);
+    Sprite plate3Sprite(plateTexture);
+    
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
 	Sprite cus1HappySprite(cus1HappyTexture);
@@ -329,6 +370,36 @@ int main()
     bun2Sprite.setScale({ bunScale,bunScale });
     bun2Sprite.setPosition({ 395.f,840.f });
 
+	float pattyScale = 120.f / uncookedpattyTexture.getSize().x;
+	uncookedPatty1Sprite.setScale({ pattyScale, pattyScale });
+	uncookedPatty1Sprite.setPosition({ 580.f, 855.f });
+	uncookedPatty2Sprite.setScale({ pattyScale, pattyScale });
+	uncookedPatty2Sprite.setPosition({ 630.f, 855.f });
+
+    //utensils
+	float emptyDrinkScale = 200.f / emptydrinkTexture.getSize().x;
+	emptyDrink1Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
+	emptyDrink1Sprite.setPosition({ 1490.f, 657.f });
+	emptyDrink2Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
+    emptyDrink2Sprite.setPosition({ 1550.f, 657.f });
+	emptyDrink3Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
+    emptyDrink3Sprite.setPosition({ 1610.f, 657.f });
+
+    float platestackScale = 150.f / platestackTexture.getSize().x;
+    platestackSprite.setScale({ platestackScale,platestackScale });
+    platestackSprite.setPosition({ 790.f,590.f });
+
+    float plateScale = 150.f / plateTexture.getSize().x;
+    plateSprite.setScale({ plateScale,plateScale });
+    plateSprite.setPosition({ 790.f,650.f });
+    plate1Sprite.setScale({ plateScale,plateScale });
+    plate1Sprite.setPosition({ 962.f,647.f });
+    float plateScale1 = 165.f / plateTexture.getSize().x;
+    plate2Sprite.setScale({ plateScale1,plateScale1 });
+    plate2Sprite.setPosition({ 972.f,715.f });
+    plate3Sprite.setScale({ plateScale1,plateScale1 });
+    plate3Sprite.setPosition({ 790.f,715.f });
+   
 
   
     
@@ -395,6 +466,16 @@ int main()
             window.draw(lettuceSprite);
             window.draw(bun1Sprite);
             window.draw(bun2Sprite);
+			window.draw(uncookedPatty1Sprite);
+			window.draw(uncookedPatty2Sprite);
+			window.draw(emptyDrink1Sprite);
+			window.draw(emptyDrink2Sprite);
+			window.draw(emptyDrink3Sprite);
+            window.draw(platestackSprite);
+            window.draw(plateSprite);
+            window.draw(plate1Sprite);
+            window.draw(plate2Sprite);
+            window.draw(plate3Sprite);
         }
 
         window.display();
