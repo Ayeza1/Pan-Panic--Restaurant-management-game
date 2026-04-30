@@ -16,7 +16,7 @@ int main()
    //Game g;
    //Clock clock;
   
-    Game g;
+    //Game g;
     Clock clock;
 
     // TEXTURES 
@@ -28,6 +28,15 @@ int main()
     Texture cheeseTexture;
     Texture lettuceTexture;
     Texture bun1Texture;
+    Texture bunPatty;
+    Texture cookedPatty;
+    Texture bunPattyCheese;
+    Texture bunPattyLattuce;
+    Texture bunPattyTomatoes;
+    Texture bunPattyCheeseTomatoes;
+    Texture bunPattyCheeseLattuce;
+    Texture bunPattyTomatoesLattuce;
+    Texture fullBurger;
  
     // Customer textures
     Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
