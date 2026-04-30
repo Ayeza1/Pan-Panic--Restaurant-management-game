@@ -16,8 +16,7 @@ int main()
    //Game g;
    //Clock clock;
   
-    Game g;
-    Clock clock;
+    
 
     // TEXTURES 
     Texture stationTexture, lawnTexture;
@@ -36,6 +35,7 @@ int main()
 	Texture emptydrinkTexture;
     Texture platestackTexture;
     Texture plateTexture;
+    Texture iceTexture;
  
     // Customer textures
     Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
@@ -162,6 +162,10 @@ int main()
         cout << "Error loading plate.png" << endl;
         return -1;
     }
+    if (!iceTexture.loadFromFile("assets/ice.png")) {
+        cout << "Error loading ice.png" << endl;
+        return -1;
+    }
 
 
     // SPRITES 
@@ -191,6 +195,7 @@ int main()
     Sprite plate1Sprite(plateTexture);
     Sprite plate2Sprite(plateTexture);
     Sprite plate3Sprite(plateTexture);
+    Sprite iceSprite(iceTexture);
     
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
@@ -322,6 +327,11 @@ int main()
     plate3Sprite.setScale({ plateScale1,plateScale1 });
     plate3Sprite.setPosition({ 790.f,715.f });
    
+    float iceScale = 150.f / iceTexture.getSize().x;
+    iceSprite.setScale({ iceScale,iceScale });
+    iceSprite.setPosition({ 1250.f,600.f });
+    iceSprite.setRotation(degrees(3.f));
+
 
   
     
@@ -398,6 +408,8 @@ int main()
             window.draw(plate1Sprite);
             window.draw(plate2Sprite);
             window.draw(plate3Sprite);
+            window.draw(iceSprite);
+
         }
 
         window.display();
