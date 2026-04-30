@@ -20,16 +20,34 @@ int main()
 
     // TEXTURES 
     Texture stationTexture, lawnTexture;
-    Texture panTexture, fryerTexture;
+    Texture panTexture;
+    Texture fryerTexture;
     Texture homeTexture;
     Texture fryerwithfriesTexture;
     //Food Texture
     Texture cheeseTexture;
     Texture lettuceTexture;
+    Texture tomatoTexture;
     Texture bun1Texture;
+    Texture bunPattyTexture;
+    Texture cookedPattyTexture;
+    Texture bunPattyCheeseTexture;
+    Texture bunPattyLattuceTexture;
+    Texture bunPattyTomatoesTexture;
+    Texture bunPattyCheeseTomatoesTexture;
+    Texture bunPattyCheeseLattuceTexture;
+    Texture bunPattyTomatoesLattuceTexture;
+    Texture fullBurgerTexture;
     Texture uncookedpattyTexture;
-	Texture cookedpattyTexture;
-    Texture fullburgerTexture;
+   
+    //fries
+    Texture friesTexture;
+    Texture saltedFriesTexture;
+    Texture friesBoxTexture;
+    Texture saltSprinklerTexture;
+    Texture ketchupTexture;
+    Texture mustardTexture;
+   
 
     //Utensils Texture
 	Texture emptydrinkTexture;
@@ -142,11 +160,63 @@ int main()
         cout << "Error loading empty bun.png" << endl;
         return -1;
     }
+    if (!bunPattyTexture.loadFromFile("assets/uncooked_patty.png")) {
+        cout << "Error loading uncooked_patty.png" << endl;
+        return -1;
+   }
+    if (!cookedPattyTexture.loadFromFile("assets/cooked_patty.png")) {
+        cout << "Error loading cooked_patty.png" << endl;
+        return -1;
+   }
+    if (!bunPattyCheeseTexture.loadFromFile("assets/bun with patty + cheese.png")) {
+        cout << "Error loading bun with patty + cheese.png" << endl;
+        return -1;
+    }
+    if (!bunPattyTomatoesTexture.loadFromFile("assets/bun_tomatoes.png")) {
+        cout << "Error loading bun_tomatoes.png" << endl;
+        return -1;
+    }
+    if (!bunPattyLattuceTexture.loadFromFile("assets/bun with patty + lattuce.png")) {
+        cout << "Error loading bun with patty + lattuce.png" << endl;
+        return -1;
+    }
+    if (!bunPattyCheeseTomatoesTexture.loadFromFile("assets/bun_with_cheese+tomatoes.png")) {
+        cout << "Error loading bun_with_cheese+tomatoes.png" << endl;
+        return -1;
+    }
+    if (!bunPattyCheeseLattuceTexture.loadFromFile("assets/bun with cheese+lattuce.png")) {
+        cout << "Error loading bun with cheese+lattuce.png" << endl;
+        return -1;
+    }
+    if (!bunPattyTomatoesLattuceTexture.loadFromFile("assets/bun_with_tomatoes_+_lattuce.png")) {
+        cout << "Error loading bun_with_tomatoes_+_lattuce.png" << endl;
+        return -1;
+    }
+    if (!fullBurgerTexture.loadFromFile("assets/full_burger.png")) {
+        cout << "Error loading full_burger.png" << endl;
+        return -1;
+    }
+    if (!friesTexture.loadFromFile("assets/fries.png")) {
+        cout << "Error loading fries.png" << endl;
+        return -1;
+    }
+    if (!saltedFriesTexture.loadFromFile("assets/salted_fries.png")) {
+        cout << "Error loading salted_fries.png" << endl;
+        return -1;
+    }
+    if (!friesBoxTexture.loadFromFile("assets/fries box.png")) {
+        cout << "Error loading fries_box.png" << endl;
+        return -1;
+    }
+    if (!saltSprinklerTexture.loadFromFile("assets/salt_sprinkler.png")) {
+        cout << "Error loading salt_sprinkler.png" << endl;
+        return -1;
+    }
     if (!uncookedpattyTexture.loadFromFile("assets/uncooked_patty.png")) {
         cout << "Error loading empty bun.png" << endl;
         return -1;
     }
-    if (!cookedpattyTexture.loadFromFile("assets/cooked_patty.png")) {
+    if (!cookedPattyTexture.loadFromFile("assets/cooked_patty.png")) {
         cout << "Error loading empty bun.png" << endl;
         return -1;
     }
@@ -166,6 +236,23 @@ int main()
         cout << "Error loading ice.png" << endl;
         return -1;
     }
+    if (!tomatoTexture.loadFromFile("assets/tomatoes.png")) {
+        cout << "Error loading tomatoes.png" << endl;
+        return -1;
+    }
+    if (!ketchupTexture.loadFromFile("assets/ketchup.png")) {
+        cout << "Error loading ketchup.png" << endl;
+        return -1;
+    }
+    if (!mustardTexture.loadFromFile("assets/musturd sauce.png")) {
+        cout << "Error loading mustard.png" << endl;
+        return -1;
+    }
+
+
+
+    // 
+
 
 
     // SPRITES 
@@ -177,14 +264,29 @@ int main()
     Sprite fryerwithfriesSprite(fryerwithfriesTexture);
 
     Sprite homeSprite(homeTexture);
+    Sprite saltSprite(saltSprinklerTexture);
+    Sprite ketchupSprite(ketchupTexture);
+    Sprite mustardSprite(mustardTexture);
 
     //food
     Sprite cheese1Sprite(cheeseTexture);
     Sprite cheese2Sprite(cheeseTexture);
     Sprite lettuceSprite(lettuceTexture);
+    Sprite tomatoSprite(tomatoTexture);
     Sprite bun1Sprite(bun1Texture);
     Sprite bun2Sprite(bun1Texture);
-    Sprite cookedPattySprite(cookedpattyTexture);
+
+    Sprite bunPattySprite(bunPattyTexture);
+   
+    Sprite bunPattyCheeseSprite(bunPattyCheeseTexture);
+    Sprite bunPattyLattuceSprite(bunPattyLattuceTexture);
+    Sprite bunPattyTomatoesSprite(bunPattyTomatoesTexture);
+    Sprite bunPattyCheeseTomatoesSprite(bunPattyCheeseTomatoesTexture);
+    Sprite bunPattyCheeseLattuceSprite(bunPattyCheeseLattuceTexture);
+    Sprite bunPattyTomatoesLattuceSprite(bunPattyTomatoesLattuceTexture);
+    Sprite fullBurgerSprite(fullBurgerTexture);
+
+    Sprite cookedPattySprite(cookedPattyTexture);
     Sprite uncookedPatty1Sprite(uncookedpattyTexture);
     Sprite uncookedPatty2Sprite(uncookedpattyTexture);
 	Sprite emptyDrink1Sprite(emptydrinkTexture);
@@ -196,6 +298,10 @@ int main()
     Sprite plate2Sprite(plateTexture);
     Sprite plate3Sprite(plateTexture);
     Sprite iceSprite(iceTexture);
+    Sprite friesboxSprite(friesBoxTexture);
+    Sprite friesbox1Sprite(friesBoxTexture);
+    Sprite friesbox2Sprite(friesBoxTexture);
+
     
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
@@ -291,6 +397,10 @@ int main()
     lettuceSprite.setPosition({ 930.f,845.f });
     lettuceSprite.setRotation(degrees(-15.f));
 
+    float tomatoScale = 120.f / tomatoTexture.getSize().x;
+    tomatoSprite.setScale({ tomatoScale ,tomatoScale });
+    tomatoSprite.setPosition({ 785.f,845.f });
+
     float bunScale = 120.f / bun1Texture.getSize().x;
     bun1Sprite.setScale({ bunScale,bunScale });
     bun1Sprite.setPosition({ 460.f,845.f });
@@ -302,6 +412,15 @@ int main()
 	uncookedPatty1Sprite.setPosition({ 580.f, 855.f });
 	uncookedPatty2Sprite.setScale({ pattyScale, pattyScale });
 	uncookedPatty2Sprite.setPosition({ 630.f, 855.f });
+
+    float iceScale = 150.f / iceTexture.getSize().x;
+    iceSprite.setScale({ iceScale,iceScale });
+    iceSprite.setPosition({ 1300.f,690.f });
+    iceSprite.setRotation(degrees(3.f));
+
+    float burgerScale = 150.f / fullBurgerTexture.getSize().x;
+    fullBurgerSprite.setScale({ burgerScale ,burgerScale });
+    fullBurgerSprite.setPosition({ 790.f,650.f });
 
     //utensils
 	float emptyDrinkScale = 200.f / emptydrinkTexture.getSize().x;
@@ -327,10 +446,25 @@ int main()
     plate3Sprite.setScale({ plateScale1,plateScale1 });
     plate3Sprite.setPosition({ 790.f,715.f });
    
-    float iceScale = 150.f / iceTexture.getSize().x;
-    iceSprite.setScale({ iceScale,iceScale });
-    iceSprite.setPosition({ 1250.f,600.f });
-    iceSprite.setRotation(degrees(3.f));
+    float friesBoxScale = 120.f / friesBoxTexture.getSize().x;
+    friesboxSprite.setScale({ friesBoxScale,friesBoxScale });
+    friesboxSprite.setPosition({ 1290.f,560.f });
+    friesbox1Sprite.setScale({ friesBoxScale,friesBoxScale });
+    friesbox1Sprite.setPosition({ 1260.f,560.f });
+    friesbox2Sprite.setScale({ friesBoxScale,friesBoxScale });
+    friesbox2Sprite.setPosition({ 1285.f,590.f });
+
+    float SaltScale = 120.f / saltSprinklerTexture.getSize().x;
+    saltSprite.setScale({ SaltScale,SaltScale });
+    saltSprite.setPosition({ 1000.f,545.f });
+
+    float ketchupScale = 200.f/ketchupTexture.getSize().x;
+    ketchupSprite.setScale({ ketchupScale ,ketchupScale });
+    ketchupSprite.setPosition({ 920.f,550.f });
+    mustardSprite.setScale({ ketchupScale ,ketchupScale });
+    mustardSprite.setPosition({ 880.f,550.f });
+
+
 
 
   
@@ -396,6 +530,7 @@ int main()
             window.draw(cheese1Sprite);
             window.draw(cheese2Sprite);
             window.draw(lettuceSprite);
+            window.draw(tomatoSprite);
             window.draw(bun1Sprite);
             window.draw(bun2Sprite);
 			window.draw(uncookedPatty1Sprite);
@@ -409,7 +544,13 @@ int main()
             window.draw(plate2Sprite);
             window.draw(plate3Sprite);
             window.draw(iceSprite);
-
+            window.draw(friesboxSprite);
+            window.draw(friesbox1Sprite);
+            window.draw(friesbox2Sprite);
+            window.draw(saltSprite);
+            window.draw(ketchupSprite);
+            window.draw(mustardSprite);
+            window.draw(fullBurgerSprite);
         }
 
         window.display();
