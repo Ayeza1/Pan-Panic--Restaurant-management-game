@@ -21,22 +21,28 @@ int main()
 
     // TEXTURES 
     Texture stationTexture, lawnTexture;
-    Texture panTexture, fryerTexture;
+    Texture panTexture;
+    Texture fryerTexture;
     Texture homeTexture;
     Texture fryerwithfriesTexture;
     //Food Texture
     Texture cheeseTexture;
     Texture lettuceTexture;
     Texture bun1Texture;
-    Texture bunPatty;
-    Texture cookedPatty;
-    Texture bunPattyCheese;
-    Texture bunPattyLattuce;
-    Texture bunPattyTomatoes;
-    Texture bunPattyCheeseTomatoes;
-    Texture bunPattyCheeseLattuce;
-    Texture bunPattyTomatoesLattuce;
-    Texture fullBurger;
+    Texture bunPattyTexture;
+    Texture cookedPattyTexture;
+    Texture bunPattyCheeseTexture;
+    Texture bunPattyLattuceTexture;
+    Texture bunPattyTomatoesTexture;
+    Texture bunPattyCheeseTomatoesTexture;
+    Texture bunPattyCheeseLattuceTexture;
+    Texture bunPattyTomatoesLattuceTexture;
+    Texture fullBurgerTexture;
+    //fries
+    Texture friesTexture;
+    Texture saltedFriesTexture;
+    Texture friesBoxTexture;
+    Texture saltSprinklerTexture;
  
     // Customer textures
     Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
@@ -143,7 +149,58 @@ int main()
         cout << "Error loading empty bun.png" << endl;
         return -1;
     }
-   
+    if (!bunPattyTexture.loadFromFile("assets/uncooked_patty.png")) {
+        cout << "Error loading uncooked_patty.png" << endl;
+        return -1;
+   }
+    if (!cookedPattyTexture.loadFromFile("assets/cooked_patty.png")) {
+        cout << "Error loading cooked_patty.png" << endl;
+        return -1;
+   }
+    if (!bunPattyCheeseTexture.loadFromFile("assets/bun with patty + cheese.png")) {
+        cout << "Error loading bun with patty + cheese.png" << endl;
+        return -1;
+    }
+    if (!bunPattyTomatoesTexture.loadFromFile("assets/bun_tomatoes.png")) {
+        cout << "Error loading bun_tomatoes.png" << endl;
+        return -1;
+    }
+    if (!bunPattyLattuceTexture.loadFromFile("assets/bun with patty + lattuce.png")) {
+        cout << "Error loading bun with patty + lattuce.png" << endl;
+        return -1;
+    }
+    if (!bunPattyCheeseTomatoesTexture.loadFromFile("assets/bun_with_cheese+tomatoes.png")) {
+        cout << "Error loading bun_with_cheese+tomatoes.png" << endl;
+        return -1;
+    }
+    if (!bunPattyCheeseLattuceTexture.loadFromFile("assets/bun with cheese+lattuce.png")) {
+        cout << "Error loading bun with cheese+lattuce.png" << endl;
+        return -1;
+    }
+    if (!bunPattyTomatoesLattuceTexture.loadFromFile("assets/bun_with_tomatoes_+_lattuce.png")) {
+        cout << "Error loading bun_with_tomatoes_+_lattuce.png" << endl;
+        return -1;
+    }
+    if (!fullBurgerTexture.loadFromFile("assets/full_burger.png")) {
+        cout << "Error loading full_burger.png" << endl;
+        return -1;
+    }
+    if (!friesTexture.loadFromFile("assets/fries.png")) {
+        cout << "Error loading fries.png" << endl;
+        return -1;
+    }
+    if (!saltedFriesTexture.loadFromFile("assets/salted_fries.png")) {
+        cout << "Error loading salted_fries.png" << endl;
+        return -1;
+    }
+    if (!friesBoxTexture.loadFromFile("assets/fries box.png")) {
+        cout << "Error loading fries_box.png" << endl;
+        return -1;
+    }
+    if (!saltSprinklerTexture.loadFromFile("assets/salt_sprinkler.png")) {
+        cout << "Error loading salt_sprinkler.png" << endl;
+        return -1;
+    }
 
     // SPRITES 
     Sprite stationSprite(stationTexture);
@@ -161,6 +218,16 @@ int main()
     Sprite lettuceSprite(lettuceTexture);
     Sprite bun1Sprite(bun1Texture);
     Sprite bun2Sprite(bun1Texture);
+
+    Sprite bunPattySprite(bunPattyTexture);
+    Sprite cookedPattySprite(cookedPattyTexture);
+    Sprite bunPattyCheeseSprite(bunPattyCheeseTexture);
+    Sprite bunPattyLattuceSprite(bunPattyLattuceTexture);
+    Sprite bunPattyTomatoesSprite(bunPattyTomatoesTexture);
+    Sprite bunPattyCheeseTomatoesSprite(bunPattyCheeseTomatoesTexture);
+    Sprite bunPattyCheeseLattuceSprite(bunPattyCheeseLattuceTexture);
+    Sprite bunPattyTomatoesLattuceSprite(bunPattyTomatoesLattuceTexture);
+    Sprite fullBurgerSprite(fullBurgerTexture);
 
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
