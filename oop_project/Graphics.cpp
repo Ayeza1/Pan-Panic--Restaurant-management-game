@@ -15,7 +15,6 @@ int main()
 
     Game g;
     Clock clock;
-    RenderWindow window(VideoMode({ 1900, 950 }), "SFML Game Combined", sf::Style::Default);
 
     // TEXTURES 
     Texture stationTexture, lawnTexture;

@@ -15,10 +15,9 @@ Station::Station(int id = 0, int slots=1) : id(id), slots(slots)
 }
 Restaurant::Restaurant(int level) : level(level)
 {
-	stations[0] = Station(1);
-	stations[1] = Station(2);
-	stations[2] = Station(3);
-	stations[3] = Station(4);
+	stations[0] = Station(1);//fryer
+	stations[1] = Station(2);//stove
+	stations[2] = Station(3);//drink dispenser
 	if (level == 1)
 	{
 		maxC = 3;
@@ -31,19 +30,19 @@ Restaurant::Restaurant(int level) : level(level)
 	}
 	else if (level == 2)
 	{
-		maxC = 7;
-		for (int i = 0; i < 7; i++)
+		maxC = 4;
+		for (int i = 0; i < 4; i++)
 		{
-			customers[i].setPatience(15);
+			customers[i].setPatience(17);
 			customers[i].setOrderId(i);
 		}
 	}
 	else if (level == 3)
 	{
-		maxC = 10;
-		for (int i = 0; i < 10; i++)
+		maxC = 5;
+		for (int i = 0; i < 5; i++)
 		{
-			customers[i].setPatience(10);
+			customers[i].setPatience(14);
 			customers[i].setOrderId(i);
 		}
 	}
@@ -148,6 +147,7 @@ void Game::nextLevel() //function to move to next level, tentative
 	}
 	else
 	{
+		return;
 		//game ends
 	}
 }
@@ -188,7 +188,7 @@ void Station::startCooking(MenuItem* item)
 	}
 }
 
-Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 150, 5, false, 2), cola("Cola", 100, 5, false, 3) {
+Game::Game():menulist(3), burger("Burger", 250, 10, false, 2), fries("Fries", 150, 5, false, 1), cola("Cola", 100, 5, false, 3) {
 	string burgerIng = { "Bun", "Patty" };
 	string friesIng = { "Fries, Salt" };
 	string colaIng = { "Cola", "Ice" };
@@ -252,6 +252,7 @@ void MenuItem::setState(bool s) { ready = s; }
 void MenuItem::setStationId(int id) { stationid = id; }
 void MenuBook::setSize(int s) { size = s; }
 void MenuBook::setCount(int c) { count = c; }
+
 void Order::setItems(MenuItem i, int x) { items[x] = &i; }
 void Order::setStatus(bool s) { status = s; }
 void Order::setOrderID(int id) { orderID = id; }
