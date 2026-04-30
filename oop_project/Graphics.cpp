@@ -1,6 +1,6 @@
 ﻿#include <SFML/Graphics.hpp>
 #include <iostream>
-#include "classes.h"
+//#include "classes.h"
 using namespace std;
 using namespace sf;
 enum GameState { HOME, GAME };
@@ -9,10 +9,13 @@ int main()
     GameState currentState = HOME; 
    
 
-    FloatRect playBounds({ 800.f, 200.f }, { 300.f, 150.f });
+    FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
    
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
 
+   //Game g;
+   //Clock clock;
+  
     Game g;
     Clock clock;
 
@@ -20,7 +23,12 @@ int main()
     Texture stationTexture, lawnTexture;
     Texture panTexture, fryerTexture;
     Texture homeTexture;
-
+    Texture fryerwithfriesTexture;
+    //Food Texture
+    Texture cheeseTexture;
+    Texture lettuceTexture;
+    Texture bun1Texture;
+ 
     // Customer textures
     Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
     Texture cus2NeutralTexture, cus2HappyTexture, cus2SatisfiedTexture, cus2AngryTexture, cus2DecideTexture;
@@ -41,6 +49,10 @@ int main()
     }
     if(!fryerTexture.loadFromFile("assets/fryer without fries.png")) {
         cout << "Error loading fryer without fries.png" << endl;
+        return -1;
+    }
+    if (!fryerwithfriesTexture.loadFromFile("assets/fryer with fries.png")) {
+        cout << "Error loading fryer with fries.png" << endl;
         return -1;
     }
     if(!homeTexture.loadFromFile("assets/home.png")) {
@@ -110,7 +122,19 @@ int main()
         cout << "Error loading cus3 decide.png" << endl;
         return -1;
     }
-
+    if (!cheeseTexture.loadFromFile("assets/cheese.png")) {
+        cout << "Error loading cheese.png" << endl;
+        return -1;
+    }
+    if (!lettuceTexture.loadFromFile("assets/lattuce.png")) {
+        cout << "Error loading lattuce.png" << endl;
+        return -1;
+    } 
+    if (!bun1Texture.loadFromFile("assets/empty bun.png")) {
+        cout << "Error loading empty bun.png" << endl;
+        return -1;
+    }
+   
 
     // SPRITES 
     Sprite stationSprite(stationTexture);
@@ -118,8 +142,16 @@ int main()
 
     Sprite pan1(panTexture), pan2(panTexture), pan3(panTexture);
     Sprite fryerSprite(fryerTexture);
+    Sprite fryerwithfriesSprite(fryerwithfriesTexture);
 
     Sprite homeSprite(homeTexture);
+
+    //food
+    Sprite cheese1Sprite(cheeseTexture);
+    Sprite cheese2Sprite(cheeseTexture);
+    Sprite lettuceSprite(lettuceTexture);
+    Sprite bun1Sprite(bun1Texture);
+    Sprite bun2Sprite(bun1Texture);
 
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
@@ -194,17 +226,45 @@ int main()
     fryerSprite.setScale({ frierScale, frierScale });
     fryerSprite.setPosition({ 90.f, 590.f });
 
+   
+    fryerwithfriesSprite.setScale({ frierScale, frierScale });
+    fryerwithfriesSprite.setPosition({ 90.f, 590.f });
+
+
+
+    //Food
+    float cheeseScale = 100.f / cheeseTexture.getSize().x;
+    cheese1Sprite.setScale({ cheeseScale,cheeseScale });
+    cheese1Sprite.setPosition({ 300.f, 838.f });
+    cheese1Sprite.setRotation(degrees(15.f));
+    cheese2Sprite.setScale({ cheeseScale,cheeseScale });
+    cheese2Sprite.setPosition({ 240.f, 838.f });
+    cheese2Sprite.setRotation(degrees(15.f));
+
+
+    float lettuceScale = 80.f / lettuceTexture.getSize().x;
+    lettuceSprite.setScale({ lettuceScale,lettuceScale });
+    lettuceSprite.setPosition({ 930.f,845.f });
+    lettuceSprite.setRotation(degrees(-15.f));
+
+    float bunScale = 120.f / bun1Texture.getSize().x;
+    bun1Sprite.setScale({ bunScale,bunScale });
+    bun1Sprite.setPosition({ 460.f,845.f });
+    bun2Sprite.setScale({ bunScale,bunScale });
+    bun2Sprite.setPosition({ 395.f,840.f });
+
+
   
     
     while (window.isOpen())
     {
         while (const optional event = window.pollEvent())
         {
-            float timecount = clock.restart().asSeconds();
+           // float timecount = clock.restart().asSeconds();
             if (event->is<Event::Closed>())
                 window.close();
 
-            // ✅ HANDLE INPUT HERE (CORRECT PLACE)
+            
             if (currentState == HOME)
             {
                 // ENTER KEY
@@ -225,7 +285,7 @@ int main()
                             event->getIf<Event::MouseButtonPressed>()->position
                         );
 
-                        if (playBounds.contains(mousePos))
+                        if (playButton.contains(mousePos))
                         {
                             currentState = GAME;
                         }
@@ -250,10 +310,15 @@ int main()
             window.draw(pan2);
             window.draw(pan3);
             window.draw(fryerSprite);
-
+            window.draw(fryerwithfriesSprite);
             window.draw(cus1NeutralSprite);
             window.draw(cus2NeutralSprite);
             window.draw(cus3NeutralSprite);
+            window.draw(cheese1Sprite);
+            window.draw(cheese2Sprite);
+            window.draw(lettuceSprite);
+            window.draw(bun1Sprite);
+            window.draw(bun2Sprite);
         }
 
         window.display();
