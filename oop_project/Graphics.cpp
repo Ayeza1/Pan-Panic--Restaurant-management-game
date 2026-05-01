@@ -15,10 +15,8 @@ int main()
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
 
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
-
-
-
-    // TEXTURES 
+  
+   // TEXTURES 
     Texture stationTexture, lawnTexture;
     Texture panTexture;
     Texture fryerTexture;
@@ -469,28 +467,38 @@ int main()
     cus1NeutralSprite.setScale({ scaleFactor1, scaleFactor1 });
     float posY1 = counterTopY - (cus1NeutralSprite.getGlobalBounds().size.y * 1.05f);
     cus1NeutralSprite.setPosition({ 0.f, posY1 });
-    //cus2
+
     float scaleFactor2 = targetHeight / cus2NeutralTexture.getSize().y;
     cus2NeutralSprite.setScale({ scaleFactor2, scaleFactor2 });
     float posY2 = counterTopY - (cus2NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    cus2NeutralSprite.setPosition({ 0.f, posY2 });
-    //cus3
+
     float scaleFactor3 = targetHeight / cus3NeutralTexture.getSize().y;
     cus3NeutralSprite.setScale({ scaleFactor3, scaleFactor3 });
     float posY3 = counterTopY - (cus3NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    //cus4
-    cus3NeutralSprite.setPosition({ 0.f, posY3 });
+
     float scaleFactor4 = targetHeight / cus4NeutralTexture.getSize().y;
     cus4NeutralSprite.setScale({ scaleFactor4, scaleFactor4 });
     float posY4 = counterTopY - (cus4NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    cus4NeutralSprite.setPosition({ 0.f, posY4 });
-    //cus5
+
     float scaleFactor5 = targetHeight / cus5NeutralTexture.getSize().y;
     cus5NeutralSprite.setScale({ scaleFactor5, scaleFactor5 });
     float posY5 = counterTopY - (cus5NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    cus5NeutralSprite.setPosition({ 0.f, posY5 });
 
 
+    cus1NeutralSprite.setPosition({ -200.f, posY1 });
+    cus2NeutralSprite.setPosition({ -200.f, posY2 });
+    cus3NeutralSprite.setPosition({ -200.f, posY3 });
+    cus4NeutralSprite.setPosition({ -200.f, posY4 });
+    cus5NeutralSprite.setPosition({ -200.f, posY5 });
+
+
+    sf::Vector2f queueSpots[4] = {  //arary of positions in the queue
+         sf::Vector2f(1040.f, posY3),
+         sf::Vector2f(280.f, posY1),
+         sf::Vector2f(1420.f, posY4),
+         sf::Vector2f(660.f, posY2)
+
+    };
 
     // Pans
     float panScale = 150.f / panTexture.getSize().x;
@@ -774,13 +782,41 @@ int main()
     ketchupSprite.setPosition({ 920.f,550.f });
     mustardSprite.setScale({ ketchupScale ,ketchupScale });
     mustardSprite.setPosition({ 880.f,550.f });
-
+    cout << "starting\n";
+    Game g;
+    cout << "game created\n";
+    Restaurant* res = g.getRestaurant();
+    cout << "restaurant created\n";
+    Clock clock;
+    Vector2f spawnPoint(-100.f, posY1);
+    MenuBook* m = &g.getMenuList();
+    cout << "menubook created\n";
+    Customer* c = g.getRestaurant()->getCustomers();
+    cout << "customer created\n";
+    bool queue[4] = { false, false, false, false };
+    int cCount = 0, maxC = 4;//g.getRestaurant()->getMaxC();
+    float spawnTimer = 0, spawnInterval = 0;
+    if (level == 1)
+    {
+        spawnInterval = 17;
+    }
+    else if (level == 2)
+    {
+        spawnInterval = 13;
+    }
+    else if (level == 3)
+    {
+        spawnInterval = 11;
+    }
+    //bool quit = false;
 
     while (window.isOpen())
     {
+        float deltaTime = clock.restart().asSeconds();
+
         while (const optional event = window.pollEvent())
         {
-            // float timecount = clock.restart().asSeconds();
+            //float timecount = clock.restart().asSeconds();
             if (event->is<Event::Closed>())
                 window.close();
 
@@ -834,7 +870,7 @@ int main()
         }
         else if (currentState == GAME)
         {
-
+            cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;
             window.draw(lawnSprite);
             window.draw(stationSprite);
 
@@ -940,6 +976,93 @@ int main()
             window.draw(bunPattyCheeseLattuce1Sprite);
             window.draw(bunPattyTomatoesLattuce1Sprite);
             window.draw(fullBurger1Sprite);
+            spawnTimer -= deltaTime;
+            if (spawnTimer <= 0 && cCount < maxC)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (queue[i] == false)
+                    {
+                        c[cCount].setQueuePos(i);
+                        cout << "adding cusotmer cust count=" << cCount << endl;
+                        res->addCustomer(*m, queueSpots[i], spawnPoint);
+                        cout << "customer added\n";
+                        queue[i] = true;
+                        break;
+                    }
+                }
+                cCount++;
+                spawnTimer = spawnInterval;
+            }
+            for (int i = 0; i < maxC; i++)
+            {
+                if (i == 0)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus1NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                        // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 1)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus5NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 2)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus3NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                        //c[i].updatePatience(deltaTime);
+                }
+                else if (i == 3)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus4NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 4)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
+                }
+            }
+
         }
     
         window.display();

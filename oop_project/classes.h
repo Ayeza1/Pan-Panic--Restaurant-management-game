@@ -1,11 +1,11 @@
 #pragma once
 #include<iostream>
+#include <SFML/Graphics.hpp>
 using namespace std;
 
 extern int level; //global
-enum class SlotStates {
-	Idle, Occupied, Done
-};
+enum SlotStates { Idle, Occupied, Done };
+enum CustomerState { Inactive, Walking, Waiting, Served, Left};
 
 class MenuItem {
 	string name;
@@ -122,9 +122,14 @@ class Customer {
 	bool served;// ifthe customer has recievedits complete order then true
 	Order* order;
 	int orderID;
+	sf::Vector2f position;
+	sf::Vector2f target;
+	CustomerState state;
+	float speed = 200.f;
+	int queuePos;
 public:
 	Customer();
-	void arrival();
+	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
 	void update(float time);
 	//void patienceDisplay();
 	bool orderComplete();
@@ -132,21 +137,26 @@ public:
 	float getPatience();
 	Order* getOrder();
 	int getOrderId();
+	CustomerState getState();
 	void setName(string n);
 	void setPatience(float p);
-	void setOrder(Order o);
+	void setOrder(Order* o);
 	void setOrderId(int id);
+	void setTarget(sf::Vector2f pos);
+	void setState(CustomerState state);
+	void setPos(sf::Vector2f pos);
+	void setQueuePos(int s);
+	int getQueuePos();
 };
 
 class Restaurant {
-	Customer customers[5];//5 max customers
-	Station stations[3];  //3 fixed stations 
-	int level;
+	Customer customers[5];
+	Station stations[3];  //4 fixed stations 
 	int maxC;
 	int custCount;
 public:
-	Restaurant(int level);
-	void addCustomer(Customer customer, MenuBook& m);
+	Restaurant();
+	void addCustomer(MenuBook& m, sf::Vector2f pos, sf::Vector2f spawn);
 	//bool serveCustomer(Customer customer);  repetitve?since we already have orderComplete() in Customer
 	Station* getStation(MenuItem item);//matches station id to menutem id for each menuitem in order
 	Customer* getCustomers();
@@ -167,15 +177,15 @@ class Game {
 	Food burger;
 	Food fries;
 	Drinks cola;
-	float timeLeft;
+	//float timeLeft;
 public:
 	Game();
 	//void run();
-	void arrival();
+	//void arrival();
 	void orderComplete();
 	void nextLevel();
 	Restaurant* getRestaurant();
-	MenuBook getMenuList();
+	MenuBook& getMenuList();
 	Food getBurger();
 	Food getFries();
 	Drinks getCola();
@@ -192,8 +202,8 @@ public:
 	//int getTotalScore();
 	float getTotalEarnings();
 	int getCurrentScore();
-	void setTotalEarnings(int s);
-	void setCurrentScore(int s);
+	void setTotalEarnings(float s);
+	void setCurrentScore(float s);
 };
 
 
