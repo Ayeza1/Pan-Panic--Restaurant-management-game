@@ -160,7 +160,7 @@ public:
 	//bool serveCustomer(Customer customer);  repetitve?since we already have orderComplete() in Customer
 	Station* getStation(MenuItem item);//matches station id to menutem id for each menuitem in order
 	Customer* getCustomers();
-	Station* getStations();
+	Station* getStations(int ind);
 	int getLevel();
 	int getMaxC();
 	int getCustCount();
@@ -204,6 +204,6 @@ public:
 	int getCurrentScore();
 	void setTotalEarnings(float s);
 	void setCurrentScore(float s);
-};
+ };
 
 
