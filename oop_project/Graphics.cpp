@@ -6,10 +6,14 @@ using namespace sf;
 enum GameState { HOME, GAME };
 int main()
 {
+    Game game;
     GameState currentState = HOME; 
    
 
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
+    RectangleShape topBar({ 1900.f, 80.f }); 
+    topBar.setFillColor(Color(50, 50, 50));        
+    topBar.setPosition({ 0.f, 0.f });                
    
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
   
@@ -264,8 +268,25 @@ int main()
         cout << "Error loading iced drink.png" << endl;
         return -1;
     }
+    //Text
 
+    Font font;
+    if (!font.openFromFile("assets/font.ttf"))
+    {
+        cout << "Error loading font\n";
+    }
+   
+    Text levelText(font, "Level: 1", 30);
+    levelText.setFillColor(Color::White);
+    levelText.setPosition({ 20.f, 20.f });
 
+    Text scoreText(font, "Score: 0", 30);
+    scoreText.setFillColor(Color::White);
+    scoreText.setPosition({ 1600.f, 20.f });
+
+	Text customersServedText(font, "Customers Served: 0", 30);
+	customersServedText.setFillColor(Color::White);
+	customersServedText.setPosition({ 800.f, 20.f });
 
 
     // SPRITES 
@@ -746,8 +767,12 @@ int main()
                 }
             }
         }
+        
 
-        window.clear(Color::White);
+
+        window.clear(Color(50, 50, 50));
+
+
 
         if (currentState == HOME)
         {
@@ -755,9 +780,24 @@ int main()
         }
         else if (currentState == GAME)
         {
+            //Level Logic
+            if (level == 1)
+                levelText.setString("Level 1: Easy");
+            else if (level == 2)
+                levelText.setString("Level 2: Medium");
+            else if (level == 3)
+                levelText.setString("Level 3: Hard");
+
+            //Customer logic
+          
+
  
             window.draw(lawnSprite);
             window.draw(stationSprite);
+            window.draw(topBar);
+            window.draw(levelText);
+            window.draw(scoreText);
+			window.draw(customersServedText);
 
             window.draw(pan1);
             window.draw(pan2);
@@ -855,3 +895,6 @@ int main()
         window.display();
     }
 }
+
+
+//cout <<res.getcuscount() << endl;  for customer count testing   int getCustCount();

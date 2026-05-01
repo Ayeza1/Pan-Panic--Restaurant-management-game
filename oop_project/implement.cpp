@@ -5,7 +5,7 @@ string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saar
 MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
-Station::Station(int id = 0, int slots=1) : id(id), slots(slots)
+Station::Station(int id=0 , int slots=1) : id(id), slots(slots)
 {
 	for (int i = 0; i < 4; i++) {
 		states[i] = SlotStates::Idle;
@@ -19,6 +19,7 @@ Restaurant::Restaurant(int level) : level(level)
 	stations[0] = Station(1);//fryer
 	stations[1] = Station(2);//stove
 	stations[2] = Station(3);//drink dispenser
+	custCount = 0;
 	if (level == 1)
 	{
 		maxC = 3;
@@ -259,20 +260,24 @@ void Order::setStatus(bool s) { status = s; }
 void Order::setOrderID(int id) { orderID = id; }
 void Order::setNumItems(int n) { numItems = n; }
 void Order::setCooked(bool c, int i) { cooked[i] = c; }
+
 void Station::setStates(SlotStates s, int i) { states[i] = s; }
 void Station::setCookTimer(float t, int i) { cookTimer[i] = t; }
 void Station::setBurnTimer(float t, int i) { burnTimer[i] = t; }
 void Station::setSlots(int s) { slots = s; }
 void Station::setId(int id) { id = id; }
+
 void Customer::setName(string n) { name = n; }
 void Customer::setPatience(float p) { patience = p; }
 void Customer::setOrder(Order o) { order = &o; }
 void Customer::setOrderId(int id) { orderID = id; }
+
 void Restaurant::setCustomers(Customer c, int i) { customers[i] = c; }
 void Restaurant::setStations(Station s, int i) { stations[i] = s; }
 void Restaurant::setLevel(int l) { level = l; }
 void Restaurant::setMaxC(int m) { maxC = m; }
 void Restaurant::setCustCount(int c) { custCount = c; }
+
 void Game::setTimeLeft(float t) { timeLeft = t; }
 void ScoreManager::setTotalEarnings(int s) { totalEarnings = s; }
 void ScoreManager::setCurrentScore(int s) { currentScore = s; }
