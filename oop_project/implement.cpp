@@ -287,6 +287,7 @@ float Customer::getPatience() { return patience; }
 Order* Customer::getOrder() { return order; }
 int Customer::getOrderId() { return orderID; }
 CustomerState Customer::getState() { return state; }
+
 int Customer::getQueuePos() { return queuePos; }
 Customer* Restaurant::getCustomers() { return customers; }
 Station* Restaurant::getStations() { return stations; }
