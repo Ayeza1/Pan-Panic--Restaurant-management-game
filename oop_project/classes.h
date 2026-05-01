@@ -198,7 +198,6 @@ class ScoreManager {
 public:
 	//float calculateScore(float patienceLeft, float maxPatience, float basePrice);
 	//void addEarnings(float amount);
-	//int getTotalScore();
 	float getTotalEarnings();
 	int getCurrentScore();
 	void setTotalEarnings(float s);

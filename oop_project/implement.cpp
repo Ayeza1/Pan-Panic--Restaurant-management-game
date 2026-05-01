@@ -17,9 +17,9 @@ Station::Station(int id = 0, int slots=1) : id(id), slots(slots)
 Restaurant::Restaurant() 
 {
 	cout << "restaruant ocnstructor called\n";
-	stations[0] = Station(1);//fryer
-	stations[1] = Station(2);//stove
-	stations[2] = Station(3);//drink dispenser
+	stations[0] = Station(1,3);//fryer
+	stations[1] = Station(2,1);//stove
+	stations[2] = Station(3,3);//drink dispenser
 	custCount = 0;
 	maxC = 0;
 	if (level == 1)
@@ -238,13 +238,15 @@ void Station::startCooking(MenuItem* item)
 	{
 		states[slot] = SlotStates::Occupied;
 		cookTimer[slot] = item->getCookingTime();
-		itemtomake[slot]=item;
+		itemtomake[slot] = new MenuItem(*item);
 	}
+	else
+		return;
 }
 
 Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 150, 5, false, 2), cola("Cola", 100, 5, false, 3) {
 	cout << "gamme constructor called\n";
-	string burgerIng[] = {"Bun", "Patty"};
+	string burgerIng[] = {"Bun", "Patty", "Cheese", "Lettuce", "Tomato"};
 	string friesIng[] = {"Fries", "Salt"};
 	string colaIng[] = {"Cola", "Ice"};
 	burger.addIngredients(burgerIng, 2);

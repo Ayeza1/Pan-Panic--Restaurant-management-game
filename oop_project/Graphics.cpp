@@ -12,8 +12,7 @@ int friesbox2state = 0;
 int friesbox3state = 0;
 
 enum BurgerState { Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
-bool pattyOnStation = false, pattyCooked = false;
-int pattySlot = -1;
+
 BurgerState plates[4] = { Empty, Empty, Empty, Empty };
 int main()
 {
@@ -492,6 +491,13 @@ int main()
     cus5NeutralSprite.setScale({ scaleFactor5, scaleFactor5 });
     float posY5 = counterTopY - (cus5NeutralSprite.getGlobalBounds().size.y * 1.05f);
 
+    Sprite panPattySprites[3] = {
+        Sprite(uncookedpattyTexture),
+        Sprite(uncookedpattyTexture),
+        Sprite(uncookedpattyTexture)
+    };
+    bool hasPanPatty[3] = { false, false, false };
+
 
     cus1NeutralSprite.setPosition({ -200.f, posY1 });
     cus2NeutralSprite.setPosition({ -200.f, posY2 });
@@ -517,6 +523,15 @@ int main()
     pan1.setPosition({ 305.f, 695.f });
     pan2.setPosition({ 475.f, 635.f });
     pan3.setPosition({ 585.f, 705.f });
+
+
+    float panPattyScale = 120.f / uncookedpattyTexture.getSize().x;
+    panPattySprites[0].setScale({ panPattyScale, panPattyScale });
+    panPattySprites[0].setPosition(pan1.getPosition());
+    panPattySprites[1].setScale({ panPattyScale, panPattyScale });
+    panPattySprites[1].setPosition(pan2.getPosition());
+    panPattySprites[2].setScale({ panPattyScale, panPattyScale });
+    panPattySprites[2].setPosition(pan3.getPosition());
 
     // Fryer
     float frierScale = 200.f / fryerTexture.getSize().x;
@@ -910,46 +925,79 @@ int main()
                         }
 
                         // patty topan
-                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos)
-                            && !pattyOnStation && !pattyCooked)
+                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos))
                         {
                             int slot = stove->freeSlot();
                             if (slot != -1)
                             {
                                 stove->startCooking(&g.getBurger());
-                                pattyOnStation = true;
-                                pattySlot = slot;
-                                if (slot == 0)   
-                                    uncookedPatty1Sprite.setPosition(pan1.getPosition());
-                                else if (slot == 1)
-                                    uncookedPatty1Sprite.setPosition(pan2.getPosition());
-                                else          
-                                    uncookedPatty1Sprite.setPosition(pan3.getPosition());
+                                hasPanPatty[slot] = true;
+                                panPattySprites[slot].setColor(sf::Color::White); // reset color
                             }
                             else cout << "No free pan!" << endl;
                         }
 
+
                         // patty to plate
-                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos) && pattyCooked)
+                        else if (hasPanPatty[0] && panPattySprites[0].getGlobalBounds().contains(mousePos))
                         {
-                            bool placed = false;
-                            for (int i = 0; i < 4; i++)
+                            if (*stove->getStates(0) == SlotStates::Done)
                             {
-                                if (plates[i] == hasBun)
+                                bool placed = false;
+                                for (int i = 0; i < 4; i++)
                                 {
-                                    plates[i] = hasPatty;
-                                    placed = true;
-                                    pattyCooked = false;
-                                    stove->resetSlot(pattySlot);
-                                    pattySlot = -1;
-                                    uncookedPatty1Sprite.setPosition({ 580.f, 855.f });
-                                    uncookedPatty1Sprite.setColor(sf::Color::White);
-                                    break;
+                                    if (plates[i] == hasBun)
+                                    {
+                                        plates[i] = hasPatty;
+                                        placed = true;
+                                        hasPanPatty[0] = false;
+                                        stove->resetSlot(0);
+                                        break;
+                                    }
                                 }
+                                if (!placed) cout << "Place bun first!" << endl;
                             }
-                            if (!placed) cout << "Place bun first!" << endl;
                         }
 
+                        else if (hasPanPatty[1] && panPattySprites[1].getGlobalBounds().contains(mousePos))
+                        {
+                            if (*stove->getStates(1) == SlotStates::Done)
+                            {
+                                bool placed = false;
+                                for (int i = 0; i < 4; i++)
+                                {
+                                    if (plates[i] == hasBun)
+                                    {
+                                        plates[i] = hasPatty;
+                                        placed = true;
+                                        hasPanPatty[1] = false;
+                                        stove->resetSlot(1);
+                                        break;
+                                    }
+                                }
+                                if (!placed) cout << "Place bun first!" << endl;
+                            }
+                        }
+
+                        else if (hasPanPatty[2] && panPattySprites[2].getGlobalBounds().contains(mousePos))
+                        {
+                            if (*stove->getStates(2) == SlotStates::Done)
+                            {
+                                bool placed = false;
+                                for (int i = 0; i < 4; i++)
+                                {
+                                    if (plates[i] == hasBun)
+                                    {
+                                        plates[i] = hasPatty;
+                                        placed = true;
+                                        hasPanPatty[2] = false;
+                                        stove->resetSlot(2);
+                                        break;
+                                    }
+                                }
+                                if (!placed) cout << "Place bun first!" << endl;
+                            }
+                        }
                         // CHEESE
                         else if (cheese1Sprite.getGlobalBounds().contains(mousePos) || cheese2Sprite.getGlobalBounds().contains(mousePos))
                         {
@@ -1099,6 +1147,8 @@ int main()
             window.draw(bun2Sprite);
             window.draw(uncookedPatty1Sprite);
             window.draw(uncookedPatty2Sprite);
+
+            
             //empty drink
             window.draw(emptyDrink1Sprite);
             window.draw(emptyDrink2Sprite);
@@ -1323,23 +1373,29 @@ int main()
 
             stove->update(deltaTime);
 
-            if (pattyOnStation) {
-                if (*stove->getStates(pattySlot) == SlotStates::Done) {
-                    pattyCooked = true;
-                    pattyOnStation = false;
-                    uncookedPatty1Sprite.setColor(Color(180, 100, 50));
-                }
-                if (*stove->getStates(pattySlot) == SlotStates::Burned) {
-                    pattyOnStation = false;
-                    pattyCooked = false;
-                    stove->resetSlot(pattySlot);
-                    pattySlot = -1;
-                    uncookedPatty1Sprite.setPosition({ 580.f,855.f });
-                    uncookedPatty1Sprite.setColor(sf::Color::White);
-                    cout << "Burned! Try again." << endl;
+            for (int slot = 0; slot < 3; slot++)
+            {
+                if (hasPanPatty[slot])
+                {
+                    if (*stove->getStates(slot) == SlotStates::Done)
+                    {
+                        // turn brown to show it's cooked
+                        panPattySprites[slot].setColor(Color(180, 100, 50));
+                    }
+                    if (*stove->getStates(slot) == SlotStates::Burned)
+                    {
+                        // patty burned - remove it
+                        hasPanPatty[slot] = false;
+                        panPattySprites[slot].setColor(sf::Color::White);
+                        stove->resetSlot(slot);
+                        cout << "Slot " << slot << " burned! Try again." << endl;
+                    }
                 }
             }
 
+            if (hasPanPatty[0]) window.draw(panPattySprites[0]);
+            if (hasPanPatty[1]) window.draw(panPattySprites[1]);
+            if (hasPanPatty[2]) window.draw(panPattySprites[2]);
         }
         window.display();
     }
