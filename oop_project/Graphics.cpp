@@ -877,16 +877,35 @@ int main()
                                     friesbox1state = 1;
                                 }
                             }
+                            if (fryerisFull && friesbox1state != 0 && friesbox2state != 0 && friesbox3state != 0) {
+                                fryerisFull = fryerisFull;
+                            }
+                            else {
+                                fryerisFull = !fryerisFull;
+
+                            }
                            
                         }
-                        if (fryerisFull && friesbox1state!=0 && friesbox2state != 0 && friesbox3state != 0) {
-                            fryerisFull = fryerisFull;
-                        }
-                        else {
-                            fryerisFull = !fryerisFull;
 
-                        }
+                    }
+                }
+                if (event->is<Event::MouseButtonPressed>()) {
+                    auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
+                    if (mouseEvent->button == Mouse::Button::Left) {
+                        Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
 
+                        if (saltSprite.getGlobalBounds().contains(mousePos)) {
+
+                            if(friesbox1state == 1) {
+                                friesbox1state = 2;
+                            }
+                            else if (friesbox2state == 1) {
+                                friesbox2state = 2;
+                            }
+                            else if (friesbox3state == 1) {
+                                friesbox3state = 2;
+							}
+                        }
                     }
                 }
             }
