@@ -2,7 +2,7 @@
 #include<iostream>
 using namespace std;
 
-int level = 1; //global
+extern int level; //global
 enum class SlotStates {
 	Idle, Occupied, Done
 };
