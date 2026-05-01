@@ -1,6 +1,6 @@
 ﻿#include <SFML/Graphics.hpp>
 #include <iostream>
-//#include "classes.h"
+#include "classes.h"
 using namespace std;
 using namespace sf;
 enum GameState { HOME, GAME };
@@ -12,11 +12,8 @@ int main()
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
    
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
-
-   //Game g;
-   //Clock clock;
   
-    // TEXTURES 
+   // TEXTURES 
     Texture stationTexture, lawnTexture;
     Texture panTexture, fryerTexture;
     Texture homeTexture;
@@ -204,9 +201,16 @@ int main()
     float posY2 = counterTopY - (cus2NeutralSprite.getGlobalBounds().size.y * 1.05f);
     float posY3 = counterTopY - (cus3NeutralSprite.getGlobalBounds().size.y * 1.05f);
 
-    cus1NeutralSprite.setPosition({ 0.f, posY1 });
-    cus2NeutralSprite.setPosition({ 0.f, posY2 });
-    cus3NeutralSprite.setPosition({ 0.f, posY3 });
+    cus1NeutralSprite.setPosition({ -200.f, posY1 });
+    cus2NeutralSprite.setPosition({ -200.f, posY2 });
+    cus3NeutralSprite.setPosition({ -200.f, posY3 });
+
+    sf::Vector2f queueSpots[4] = {  //arary of positions in the queue
+         sf::Vector2f(210.f, posY1),
+         sf::Vector2f(520.f, posY1),
+         sf::Vector2f(850.f, posY1),
+         sf::Vector2f(1160.f, posY1),
+    };
 
     // Pans
     float panScale = 150.f / panTexture.getSize().x;
@@ -250,14 +254,42 @@ int main()
     bun2Sprite.setScale({ bunScale,bunScale });
     bun2Sprite.setPosition({ 395.f,840.f });
 
-
+    cout << "starting\n";
+    Game g;
+    cout << "game created\n";
+    Restaurant* res = g.getRestaurant();
+    cout << "restaurant created\n";
+    Clock clock;
+    Vector2f spawnPoint(-100.f, posY1);
+    MenuBook* m = &g.getMenuList();
+    cout << "menubook created\n";
+    Customer* c = g.getRestaurant()->getCustomers();
+    cout << "customer created\n";
+    bool queue[4] = { false, false, false, false };
+    int cCount = 0, maxC = 3;//g.getRestaurant()->getMaxC();
+    float spawnTimer = 0, spawnInterval = 0;
+    if (level == 1)
+    {
+        spawnInterval = 17;
+    }
+    else if (level == 2)
+    {
+        spawnInterval = 13;
+    }
+    else if (level == 3)
+    {
+        spawnInterval = 11;
+    }
+    //bool quit = false;
   
     
     while (window.isOpen())
     {
+        float deltaTime = clock.restart().asSeconds();
+
         while (const optional event = window.pollEvent())
         {
-           // float timecount = clock.restart().asSeconds();
+            //float timecount = clock.restart().asSeconds();
             if (event->is<Event::Closed>())
                 window.close();
 
@@ -299,7 +331,7 @@ int main()
         }
         else if (currentState == GAME)
         {
- 
+            cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;
             window.draw(lawnSprite);
             window.draw(stationSprite);
 
@@ -316,6 +348,68 @@ int main()
             window.draw(lettuceSprite);
             window.draw(bun1Sprite);
             window.draw(bun2Sprite);
+
+            spawnTimer -= deltaTime;
+            if (spawnTimer <= 0 && cCount < maxC)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (queue[i] == false)
+                    {
+                        c[cCount].setQueuePos(i);
+                        cout << "adding cusotmer cust count=" << cCount << endl;
+                        res->addCustomer(*m, queueSpots[i], spawnPoint);
+                        cout << "customer added\n";
+                        queue[i] = true;
+                        break;
+                    }
+                }
+                cCount++;
+                spawnTimer = spawnInterval;
+            }
+            for (int i = 0; i < maxC; i++)
+            {
+                if (i == 0)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus1NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                        // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 1)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 2)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus3NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                        //c[i].updatePatience(deltaTime);
+                }
+            }
+            
         }
 
         window.display();
