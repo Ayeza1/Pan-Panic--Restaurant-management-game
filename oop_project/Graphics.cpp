@@ -7,6 +7,9 @@ enum GameState { HOME, GAME };
 bool fryerisFull = false;
 bool juiceisfull = false;
 bool icedjuice = false;
+int friesbox1state = 0;
+int friesbox2state = 0;
+int friesbox3state = 0;
 int main()
 {
     GameState currentState = HOME;
@@ -855,8 +858,35 @@ int main()
                         Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
 
                         if (fryerSprite.getGlobalBounds().contains(mousePos)) {
-                            fryerisFull = !fryerisFull;
+                            if (fryerisFull) {
+                                if (friesbox1state == 2 || friesbox1state == 1) {
+                                    if (friesbox2state == 2 || friesbox2state == 1) {
+                                        if (friesbox3state == 2 || friesbox3state == 1) {
+
+                                        }
+                                        else {
+                                            friesbox3state = 1;
+                                        }
+
+                                    }
+                                    else {
+                                        friesbox2state = 1;
+                                    }
+                                }
+                                else {
+                                    friesbox1state = 1;
+                                }
+                            }
+                           
                         }
+                        if (fryerisFull && friesbox1state!=0 && friesbox2state != 0 && friesbox3state != 0) {
+                            fryerisFull = fryerisFull;
+                        }
+                        else {
+                            fryerisFull = !fryerisFull;
+
+                        }
+
                     }
                 }
             }
@@ -920,21 +950,39 @@ int main()
             window.draw(plate2Sprite);
             window.draw(plate3Sprite);
             //fries box
-            window.draw(friesboxSprite);
-            window.draw(friesbox1Sprite);
-            window.draw(friesbox2Sprite);
-            //fries box
+            if(friesbox1state == 0) {
+                window.draw(friesboxSprite);
+            }
+            else if (friesbox1state==1) {
+				window.draw(friesSprite);
+            }
+            else if(friesbox1state==2)
+            {
+				window.draw(saltedFriesSprite);
+            }
+            if (friesbox2state == 0) {
+                window.draw(friesbox1Sprite);
+            }
+            else if (friesbox2state==1) {
+				window.draw(fries1Sprite);
+            }
+			else if (friesbox2state == 2)
+            {
+				window.draw(saltedFries1Sprite);
 
-            window.draw(friesSprite);
-            window.draw(fries1Sprite);
-            window.draw(fries2Sprite);
-            //salted fries
-            window.draw(saltedFriesSprite);
-            window.draw(saltedFries1Sprite);
-            window.draw(saltedFries2Sprite);
-            window.draw(saltSprite);
-
+            }
+             if (friesbox3state==1) {
+				window.draw(fries2Sprite);
+            }
+            else if (friesbox3state == 0) {
+                window.draw(friesbox2Sprite);
+            }
+			else if (friesbox3state == 2)
+            {
+				window.draw(saltedFries2Sprite);
+            }
             window.draw(ketchupSprite);
+            window.draw(saltSprite);
             window.draw(mustardSprite);
             //burger4
             window.draw(Bun4Sprite);
