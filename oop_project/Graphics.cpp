@@ -422,7 +422,7 @@ int main()
     fullBurgerSprite.setScale({ burgerScale ,burgerScale });
     fullBurgerSprite.setPosition({ 790.f,650.f });
 
-    //utensils
+    //empty drink
 	float emptyDrinkScale = 200.f / emptydrinkTexture.getSize().x;
 	emptyDrink1Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
 	emptyDrink1Sprite.setPosition({ 1490.f, 657.f });
@@ -431,6 +431,8 @@ int main()
 	emptyDrink3Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
     emptyDrink3Sprite.setPosition({ 1610.f, 657.f });
 
+
+    //plate stack
     float platestackScale = 150.f / platestackTexture.getSize().x;
     platestackSprite.setScale({ platestackScale,platestackScale });
     platestackSprite.setPosition({ 790.f,590.f });
