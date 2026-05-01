@@ -10,6 +10,11 @@ bool icedjuice = false;
 int friesbox1state = 0;
 int friesbox2state = 0;
 int friesbox3state = 0;
+
+enum BurgerState { Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
+bool pattyOnStation = false, pattyCooked = false;
+int pattySlot = -1;
+BurgerState plates[4] = { Empty, Empty, Empty, Empty };
 int main()
 {
     GameState currentState = HOME;
@@ -816,6 +821,8 @@ int main()
     while (window.isOpen())
     {
         float deltaTime = clock.restart().asSeconds();
+        Station* stove = res->getStations(0);
+        
 
         while (const optional event = window.pollEvent())
         {
@@ -884,11 +891,154 @@ int main()
                                 fryerisFull = !fryerisFull;
 
                             }
-                           
+
+                        }
+                        // need bun first then patty then toppings
+
+                        // bun
+                        if (bun1Sprite.getGlobalBounds().contains(mousePos) ||
+                            bun2Sprite.getGlobalBounds().contains(mousePos))
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == Empty)
+                                {
+                                    plates[i] = hasBun;
+                                    break;
+                                }
+                            }
                         }
 
+                        // patty topan
+                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos)
+                            && !pattyOnStation && !pattyCooked)
+                        {
+                            int slot = stove->freeSlot();
+                            if (slot != -1)
+                            {
+                                stove->startCooking(&g.getBurger());
+                                pattyOnStation = true;
+                                pattySlot = slot;
+                                if (slot == 0)   
+                                    uncookedPatty1Sprite.setPosition(pan1.getPosition());
+                                else if (slot == 1)
+                                    uncookedPatty1Sprite.setPosition(pan2.getPosition());
+                                else          
+                                    uncookedPatty1Sprite.setPosition(pan3.getPosition());
+                            }
+                            else cout << "No free pan!" << endl;
+                        }
+
+                        // patty to plate
+                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos) && pattyCooked)
+                        {
+                            bool placed = false;
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == hasBun)
+                                {
+                                    plates[i] = hasPatty;
+                                    placed = true;
+                                    pattyCooked = false;
+                                    stove->resetSlot(pattySlot);
+                                    pattySlot = -1;
+                                    uncookedPatty1Sprite.setPosition({ 580.f, 855.f });
+                                    uncookedPatty1Sprite.setColor(sf::Color::White);
+                                    break;
+                                }
+                            }
+                            if (!placed) cout << "Place bun first!" << endl;
+                        }
+
+                        // CHEESE
+                        else if (cheese1Sprite.getGlobalBounds().contains(mousePos) || cheese2Sprite.getGlobalBounds().contains(mousePos))
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == hasPatty)
+                                {
+                                    plates[i] = hasCheese;
+                                    break;
+                                }
+                                else if (plates[i] == hasLettuce)
+                                {
+                                    plates[i] = hasCheese_Lettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasTomato)
+                                {
+                                    plates[i] = hasCheese_Tomato;
+                                    break;
+                                }
+                                else if (plates[i] == hasTomato_lettuce)
+                                {
+                                    plates[i] = full;
+                                    break;
+                                }
+                            }
+                        }
+
+                        // LETTUCE 
+                        else if (lettuceSprite.getGlobalBounds().contains(mousePos))
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == hasPatty)
+                                {
+                                    plates[i] = hasLettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasCheese)
+                                {
+                                    plates[i] = hasCheese_Lettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasTomato)
+                                {
+                                    plates[i] = hasTomato_lettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasCheese_Tomato)
+                                {
+                                    plates[i] = full;
+                                    break;
+                                }
+
+                            }
+                        }
+
+                        // TOMATO click
+                        else if (tomatoSprite.getGlobalBounds().contains(mousePos))
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == hasPatty)
+                                {
+                                    plates[i] = hasTomato;
+                                    break;
+                                }
+                                else if (plates[i] == hasCheese)
+                                {
+                                    plates[i] = hasCheese_Tomato;
+                                    break;
+                                }
+                                else if (plates[i] == hasLettuce)
+                                {
+                                    plates[i] = hasTomato_lettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasCheese_Lettuce)
+                                {
+                                    plates[i] = full;
+                                    break;
+                                }
+                                // if already has tomato, skip (prevents double add)
+                            }
+                        }
                     }
+
                 }
+
                 if (event->is<Event::MouseButtonPressed>()) {
                     auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
                     if (mouseEvent->button == Mouse::Button::Left) {
@@ -933,7 +1083,7 @@ int main()
             else {
                 window.draw(fryerSprite);
             }
-             //customers
+            //customers
             window.draw(cus1NeutralSprite);
             window.draw(cus2NeutralSprite);
             window.draw(cus3NeutralSprite);
@@ -969,80 +1119,121 @@ int main()
             window.draw(plate2Sprite);
             window.draw(plate3Sprite);
             //fries box
-            if(friesbox1state == 0) {
+            if (friesbox1state == 0) {
                 window.draw(friesboxSprite);
             }
-            else if (friesbox1state==1) {
-				window.draw(friesSprite);
+            else if (friesbox1state == 1) {
+                window.draw(friesSprite);
             }
-            else if(friesbox1state==2)
+            else if (friesbox1state == 2)
             {
-				window.draw(saltedFriesSprite);
+                window.draw(saltedFriesSprite);
             }
             if (friesbox2state == 0) {
                 window.draw(friesbox1Sprite);
             }
-            else if (friesbox2state==1) {
-				window.draw(fries1Sprite);
+            else if (friesbox2state == 1) {
+                window.draw(fries1Sprite);
             }
-			else if (friesbox2state == 2)
+            else if (friesbox2state == 2)
             {
-				window.draw(saltedFries1Sprite);
+                window.draw(saltedFries1Sprite);
 
             }
-             if (friesbox3state==1) {
-				window.draw(fries2Sprite);
+            if (friesbox3state == 1) {
+                window.draw(fries2Sprite);
             }
             else if (friesbox3state == 0) {
                 window.draw(friesbox2Sprite);
             }
-			else if (friesbox3state == 2)
+            else if (friesbox3state == 2)
             {
-				window.draw(saltedFries2Sprite);
+                window.draw(saltedFries2Sprite);
             }
             window.draw(ketchupSprite);
             window.draw(saltSprite);
             window.draw(mustardSprite);
-            //burger4
-            window.draw(Bun4Sprite);
-            window.draw(bunPatty4Sprite);
-            window.draw(bunPattyCheese4Sprite);
-            window.draw(bunPattyLattuce4Sprite);
-            window.draw(bunPattyTomatoes4Sprite);
-            window.draw(bunPattyCheeseTomatoes4Sprite);
-            window.draw(bunPattyCheeseLattuce4Sprite);
-            window.draw(bunPattyTomatoesLattuce4Sprite);
-            window.draw(fullBurger4Sprite);
-            //burger3
-            window.draw(Bun3Sprite);
-            window.draw(bunPatty3Sprite);
-            window.draw(bunPattyCheese3Sprite);
-            window.draw(bunPattyLattuce3Sprite);
-            window.draw(bunPattyTomatoes3Sprite);
-            window.draw(bunPattyCheeseTomatoes3Sprite);
-            window.draw(bunPattyCheeseLattuce3Sprite);
-            window.draw(bunPattyTomatoesLattuce3Sprite);
-            window.draw(fullBurger3Sprite);
-            //burger2
-            window.draw(Bun2Sprite);
-            window.draw(bunPatty2Sprite);
-            window.draw(bunPattyCheese2Sprite);
-            window.draw(bunPattyLattuce2Sprite);
-            window.draw(bunPattyTomatoes2Sprite);
-            window.draw(bunPattyCheeseTomatoes2Sprite);
-            window.draw(bunPattyCheeseLattuce2Sprite);
-            window.draw(bunPattyTomatoesLattuce2Sprite);
-            window.draw(fullBurger2Sprite);
-            //burger1
-            window.draw(Bun1Sprite);
-            window.draw(bunPatty1Sprite);
-            window.draw(bunPattyCheese1Sprite);
-            window.draw(bunPattyLattuce1Sprite);
-            window.draw(bunPattyTomatoes1Sprite);
-            window.draw(bunPattyCheeseTomatoes1Sprite);
-            window.draw(bunPattyCheeseLattuce1Sprite);
-            window.draw(bunPattyTomatoesLattuce1Sprite);
-            window.draw(fullBurger1Sprite);
+
+            // plate 0
+            if (plates[0] == hasBun)         
+                window.draw(Bun4Sprite);
+            else if (plates[0] == hasPatty)       
+                window.draw(bunPatty4Sprite);
+            else if (plates[0] == hasCheese)    
+                window.draw(bunPattyCheese4Sprite);
+            else if (plates[0] == hasLettuce)   
+                window.draw(bunPattyLattuce4Sprite);
+            else if (plates[0] == hasTomato)    
+                window.draw(bunPattyTomatoes4Sprite);
+            else if (plates[0] == hasCheese_Tomato) 
+                window.draw(bunPattyCheeseTomatoes4Sprite);
+            else if (plates[0] == hasCheese_Lettuce)
+                window.draw(bunPattyCheeseLattuce4Sprite);
+            else if (plates[0] == hasTomato_lettuce)
+                window.draw(bunPattyTomatoesLattuce4Sprite);
+            else if (plates[0] == full)         
+                window.draw(fullBurger4Sprite);
+
+            // plate 1 
+            if (plates[1] == hasBun)          
+                window.draw(Bun3Sprite);
+            else if (plates[1] == hasPatty)    
+                window.draw(bunPatty3Sprite);
+            else if (plates[1] == hasCheese)   
+                window.draw(bunPattyCheese3Sprite);
+            else if (plates[1] == hasLettuce)  
+                window.draw(bunPattyLattuce3Sprite);
+            else if (plates[1] == hasTomato)   
+                window.draw(bunPattyTomatoes3Sprite);
+            else if (plates[1] == hasCheese_Tomato)
+                window.draw(bunPattyCheeseTomatoes3Sprite);
+            else if (plates[1] == hasCheese_Lettuce)
+                window.draw(bunPattyCheeseLattuce3Sprite);
+            else if (plates[1] == hasTomato_lettuce)
+                window.draw(bunPattyTomatoesLattuce3Sprite);
+            else if (plates[1] == full)          
+                window.draw(fullBurger3Sprite);
+
+            // plate 2
+            if (plates[2] == hasBun)   
+                window.draw(Bun2Sprite);
+            else if (plates[2] == hasPatty)  
+                window.draw(bunPatty2Sprite);
+            else if (plates[2] == hasCheese) 
+                window.draw(bunPattyCheese2Sprite);
+            else if (plates[2] == hasLettuce)  
+                window.draw(bunPattyLattuce2Sprite);
+            else if (plates[2] == hasTomato)  
+                window.draw(bunPattyTomatoes2Sprite);
+            else if (plates[2] == hasCheese_Tomato) 
+                window.draw(bunPattyCheeseTomatoes2Sprite);
+            else if (plates[2] == hasCheese_Lettuce)
+                window.draw(bunPattyCheeseLattuce2Sprite);
+            else if (plates[2] == hasTomato_lettuce)
+                window.draw(bunPattyTomatoesLattuce2Sprite);
+            else if (plates[2] == full)       
+                window.draw(fullBurger2Sprite);
+
+            // plate 3 
+            if (plates[3] == hasBun)         
+                window.draw(Bun1Sprite);
+            else if (plates[3] == hasPatty) 
+                window.draw(bunPatty1Sprite);
+            else if (plates[3] == hasCheese) 
+                window.draw(bunPattyCheese1Sprite);
+            else if (plates[3] == hasLettuce) 
+                window.draw(bunPattyLattuce1Sprite);
+            else if (plates[3] == hasTomato)    
+                window.draw(bunPattyTomatoes1Sprite);
+            else if (plates[3] == hasCheese_Tomato) 
+                window.draw(bunPattyCheeseTomatoes1Sprite);
+            else if (plates[3] == hasCheese_Lettuce)
+                window.draw(bunPattyCheeseLattuce1Sprite);
+            else if (plates[3] == hasTomato_lettuce)
+                window.draw(bunPattyTomatoesLattuce1Sprite);
+            else if (plates[3] == full)           
+                window.draw(fullBurger1Sprite);
+
             spawnTimer -= deltaTime;
             if (spawnTimer <= 0 && cCount < maxC)
             {
@@ -1130,8 +1321,26 @@ int main()
                 }
             }
 
+            stove->update(deltaTime);
+
+            if (pattyOnStation) {
+                if (*stove->getStates(pattySlot) == SlotStates::Done) {
+                    pattyCooked = true;
+                    pattyOnStation = false;
+                    uncookedPatty1Sprite.setColor(Color(180, 100, 50));
+                }
+                if (*stove->getStates(pattySlot) == SlotStates::Burned) {
+                    pattyOnStation = false;
+                    pattyCooked = false;
+                    stove->resetSlot(pattySlot);
+                    pattySlot = -1;
+                    uncookedPatty1Sprite.setPosition({ 580.f,855.f });
+                    uncookedPatty1Sprite.setColor(sf::Color::White);
+                    cout << "Burned! Try again." << endl;
+                }
+            }
+
         }
-    
         window.display();
     }
 }
