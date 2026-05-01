@@ -73,7 +73,7 @@ public:
 	//void removeItem();
 	bool Complete();
 	//void findItem();
-	//void display();
+	void display(sf::Vector2f customerPos, sf::CircleShape& circle);
 	//bool match();
 	MenuItem* getItems();
 	bool getStatus();
@@ -129,7 +129,7 @@ class Customer {
 	int queuePos;
 public:
 	Customer();
-	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
+	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint, sf::CircleShape& circle);
 	void update(float time);
 	//void patienceDisplay();
 	bool orderComplete();

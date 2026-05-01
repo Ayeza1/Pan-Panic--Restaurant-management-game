@@ -93,7 +93,7 @@ float MenuItem::cookTime()
 {
 	return cookingTime;
 }
-void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f spawnPoint)
+void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f spawnPoint, sf::CircleShape& circle)
 {
 	if (position != target)
 	{
@@ -106,6 +106,7 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 				position = target;
 				sprite.setPosition(position);
 				state = Waiting;
+				order->display(target, circle);
 			}
 			else if (state == Served)
 			{
@@ -141,6 +142,12 @@ void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spaw
 		}
 	}
 }
+
+void Order::display(sf::Vector2f customerPos, sf::CircleShape& circle)
+{
+	circle.setPosition({ customerPos.x + 160, customerPos.y - 60 });
+}
+
 
 void Customer::update(float time) {
 	if (present && !served) {

@@ -808,6 +808,27 @@ int main()
         spawnInterval = 11;
     }
     //bool quit = false;
+    CircleShape circle1(70.f);
+    circle1.setScale(Vector2f(1.2f, 1.5f));
+    circle1.setFillColor(sf::Color(232, 220, 195));
+    circle1.setPosition({ -200.f, posY1 + 50 });
+    CircleShape circle2(70.f);
+    circle2.setScale(Vector2f(1.2f, 1.5f));
+    circle2.setFillColor(sf::Color(232, 220, 195));
+    circle2.setPosition({ -200.f, posY2 + 50 });
+    CircleShape circle3(70.f);
+    circle3.setScale(Vector2f(1.2f, 1.5f));
+    circle3.setFillColor(sf::Color(232, 220, 195));
+    circle3.setPosition({ -200.f, posY3 + 50 });
+    CircleShape circle4(70.f);
+    circle4.setScale(Vector2f(1.2f, 1.5f));
+    circle4.setFillColor(sf::Color(232, 220, 195));
+    circle4.setPosition({ -200.f, posY4 + 50 });
+    CircleShape circle5(70.f);
+    circle5.setScale(Vector2f(1.2f, 1.5f));
+    circle5.setFillColor(sf::Color(232, 220, 195));
+    circle5.setPosition({ -200.f, posY5 + 50 });
+
 
     while (window.isOpen())
     {
@@ -975,6 +996,12 @@ int main()
             window.draw(bunPattyCheeseLattuce1Sprite);
             window.draw(bunPattyTomatoesLattuce1Sprite);
             window.draw(fullBurger1Sprite);
+            window.draw(circle1);
+            window.draw(circle2);
+            window.draw(circle3);
+            window.draw(circle4);
+            window.draw(circle5);
+
             spawnTimer -= deltaTime;
             if (spawnTimer <= 0 && cCount < maxC)
             {
@@ -999,7 +1026,7 @@ int main()
                 {
                     if (c[i].getState() == Walking || c[i].getState() == Served)
                     {
-                        c[i].updatePosition(deltaTime, cus1NeutralSprite, { -100.f, posY1 });
+                        c[i].updatePosition(deltaTime, cus1NeutralSprite, { -100.f, posY1 }, circle1);
                         if (c[i].getState() == Left)
                         {
                             queue[c[i].getQueuePos()] = false;
@@ -1012,7 +1039,7 @@ int main()
                 {
                     if (c[i].getState() == Walking || c[i].getState() == Served)
                     {
-                        c[i].updatePosition(deltaTime, cus5NeutralSprite, { -100.f, posY1 });
+                        c[i].updatePosition(deltaTime, cus5NeutralSprite, { -100.f, posY1 }, circle2);
                         if (c[i].getState() == Left)
                         {
                             queue[c[i].getQueuePos()] = false;
@@ -1025,7 +1052,7 @@ int main()
                 {
                     if (c[i].getState() == Walking || c[i].getState() == Served)
                     {
-                        c[i].updatePosition(deltaTime, cus3NeutralSprite, { -100.f, posY1 });
+                        c[i].updatePosition(deltaTime, cus3NeutralSprite, { -100.f, posY1 }, circle3);
                         if (c[i].getState() == Left)
                         {
                             queue[c[i].getQueuePos()] = false;
@@ -1038,7 +1065,7 @@ int main()
                 {
                     if (c[i].getState() == Walking || c[i].getState() == Served)
                     {
-                        c[i].updatePosition(deltaTime, cus4NeutralSprite, { -100.f, posY1 });
+                        c[i].updatePosition(deltaTime, cus4NeutralSprite, { -100.f, posY1 }, circle4);
                         if (c[i].getState() == Left)
                         {
                             queue[c[i].getQueuePos()] = false;
@@ -1051,7 +1078,7 @@ int main()
                 {
                     if (c[i].getState() == Walking || c[i].getState() == Served)
                     {
-                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 });
+                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 }, circle5);
                         if (c[i].getState() == Left)
                         {
                             queue[c[i].getQueuePos()] = false;
