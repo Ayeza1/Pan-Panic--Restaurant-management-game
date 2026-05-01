@@ -5,7 +5,7 @@ string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saar
 MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
-Station::Station(int id=0 , int slots=1) : id(id), slots(slots)
+Station::Station(int id , int slots) : id(id), slots(slots)
 {
 	for (int i = 0; i < 4; i++) {
 		states[i] = SlotStates::Idle;

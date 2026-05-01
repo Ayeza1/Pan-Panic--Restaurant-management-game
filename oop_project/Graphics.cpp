@@ -20,7 +20,6 @@ int drink3state = 0;
 
 int main()
 {
-//<<<<<<< HEAD
     Game game;
     GameState currentState = HOME; 
    
@@ -30,14 +29,11 @@ int main()
     topBar.setFillColor(Color(50, 50, 50));        
     topBar.setPosition({ 0.f, 0.f });                
    
-//=======
-    GameState currentState = HOME;
-    FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
+  
     FloatRect drink1({ 1490.f, 640.f }, { 100.f, 200.f });
     FloatRect drink2({ 1550.f, 640.f }, { 100.f, 200.f });
     FloatRect drink3({ 1610.f, 640.f }, { 100.f, 200.f });
 
-//>>>>>>> 07d31dd17a8711a6b9609cdd22dcdab399c3605f
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
   
    // TEXTURES 

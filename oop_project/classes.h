@@ -189,8 +189,8 @@ public:
 	Food& getBurger();
 	Food getFries();
 	Drinks getCola();
-	float getTimeLeft();
-	void setTimeLeft(float t);
+	//float getTimeLeft();
+	//void setTimeLeft(float t);
 	
 };
 
