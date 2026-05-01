@@ -4,7 +4,7 @@
 using namespace std;
 
 extern int level; //global
-enum SlotStates { Idle, Occupied, Done };
+enum SlotStates { Idle, Occupied, Done,Burned };
 enum CustomerState { Inactive, Walking, Waiting, Served, Left};
 
 class MenuItem {
@@ -99,10 +99,9 @@ public:
 	Station(int id,int slots);
 	int freeSlot();
 	void startCooking(MenuItem* item); //once id matches, graphics, loop through all states, find first ready and turn it false, starts corresponding timer
-	//void update();
-	//bool Ready(); //loop thorugh all states and if cooktimer is complete for one, change the mennuItem of the same id to ready
-	//bool Burned();//loop thorugh all states and if burntimer is complete for one, change the mennuItem of the same id to burnt
-	SlotStates* getStates();
+	void update(float deltatime);
+	void resetSlot(int slot);
+	SlotStates* getStates(int slot);
 	float* getCookTimer();
 	float* getBurnTimer();
 	int getSlots();
@@ -186,7 +185,7 @@ public:
 	void nextLevel();
 	Restaurant* getRestaurant();
 	MenuBook& getMenuList();
-	Food getBurger();
+	Food& getBurger();
 	Food getFries();
 	Drinks getCola();
 	float getTimeLeft();
