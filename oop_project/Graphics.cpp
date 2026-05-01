@@ -65,6 +65,8 @@ int main()
     Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
     Texture cus2NeutralTexture, cus2HappyTexture, cus2SatisfiedTexture, cus2AngryTexture, cus2DecideTexture;
     Texture cus3NeutralTexture, cus3HappyTexture, cus3SatisfiedTexture, cus3AngryTexture, cus3DecideTexture;
+    Texture cus4NeutralTexture, cus4HappyTexture, cus4SatisfiedTexture, cus4AngryTexture, cus4DecideTexture;
+    Texture cus5NeutralTexture, cus5HappyTexture, cus5SatisfiedTexture, cus5AngryTexture, cus5DecideTexture;
 
     // Load textures
     if (!stationTexture.loadFromFile("assets/cooking_stationL.png")) {
@@ -152,6 +154,48 @@ int main()
     }
     if (!cus3DecideTexture.loadFromFile("assets/cus3 decide.png")) {
         cout << "Error loading cus3 decide.png" << endl;
+        return -1;
+    }
+    //cus4
+    if (!cus4NeutralTexture.loadFromFile("assets/cus4 neutral.png")) {
+        cout << "Error loading cus4 neutral.png" << endl;
+        return -1;
+    }
+    if (!cus4HappyTexture.loadFromFile("assets/cus4 happy.png")) {
+        cout << "Error loading cus4 happy.png" << endl;
+        return -1;
+    }
+    if (!cus4SatisfiedTexture.loadFromFile("assets/cus4 satisfied.png")) {
+        cout << "Error loading cus4 satisfied.png" << endl;
+        return -1;
+    }
+    if (!cus4AngryTexture.loadFromFile("assets/cus4 angry.png")) {
+        cout << "Error loading cus4 angry.png" << endl;
+        return -1;
+    }
+    if (!cus4DecideTexture.loadFromFile("assets/cus4 decide.png")) {
+        cout << "Error loading cus4 decide.png" << endl;
+        return -1;
+    }
+    //cus5
+    if (!cus5NeutralTexture.loadFromFile("assets/cus5 neutral.png")) {
+        cout << "Error loading cus5 neutral.png" << endl;
+        return -1;
+    }
+    if (!cus5HappyTexture.loadFromFile("assets/cus5 happy.png")) {
+        cout << "Error loading cus5 happy.png" << endl;
+        return -1;
+    }
+    if (!cus5SatisfiedTexture.loadFromFile("assets/cus5 satisfied.png")) {
+        cout << "Error loading cus5 satisfied.png" << endl;
+        return -1;
+    }
+    if (!cus5AngryTexture.loadFromFile("assets/cus5 angry.png")) {
+        cout << "Error loading cus5 angry.png" << endl;
+        return -1;
+    }
+    if (!cus5DecideTexture.loadFromFile("assets/cus5 decide.png")) {
+        cout << "Error loading cus5 decide.png" << endl;
         return -1;
     }
     //bun ingredients
@@ -388,7 +432,18 @@ int main()
     Sprite cus3SatisfiedSprite(cus3SatisfiedTexture);
     Sprite cus3AngrySprite(cus3AngryTexture);
     Sprite cus3DecideSprite(cus3DecideTexture);
-
+    //cus4
+    Sprite cus4NeutralSprite(cus4NeutralTexture);
+    Sprite cus4HappySprite(cus4HappyTexture);
+    Sprite cus4SatisfiedSprite(cus4SatisfiedTexture);
+    Sprite cus4AngrySprite(cus4AngryTexture);
+    Sprite cus4DecideSprite(cus4DecideTexture);
+    //cus5
+    Sprite cus5NeutralSprite(cus5NeutralTexture);
+    Sprite cus5HappySprite(cus5HappyTexture);
+    Sprite cus5SatisfiedSprite(cus5SatisfiedTexture);
+    Sprite cus5AngrySprite(cus5AngryTexture);
+    Sprite cus5DecideSprite(cus5DecideTexture);
     // SCALING & POSITION
     //Home Screen
     float scaleX_home = 1900.f / homeTexture.getSize().x; float scaleY_home = 950.f / homeTexture.getSize().y;
@@ -408,25 +463,34 @@ int main()
 
     // Customers 
     float targetHeight = 250.f;
+    float counterTopY = stationSprite.getGlobalBounds().position.y;
 
     float scaleFactor1 = targetHeight / cus1NeutralTexture.getSize().y;
     cus1NeutralSprite.setScale({ scaleFactor1, scaleFactor1 });
+    float posY1 = counterTopY - (cus1NeutralSprite.getGlobalBounds().size.y * 1.05f);
+    cus1NeutralSprite.setPosition({ 0.f, posY1 });
 
     float scaleFactor2 = targetHeight / cus2NeutralTexture.getSize().y;
     cus2NeutralSprite.setScale({ scaleFactor2, scaleFactor2 });
+    float posY2 = counterTopY - (cus2NeutralSprite.getGlobalBounds().size.y * 1.05f);
+    cus2NeutralSprite.setPosition({ 0.f, posY2 });
 
     float scaleFactor3 = targetHeight / cus3NeutralTexture.getSize().y;
     cus3NeutralSprite.setScale({ scaleFactor3, scaleFactor3 });
-
-    float counterTopY = stationSprite.getGlobalBounds().position.y;
-
-    float posY1 = counterTopY - (cus1NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    float posY2 = counterTopY - (cus2NeutralSprite.getGlobalBounds().size.y * 1.05f);
     float posY3 = counterTopY - (cus3NeutralSprite.getGlobalBounds().size.y * 1.05f);
 
-    cus1NeutralSprite.setPosition({ 0.f, posY1 });
-    cus2NeutralSprite.setPosition({ 0.f, posY2 });
     cus3NeutralSprite.setPosition({ 0.f, posY3 });
+    float scaleFactor4 = targetHeight / cus4NeutralTexture.getSize().y;
+    cus4NeutralSprite.setScale({ scaleFactor4, scaleFactor4 });
+    float posY4 = counterTopY - (cus4NeutralSprite.getGlobalBounds().size.y * 1.05f);
+    cus4NeutralSprite.setPosition({ 0.f, posY4 });
+
+    float scaleFactor5 = targetHeight / cus5NeutralTexture.getSize().y;
+    cus5NeutralSprite.setScale({ scaleFactor5, scaleFactor5 });
+    float posY5 = counterTopY - (cus5NeutralSprite.getGlobalBounds().size.y * 1.05f);
+    cus5NeutralSprite.setPosition({ 0.f, posY5 });
+
+
 
     // Pans
     float panScale = 150.f / panTexture.getSize().x;
@@ -762,7 +826,7 @@ int main()
             }
         }
 
-        window.clear(Color::White);
+        window.clear(Color::Black);
 
         if (currentState == HOME)
         {
@@ -788,6 +852,10 @@ int main()
             window.draw(cus1NeutralSprite);
             window.draw(cus2NeutralSprite);
             window.draw(cus3NeutralSprite);
+            window.draw(cus4NeutralSprite);
+            window.draw(cus5NeutralSprite);
+
+
             window.draw(cheese1Sprite);
             window.draw(cheese2Sprite);
             window.draw(lettuceSprite);
