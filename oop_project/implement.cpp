@@ -93,7 +93,14 @@ float MenuItem::cookTime()
 {
 	return cookingTime;
 }
-void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f spawnPoint, sf::CircleShape& circle)
+
+void Station::resetSlot(int slot) {
+	states[slot] = SlotStates::Idle;
+	cookTimer[slot] = 0;
+	burnTimer[slot] = 0;
+	itemtomake[slot] = nullptr;
+}
+void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f spawnPoint)
 {
 	if (position != target)
 	{
@@ -106,7 +113,6 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 				position = target;
 				sprite.setPosition(position);
 				state = Waiting;
-				order->display(target, circle);
 			}
 			else if (state == Served)
 			{
@@ -142,11 +148,11 @@ void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spaw
 		}
 	}
 }
-
-void Order::display(sf::Vector2f customerPos, sf::CircleShape& circle)
-{
-	circle.setPosition({ customerPos.x + 160, customerPos.y - 60 });
-}
+//
+//void Order::display(sf::Vector2f customerPos, sf::CircleShape& circle)
+//{
+//	circle.setPosition({ customerPos.x + 160, customerPos.y - 60 });
+//}
 
 
 void Customer::update(float time) {
@@ -272,6 +278,18 @@ MenuItem* MenuBook::getitem() {
 	return menu[num];
 }
 
+void Station::update(float deltaTime) {
+	for (int i = 0; i < slots; i++) {
+		if (states[i] == SlotStates::Occupied) {
+			cookTimer[i] += deltaTime;
+			if (cookTimer[i] >= itemtomake[i]->getCookingTime() * 2.0f)
+				states[i] = SlotStates::Burned;
+			else if (cookTimer[i] >= itemtomake[i]->getCookingTime())
+				states[i] = SlotStates::Done;
+		}
+	}
+}
+
 float MenuItem::getCookingTime() { return cookingTime; }
 bool MenuItem::getState() { return ready; }
 string* MenuItem::getIngredients() { return ingredients; }
@@ -284,7 +302,7 @@ bool Order::getStatus() { return status; }
 int Order::getOrderID() { return orderID; }
 int Order::getNumItems() { return numItems; }
 bool* Order::getCooked() { return cooked; }
-SlotStates* Station::getStates() { return states; }
+SlotStates* Station::getStates(int slot) { return &states[slot]; }
 float* Station::getCookTimer() { return cookTimer; }
 float* Station::getBurnTimer() { return burnTimer; }
 int Station::getSlots() { return slots; }
@@ -294,15 +312,16 @@ float Customer::getPatience() { return patience; }
 Order* Customer::getOrder() { return order; }
 int Customer::getOrderId() { return orderID; }
 CustomerState Customer::getState() { return state; }
+
 int Customer::getQueuePos() { return queuePos; }
 Customer* Restaurant::getCustomers() { return customers; }
-Station* Restaurant::getStations() { return stations; }
+Station* Restaurant::getStations(int ind) { return &stations[ind]; }
 int Restaurant::getLevel() { return level; }
 int Restaurant::getMaxC() { return maxC; }
 int Restaurant::getCustCount() { return custCount; }
 Restaurant* Game::getRestaurant() { return restaurant; }
 MenuBook& Game::getMenuList() { return menulist; }
-Food Game::getBurger() { return burger; }
+Food& Game::getBurger() { return burger; }
 Food Game::getFries() { return fries; }
 Drinks Game::getCola() { return cola; }
 //float Game::getTimeLeft() { return timeLeft; }
