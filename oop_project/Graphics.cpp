@@ -4,8 +4,23 @@
 using namespace std;
 using namespace sf;
 enum GameState { HOME, GAME };
+bool fryerisFull = false;
+bool juiceisfull = false;
+bool icedjuice = false;
+int friesbox1state = 0;
+int friesbox2state = 0;
+int friesbox3state = 0;
+enum BurgerState{ Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
+bool pattyOnStation = false, pattyCooked = false;
+int pattySlot = -1;
+BurgerState plates[4] = { Empty, Empty, Empty, Empty };
+int drink1state = 0;
+int drink2state = 0;
+int drink3state = 0;
+
 int main()
 {
+//<<<<<<< HEAD
     Game game;
     GameState currentState = HOME; 
    
@@ -15,11 +30,17 @@ int main()
     topBar.setFillColor(Color(50, 50, 50));        
     topBar.setPosition({ 0.f, 0.f });                
    
+//=======
+    GameState currentState = HOME;
+    FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
+    FloatRect drink1({ 1490.f, 640.f }, { 100.f, 200.f });
+    FloatRect drink2({ 1550.f, 640.f }, { 100.f, 200.f });
+    FloatRect drink3({ 1610.f, 640.f }, { 100.f, 200.f });
+
+//>>>>>>> 07d31dd17a8711a6b9609cdd22dcdab399c3605f
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
   
-    
-
-    // TEXTURES 
+   // TEXTURES 
     Texture stationTexture, lawnTexture;
     Texture panTexture;
     Texture fryerTexture;
@@ -40,24 +61,24 @@ int main()
     Texture bunPattyTomatoesLattuceTexture;
     Texture fullBurgerTexture;
     Texture uncookedpattyTexture;
-   
+
     //fries
     Texture friesTexture;
     Texture saltedFriesTexture;
     Texture friesBoxTexture;
     Texture saltSprinklerTexture;
-	//sauces
+    //sauces
     Texture ketchupTexture;
     Texture mustardTexture;
-   
+
 
     //Utensils Texture
-	Texture emptydrinkTexture;
-	Texture fulldrinkTexture;
-	Texture iceddrinkTexture;
+    Texture emptydrinkTexture;
+    Texture fulldrinkTexture;
+    Texture iceddrinkTexture;
     Texture iceTexture;
 
-	//plate textures
+    //plate textures
     Texture platestackTexture;
     Texture plateTexture;
 
@@ -66,21 +87,23 @@ int main()
     Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
     Texture cus2NeutralTexture, cus2HappyTexture, cus2SatisfiedTexture, cus2AngryTexture, cus2DecideTexture;
     Texture cus3NeutralTexture, cus3HappyTexture, cus3SatisfiedTexture, cus3AngryTexture, cus3DecideTexture;
-   
+    Texture cus4NeutralTexture, cus4HappyTexture, cus4SatisfiedTexture, cus4AngryTexture, cus4DecideTexture;
+    Texture cus5NeutralTexture, cus5HappyTexture, cus5SatisfiedTexture, cus5AngryTexture, cus5DecideTexture;
+
     // Load textures
-    if(!stationTexture.loadFromFile("assets/cooking_stationL.png")) {
+    if (!stationTexture.loadFromFile("assets/cooking_stationL.png")) {
         cout << "Error loading cooking_stationL.png" << endl;
         return -1;
     }
-    if(!lawnTexture.loadFromFile("assets/gemlawn2.png")) {
+    if (!lawnTexture.loadFromFile("assets/gemlawn2.png")) {
         cout << "Error loading gemlawn2.png" << endl;
         return -1;
     }
-    if(!panTexture.loadFromFile("assets/pan_clear.png")) {
+    if (!panTexture.loadFromFile("assets/pan_clear.png")) {
         cout << "Error loading pan_clear.png" << endl;
         return -1;
     }
-    if(!fryerTexture.loadFromFile("assets/fryer without fries.png")) {
+    if (!fryerTexture.loadFromFile("assets/fryer without fries.png")) {
         cout << "Error loading fryer without fries.png" << endl;
         return -1;
     }
@@ -88,74 +111,116 @@ int main()
         cout << "Error loading fryer with fries.png" << endl;
         return -1;
     }
-    if(!homeTexture.loadFromFile("assets/home.png")) {
+    if (!homeTexture.loadFromFile("assets/home.png")) {
         cout << "Error loading home.png" << endl;
         return -1;
     }
-      //cus1
-    if(!cus1NeutralTexture.loadFromFile("assets/cus1 neutral.png")) {
+    //cus1
+    if (!cus1NeutralTexture.loadFromFile("assets/cus1 neutral.png")) {
         cout << "Error loading cus1 neutral.png" << endl;
         return -1;
     }
-    if(!cus1HappyTexture.loadFromFile("assets/cus1 happy.png")) {
+    if (!cus1HappyTexture.loadFromFile("assets/cus1 happy.png")) {
         cout << "Error loading cus1 happy.png" << endl;
         return -1;
     }
-    if(!cus1SatisfiedTexture.loadFromFile("assets/cus1 satisfied.png")) {
+    if (!cus1SatisfiedTexture.loadFromFile("assets/cus1 satisfied.png")) {
         cout << "Error loading cus1 satisfied.png" << endl;
         return -1;
     }
-    if(!cus1AngryTexture.loadFromFile("assets/cus1 angry.png")) {
+    if (!cus1AngryTexture.loadFromFile("assets/cus1 angry.png")) {
         cout << "Error loading cus1 angry.png" << endl;
         return -1;
     }
-    if(!cus1DecideTexture.loadFromFile("assets/cus1 decide.png")) {
+    if (!cus1DecideTexture.loadFromFile("assets/cus1 decide.png")) {
         cout << "Error loading cus1 decide.png" << endl;
         return -1;
     }
     //cus2
-    if(!cus2NeutralTexture.loadFromFile("assets/cus2 neutral.png")) {
+    if (!cus2NeutralTexture.loadFromFile("assets/cus2 neutral.png")) {
         cout << "Error loading cus2 neutral.png" << endl;
         return -1;
     }
-    if(!cus2HappyTexture.loadFromFile("assets/cus2 happy.png")) {
+    if (!cus2HappyTexture.loadFromFile("assets/cus2 happy.png")) {
         cout << "Error loading cus2 happy.png" << endl;
         return -1;
     }
-    if(!cus2SatisfiedTexture.loadFromFile("assets/cus2 satisfied.png")) {
+    if (!cus2SatisfiedTexture.loadFromFile("assets/cus2 satisfied.png")) {
         cout << "Error loading cus2 satisfied.png" << endl;
         return -1;
     }
-    if(!cus2AngryTexture.loadFromFile("assets/cus2 angry.png")) {
+    if (!cus2AngryTexture.loadFromFile("assets/cus2 angry.png")) {
         cout << "Error loading cus2 angry.png" << endl;
         return -1;
     }
-    if(!cus2DecideTexture.loadFromFile("assets/cus2 decide.png")) {
+    if (!cus2DecideTexture.loadFromFile("assets/cus2 decide.png")) {
         cout << "Error loading cus2 decide.png" << endl;
         return -1;
     }
     //cus3
-    if(!cus3NeutralTexture.loadFromFile("assets/cus3 neutral.png")) {
+    if (!cus3NeutralTexture.loadFromFile("assets/cus3 neutral.png")) {
         cout << "Error loading cus3 neutral.png" << endl;
         return -1;
     }
-    if(!cus3HappyTexture.loadFromFile("assets/cus3 happy.png")) {
+    if (!cus3HappyTexture.loadFromFile("assets/cus3 happy.png")) {
         cout << "Error loading cus3 happy.png" << endl;
         return -1;
     }
-    if(!cus3SatisfiedTexture.loadFromFile("assets/cus3 satisfied.png")) {
+    if (!cus3SatisfiedTexture.loadFromFile("assets/cus3 satisfied.png")) {
         cout << "Error loading cus3 satisfied.png" << endl;
         return -1;
     }
-    if(!cus3AngryTexture.loadFromFile("assets/cus3 angry.png")) {
+    if (!cus3AngryTexture.loadFromFile("assets/cus3 angry.png")) {
         cout << "Error loading cus3 angry.png" << endl;
         return -1;
     }
-    if(!cus3DecideTexture.loadFromFile("assets/cus3 decide.png")) {
+    if (!cus3DecideTexture.loadFromFile("assets/cus3 decide.png")) {
         cout << "Error loading cus3 decide.png" << endl;
         return -1;
     }
-	//bun ingredients
+    //cus4
+    if (!cus4NeutralTexture.loadFromFile("assets/cus4 neutral.png")) {
+        cout << "Error loading cus4 neutral.png" << endl;
+        return -1;
+    }
+    if (!cus4HappyTexture.loadFromFile("assets/cus4 happy.png")) {
+        cout << "Error loading cus4 happy.png" << endl;
+        return -1;
+    }
+    if (!cus4SatisfiedTexture.loadFromFile("assets/cus4 satisfied.png")) {
+        cout << "Error loading cus4 satisfied.png" << endl;
+        return -1;
+    }
+    if (!cus4AngryTexture.loadFromFile("assets/cus4 angry.png")) {
+        cout << "Error loading cus4 angry.png" << endl;
+        return -1;
+    }
+    if (!cus4DecideTexture.loadFromFile("assets/cus4 decide.png")) {
+        cout << "Error loading cus4 decide.png" << endl;
+        return -1;
+    }
+    //cus5
+    if (!cus5NeutralTexture.loadFromFile("assets/cus5 neutral.png")) {
+        cout << "Error loading cus5 neutral.png" << endl;
+        return -1;
+    }
+    if (!cus5HappyTexture.loadFromFile("assets/cus5 happy.png")) {
+        cout << "Error loading cus5 happy.png" << endl;
+        return -1;
+    }
+    if (!cus5SatisfiedTexture.loadFromFile("assets/cus5 satisfied.png")) {
+        cout << "Error loading cus5 satisfied.png" << endl;
+        return -1;
+    }
+    if (!cus5AngryTexture.loadFromFile("assets/cus5 angry.png")) {
+        cout << "Error loading cus5 angry.png" << endl;
+        return -1;
+    }
+    if (!cus5DecideTexture.loadFromFile("assets/cus5 decide.png")) {
+        cout << "Error loading cus5 decide.png" << endl;
+        return -1;
+    }
+    //bun ingredients
     if (!cheeseTexture.loadFromFile("assets/cheese.png")) {
         cout << "Error loading cheese.png" << endl;
         return -1;
@@ -163,7 +228,7 @@ int main()
     if (!lettuceTexture.loadFromFile("assets/lattuce.png")) {
         cout << "Error loading lattuce.png" << endl;
         return -1;
-    } 
+    }
     if (!bun1Texture.loadFromFile("assets/empty bun.png")) {
         cout << "Error loading empty bun.png" << endl;
         return -1;
@@ -171,11 +236,11 @@ int main()
     if (!bunPattyTexture.loadFromFile("assets/bun with patty.png")) {
         cout << "Error loading bun with patty.png" << endl;
         return -1;
-   }
+    }
     if (!cookedPattyTexture.loadFromFile("assets/cooked_patty.png")) {
         cout << "Error loading cooked_patty.png" << endl;
         return -1;
-   }
+    }
     if (!bunPattyCheeseTexture.loadFromFile("assets/bun with patty + cheese.png")) {
         cout << "Error loading bun with patty + cheese.png" << endl;
         return -1;
@@ -310,7 +375,7 @@ int main()
     Sprite bun1Sprite(bun1Texture);
     Sprite bun2Sprite(bun1Texture);
 
-   
+
     //burger4
     Sprite Bun4Sprite(bun1Texture);
     Sprite bunPatty4Sprite(bunPattyTexture);
@@ -375,40 +440,51 @@ int main()
     Sprite saltedFriesSprite(saltedFriesTexture);
     Sprite saltedFries1Sprite(saltedFriesTexture);
     Sprite saltedFries2Sprite(saltedFriesTexture);
-	//empty drink
-	Sprite emptyDrink1Sprite(emptydrinkTexture);
-	Sprite emptyDrink2Sprite(emptydrinkTexture);
-	Sprite emptyDrink3Sprite(emptydrinkTexture);
+    //empty drink
+    Sprite emptyDrink1Sprite(emptydrinkTexture);
+    Sprite emptyDrink2Sprite(emptydrinkTexture);
+    Sprite emptyDrink3Sprite(emptydrinkTexture);
     //full drink
-	Sprite fullDrink1Sprite(fulldrinkTexture);
-	Sprite fullDrink2Sprite(fulldrinkTexture);
-	Sprite fullDrink3Sprite(fulldrinkTexture);
-	//iced drink
-	Sprite icedDrink1Sprite(iceddrinkTexture);
-	Sprite icedDrink2Sprite(iceddrinkTexture);
-	Sprite icedDrink3Sprite(iceddrinkTexture);
-    
+    Sprite fullDrink1Sprite(fulldrinkTexture);
+    Sprite fullDrink2Sprite(fulldrinkTexture);
+    Sprite fullDrink3Sprite(fulldrinkTexture);
+    //iced drink
+    Sprite icedDrink1Sprite(iceddrinkTexture);
+    Sprite icedDrink2Sprite(iceddrinkTexture);
+    Sprite icedDrink3Sprite(iceddrinkTexture);
+
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
-	Sprite cus1HappySprite(cus1HappyTexture);
-	Sprite cus1SatisfiedSprite(cus1SatisfiedTexture);
-	Sprite cus1AngrySprite(cus1AngryTexture);
-	Sprite cus1DecideSprite(cus1DecideTexture);
+    Sprite cus1HappySprite(cus1HappyTexture);
+    Sprite cus1SatisfiedSprite(cus1SatisfiedTexture);
+    Sprite cus1AngrySprite(cus1AngryTexture);
+    Sprite cus1DecideSprite(cus1DecideTexture);
     //cus2
     Sprite cus2NeutralSprite(cus2NeutralTexture);
-	Sprite cus2HappySprite(cus2HappyTexture);
-	Sprite cus2SatisfiedSprite(cus2SatisfiedTexture);
-	Sprite cus2AngrySprite(cus2AngryTexture);
-	Sprite cus2DecideSprite(cus2DecideTexture);
+    Sprite cus2HappySprite(cus2HappyTexture);
+    Sprite cus2SatisfiedSprite(cus2SatisfiedTexture);
+    Sprite cus2AngrySprite(cus2AngryTexture);
+    Sprite cus2DecideSprite(cus2DecideTexture);
     //cus3
     Sprite cus3NeutralSprite(cus3NeutralTexture);
-	Sprite cus3HappySprite(cus3HappyTexture);
-	Sprite cus3SatisfiedSprite(cus3SatisfiedTexture);
-	Sprite cus3AngrySprite(cus3AngryTexture);
-	Sprite cus3DecideSprite(cus3DecideTexture);
-
+    Sprite cus3HappySprite(cus3HappyTexture);
+    Sprite cus3SatisfiedSprite(cus3SatisfiedTexture);
+    Sprite cus3AngrySprite(cus3AngryTexture);
+    Sprite cus3DecideSprite(cus3DecideTexture);
+    //cus4
+    Sprite cus4NeutralSprite(cus4NeutralTexture);
+    Sprite cus4HappySprite(cus4HappyTexture);
+    Sprite cus4SatisfiedSprite(cus4SatisfiedTexture);
+    Sprite cus4AngrySprite(cus4AngryTexture);
+    Sprite cus4DecideSprite(cus4DecideTexture);
+    //cus5
+    Sprite cus5NeutralSprite(cus5NeutralTexture);
+    Sprite cus5HappySprite(cus5HappyTexture);
+    Sprite cus5SatisfiedSprite(cus5SatisfiedTexture);
+    Sprite cus5AngrySprite(cus5AngryTexture);
+    Sprite cus5DecideSprite(cus5DecideTexture);
     // SCALING & POSITION
-	//Home Screen
+    //Home Screen
     float scaleX_home = 1900.f / homeTexture.getSize().x; float scaleY_home = 950.f / homeTexture.getSize().y;
     homeSprite.setScale({ scaleX_home, scaleY_home });
     homeSprite.setPosition({ 0.f, 0.f });
@@ -426,25 +502,44 @@ int main()
 
     // Customers 
     float targetHeight = 250.f;
-
+    float counterTopY = stationSprite.getGlobalBounds().position.y;
+    //cus1
     float scaleFactor1 = targetHeight / cus1NeutralTexture.getSize().y;
     cus1NeutralSprite.setScale({ scaleFactor1, scaleFactor1 });
+    float posY1 = counterTopY - (cus1NeutralSprite.getGlobalBounds().size.y * 1.05f);
+    cus1NeutralSprite.setPosition({ 0.f, posY1 });
 
     float scaleFactor2 = targetHeight / cus2NeutralTexture.getSize().y;
     cus2NeutralSprite.setScale({ scaleFactor2, scaleFactor2 });
+    float posY2 = counterTopY - (cus2NeutralSprite.getGlobalBounds().size.y * 1.05f);
 
     float scaleFactor3 = targetHeight / cus3NeutralTexture.getSize().y;
     cus3NeutralSprite.setScale({ scaleFactor3, scaleFactor3 });
-
-    float counterTopY = stationSprite.getGlobalBounds().position.y;
-
-    float posY1 = counterTopY - (cus1NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    float posY2 = counterTopY - (cus2NeutralSprite.getGlobalBounds().size.y * 1.05f);
     float posY3 = counterTopY - (cus3NeutralSprite.getGlobalBounds().size.y * 1.05f);
 
-    cus1NeutralSprite.setPosition({ 0.f, posY1 });
-    cus2NeutralSprite.setPosition({ 0.f, posY2 });
-    cus3NeutralSprite.setPosition({ 0.f, posY3 });
+    float scaleFactor4 = targetHeight / cus4NeutralTexture.getSize().y;
+    cus4NeutralSprite.setScale({ scaleFactor4, scaleFactor4 });
+    float posY4 = counterTopY - (cus4NeutralSprite.getGlobalBounds().size.y * 1.05f);
+
+    float scaleFactor5 = targetHeight / cus5NeutralTexture.getSize().y;
+    cus5NeutralSprite.setScale({ scaleFactor5, scaleFactor5 });
+    float posY5 = counterTopY - (cus5NeutralSprite.getGlobalBounds().size.y * 1.05f);
+
+
+    cus1NeutralSprite.setPosition({ -200.f, posY1 });
+    cus2NeutralSprite.setPosition({ -200.f, posY2 });
+    cus3NeutralSprite.setPosition({ -200.f, posY3 });
+    cus4NeutralSprite.setPosition({ -200.f, posY4 });
+    cus5NeutralSprite.setPosition({ -200.f, posY5 });
+
+
+    sf::Vector2f queueSpots[4] = {  //arary of positions in the queue
+         sf::Vector2f(1040.f, posY3),
+         sf::Vector2f(280.f, posY1),
+         sf::Vector2f(1420.f, posY4),
+         sf::Vector2f(660.f, posY2)
+
+    };
 
     // Pans
     float panScale = 150.f / panTexture.getSize().x;
@@ -461,7 +556,7 @@ int main()
     fryerSprite.setScale({ frierScale, frierScale });
     fryerSprite.setPosition({ 90.f, 590.f });
 
-   
+
     fryerwithfriesSprite.setScale({ frierScale, frierScale });
     fryerwithfriesSprite.setPosition({ 90.f, 590.f });
 
@@ -492,11 +587,11 @@ int main()
     bun2Sprite.setScale({ bunScale,bunScale });
     bun2Sprite.setPosition({ 395.f,840.f });
 
-	float pattyScale = 120.f / uncookedpattyTexture.getSize().x;
-	uncookedPatty1Sprite.setScale({ pattyScale, pattyScale });
-	uncookedPatty1Sprite.setPosition({ 580.f, 855.f });
-	uncookedPatty2Sprite.setScale({ pattyScale, pattyScale });
-	uncookedPatty2Sprite.setPosition({ 630.f, 855.f });
+    float pattyScale = 120.f / uncookedpattyTexture.getSize().x;
+    uncookedPatty1Sprite.setScale({ pattyScale, pattyScale });
+    uncookedPatty1Sprite.setPosition({ 580.f, 855.f });
+    uncookedPatty2Sprite.setScale({ pattyScale, pattyScale });
+    uncookedPatty2Sprite.setPosition({ 630.f, 855.f });
 
 
     //ice
@@ -518,25 +613,25 @@ int main()
     bunPattyCheese4Sprite.setScale({ PattyCheese4Scale ,PattyCheese4Scale });
     bunPattyCheese4Sprite.setPosition({ 790.f,635.f });
 
-	float PattyLattuce4Scale = 150.f / bunPattyLattuceTexture.getSize().x;
+    float PattyLattuce4Scale = 150.f / bunPattyLattuceTexture.getSize().x;
     bunPattyLattuce4Sprite.setScale({ PattyLattuce4Scale ,PattyLattuce4Scale });
-	bunPattyLattuce4Sprite.setPosition({ 790.f,635.f });
+    bunPattyLattuce4Sprite.setPosition({ 790.f,635.f });
 
-	float PattyTomatoes4Scale = 150.f / bunPattyTomatoesTexture.getSize().x;
-	bunPattyTomatoes4Sprite.setScale({ PattyTomatoes4Scale ,PattyTomatoes4Scale });
-	bunPattyTomatoes4Sprite.setPosition({ 790.f,635.f });
+    float PattyTomatoes4Scale = 150.f / bunPattyTomatoesTexture.getSize().x;
+    bunPattyTomatoes4Sprite.setScale({ PattyTomatoes4Scale ,PattyTomatoes4Scale });
+    bunPattyTomatoes4Sprite.setPosition({ 790.f,635.f });
 
-	float PattyCheeseTomatoes4Scale = 150.f / bunPattyCheeseTomatoesTexture.getSize().x;
-	bunPattyCheeseTomatoes4Sprite.setScale({ PattyCheeseTomatoes4Scale ,PattyCheeseTomatoes4Scale });
-	bunPattyCheeseTomatoes4Sprite.setPosition({ 790.f,635.f });
+    float PattyCheeseTomatoes4Scale = 150.f / bunPattyCheeseTomatoesTexture.getSize().x;
+    bunPattyCheeseTomatoes4Sprite.setScale({ PattyCheeseTomatoes4Scale ,PattyCheeseTomatoes4Scale });
+    bunPattyCheeseTomatoes4Sprite.setPosition({ 790.f,635.f });
 
-	float PattyCheeseLattuce4Scale = 150.f / bunPattyCheeseLattuceTexture.getSize().x;
-	bunPattyCheeseLattuce4Sprite.setScale({ PattyCheeseLattuce4Scale ,PattyCheeseLattuce4Scale });
-	bunPattyCheeseLattuce4Sprite.setPosition({ 790.f,635.f });
+    float PattyCheeseLattuce4Scale = 150.f / bunPattyCheeseLattuceTexture.getSize().x;
+    bunPattyCheeseLattuce4Sprite.setScale({ PattyCheeseLattuce4Scale ,PattyCheeseLattuce4Scale });
+    bunPattyCheeseLattuce4Sprite.setPosition({ 790.f,635.f });
 
-	float PattyTomatoesLattuce4Scale = 150.f / bunPattyTomatoesLattuceTexture.getSize().x;
-	bunPattyTomatoesLattuce4Sprite.setScale({ PattyTomatoesLattuce4Scale ,PattyTomatoesLattuce4Scale });
-	bunPattyTomatoesLattuce4Sprite.setPosition({ 790.f,635.f });
+    float PattyTomatoesLattuce4Scale = 150.f / bunPattyTomatoesLattuceTexture.getSize().x;
+    bunPattyTomatoesLattuce4Sprite.setScale({ PattyTomatoesLattuce4Scale ,PattyTomatoesLattuce4Scale });
+    bunPattyTomatoesLattuce4Sprite.setPosition({ 790.f,635.f });
 
     float burgerScale4 = 150.f / fullBurgerTexture.getSize().x;
     fullBurger4Sprite.setScale({ burgerScale4 ,burgerScale4 });
@@ -636,7 +731,7 @@ int main()
 
     float PattyCheeseTomatoes1Scale = 150.f / bunPattyCheeseTomatoesTexture.getSize().x;
     bunPattyCheeseTomatoes1Sprite.setScale({ PattyCheeseTomatoes1Scale ,PattyCheeseTomatoes1Scale });
-    bunPattyCheeseTomatoes1Sprite.setPosition({ 975.f,705.f }); 
+    bunPattyCheeseTomatoes1Sprite.setPosition({ 975.f,705.f });
 
     float PattyCheeseLattuce1Scale = 150.f / bunPattyCheeseLattuceTexture.getSize().x;
     bunPattyCheeseLattuce1Sprite.setScale({ PattyCheeseLattuce1Scale ,PattyCheeseLattuce1Scale });
@@ -651,28 +746,28 @@ int main()
     fullBurger1Sprite.setPosition({ 975.f,705.f });
 
     //empty drink
-	float emptyDrinkScale = 200.f / emptydrinkTexture.getSize().x;
-	emptyDrink1Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
-	emptyDrink1Sprite.setPosition({ 1490.f, 657.f });
-	emptyDrink2Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
+    float emptyDrinkScale = 200.f / emptydrinkTexture.getSize().x;
+    emptyDrink1Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
+    emptyDrink1Sprite.setPosition({ 1490.f, 657.f });
+    emptyDrink2Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
     emptyDrink2Sprite.setPosition({ 1550.f, 657.f });
-	emptyDrink3Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
+    emptyDrink3Sprite.setScale({ emptyDrinkScale, emptyDrinkScale });
     emptyDrink3Sprite.setPosition({ 1610.f, 657.f });
     //full drink
-	float fullDrinkScale = 200.f / fulldrinkTexture.getSize().x;
-	fullDrink1Sprite.setScale({ fullDrinkScale, fullDrinkScale });
-	fullDrink1Sprite.setPosition({ 1490.f, 657.f });
-	fullDrink2Sprite.setScale({ fullDrinkScale, fullDrinkScale });
+    float fullDrinkScale = 200.f / fulldrinkTexture.getSize().x;
+    fullDrink1Sprite.setScale({ fullDrinkScale, fullDrinkScale });
+    fullDrink1Sprite.setPosition({ 1490.f, 657.f });
+    fullDrink2Sprite.setScale({ fullDrinkScale, fullDrinkScale });
     fullDrink2Sprite.setPosition({ 1550.f, 657.f });
-	fullDrink3Sprite.setScale({ fullDrinkScale, fullDrinkScale });
+    fullDrink3Sprite.setScale({ fullDrinkScale, fullDrinkScale });
     fullDrink3Sprite.setPosition({ 1610.f, 657.f });
     //iced drink
-	float icedDrinkScale = 200.f / iceddrinkTexture.getSize().x;
-	icedDrink1Sprite.setScale({ icedDrinkScale, icedDrinkScale });
-	icedDrink1Sprite.setPosition({ 1490.f, 657.f });
-	icedDrink2Sprite.setScale({ icedDrinkScale, icedDrinkScale });
+    float icedDrinkScale = 200.f / iceddrinkTexture.getSize().x;
+    icedDrink1Sprite.setScale({ icedDrinkScale, icedDrinkScale });
+    icedDrink1Sprite.setPosition({ 1490.f, 657.f });
+    icedDrink2Sprite.setScale({ icedDrinkScale, icedDrinkScale });
     icedDrink2Sprite.setPosition({ 1550.f, 657.f });
-	icedDrink3Sprite.setScale({ icedDrinkScale, icedDrinkScale });
+    icedDrink3Sprite.setScale({ icedDrinkScale, icedDrinkScale });
     icedDrink3Sprite.setPosition({ 1610.f, 657.f });
 
 
@@ -691,7 +786,7 @@ int main()
     plate2Sprite.setPosition({ 972.f,715.f });
     plate3Sprite.setScale({ plateScale1,plateScale1 });
     plate3Sprite.setPosition({ 790.f,715.f });
-   //fries box scaling
+    //fries box scaling
     float friesBoxScale = 120.f / friesBoxTexture.getSize().x;
     friesboxSprite.setScale({ friesBoxScale,friesBoxScale });
     friesboxSprite.setPosition({ 1280.f,560.f });
@@ -699,8 +794,8 @@ int main()
     friesbox1Sprite.setPosition({ 1300.f,610.f });
     friesbox2Sprite.setScale({ friesBoxScale,friesBoxScale });
     friesbox2Sprite.setPosition({ 1330.f,650.f });
-  
-   //fries scaling
+
+    //fries scaling
     float friesSpriteScale = 120.f / friesTexture.getSize().x;
     friesSprite.setScale({ friesSpriteScale,friesSpriteScale });
     friesSprite.setPosition({ 1280.f,560.f });
@@ -708,7 +803,7 @@ int main()
     fries1Sprite.setPosition({ 1300.f,610.f });
     fries2Sprite.setScale({ friesSpriteScale,friesSpriteScale });
     fries2Sprite.setPosition({ 1330.f,650.f });
-   //salted fries scaling
+    //salted fries scaling
     float saltedFriesScale = 120.f / friesBoxTexture.getSize().x;
     saltedFriesSprite.setScale({ saltedFriesScale,saltedFriesScale });
     saltedFriesSprite.setPosition({ 1280.f,560.f });
@@ -723,22 +818,52 @@ int main()
     saltSprite.setScale({ SaltScale,SaltScale });
     saltSprite.setPosition({ 1000.f,545.f });
 
-    float ketchupScale = 200.f/ketchupTexture.getSize().x;
+    float ketchupScale = 200.f / ketchupTexture.getSize().x;
     ketchupSprite.setScale({ ketchupScale ,ketchupScale });
     ketchupSprite.setPosition({ 920.f,550.f });
     mustardSprite.setScale({ ketchupScale ,ketchupScale });
     mustardSprite.setPosition({ 880.f,550.f });
-
+    cout << "starting\n";
+    Game g;
+    cout << "game created\n";
+    Restaurant* res = g.getRestaurant();
+    cout << "restaurant created\n";
+    Clock clock;
+    Vector2f spawnPoint(-100.f, posY1);
+    MenuBook* m = &g.getMenuList();
+    cout << "menubook created\n";
+    Customer* c = g.getRestaurant()->getCustomers();
+    cout << "customer created\n";
+    bool queue[4] = { false, false, false, false };
+    int cCount = 0, maxC = 4;//g.getRestaurant()->getMaxC();
+    float spawnTimer = 0, spawnInterval = 0;
+    if (level == 1)
+    {
+        spawnInterval = 17;
+    }
+    else if (level == 2)
+    {
+        spawnInterval = 13;
+    }
+    else if (level == 3)
+    {
+        spawnInterval = 11;
+    }
+    //bool quit = false;
 
     while (window.isOpen())
     {
+        float deltaTime = clock.restart().asSeconds();
+        Station* stove = res->getStations(0);
+        
+
         while (const optional event = window.pollEvent())
         {
-           // float timecount = clock.restart().asSeconds();
+            //float timecount = clock.restart().asSeconds();
             if (event->is<Event::Closed>())
                 window.close();
 
-            
+
             if (currentState == HOME)
             {
                 // ENTER KEY
@@ -766,6 +891,248 @@ int main()
                     }
                 }
             }
+            else if (currentState == GAME) {
+                if (event->is<Event::MouseButtonPressed>()) {
+                    auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
+                    if (mouseEvent->button == Mouse::Button::Left) {
+                        Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
+
+                        if (fryerSprite.getGlobalBounds().contains(mousePos)) {
+                            if (fryerisFull) {
+                                if (friesbox1state == 2 || friesbox1state == 1) {
+                                    if (friesbox2state == 2 || friesbox2state == 1) {
+                                        if (friesbox3state == 2 || friesbox3state == 1) {
+
+                                        }
+                                        else {
+                                            friesbox3state = 1;
+                                        }
+
+                                    }
+                                    else {
+                                        friesbox2state = 1;
+                                    }
+                                }
+                                else {
+                                    friesbox1state = 1;
+                                }
+                            }
+                            if (fryerisFull && friesbox1state != 0 && friesbox2state != 0 && friesbox3state != 0) {
+                                fryerisFull = fryerisFull;
+                            }
+                            else {
+                                fryerisFull = !fryerisFull;
+
+                            }
+
+                        }
+                        // need bun first then patty then toppings
+
+                        // bun
+                        if (bun1Sprite.getGlobalBounds().contains(mousePos) ||
+                            bun2Sprite.getGlobalBounds().contains(mousePos))
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == Empty)
+                                {
+                                    plates[i] = hasBun;
+                                    break;
+                                }
+                            }
+                        }
+
+                        // patty topan
+                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos)
+                            && !pattyOnStation && !pattyCooked)
+                        {
+                            int slot = stove->freeSlot();
+                            if (slot != -1)
+                            {
+                                stove->startCooking(&g.getBurger());
+                                pattyOnStation = true;
+                                pattySlot = slot;
+                                if (slot == 0)   
+                                    uncookedPatty1Sprite.setPosition(pan1.getPosition());
+                                else if (slot == 1)
+                                    uncookedPatty1Sprite.setPosition(pan2.getPosition());
+                                else          
+                                    uncookedPatty1Sprite.setPosition(pan3.getPosition());
+                            }
+                            else cout << "No free pan!" << endl;
+                        }
+
+                        // patty to plate
+                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos) && pattyCooked)
+                        {
+                            bool placed = false;
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == hasBun)
+                                {
+                                    plates[i] = hasPatty;
+                                    placed = true;
+                                    pattyCooked = false;
+                                    stove->resetSlot(pattySlot);
+                                    pattySlot = -1;
+                                    uncookedPatty1Sprite.setPosition({ 580.f, 855.f });
+                                    uncookedPatty1Sprite.setColor(sf::Color::White);
+                                    break;
+                                }
+                            }
+                            if (!placed) cout << "Place bun first!" << endl;
+                        }
+
+                        // CHEESE
+                        else if (cheese1Sprite.getGlobalBounds().contains(mousePos) || cheese2Sprite.getGlobalBounds().contains(mousePos))
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == hasPatty)
+                                {
+                                    plates[i] = hasCheese;
+                                    break;
+                                }
+                                else if (plates[i] == hasLettuce)
+                                {
+                                    plates[i] = hasCheese_Lettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasTomato)
+                                {
+                                    plates[i] = hasCheese_Tomato;
+                                    break;
+                                }
+                                else if (plates[i] == hasTomato_lettuce)
+                                {
+                                    plates[i] = full;
+                                    break;
+                                }
+                            }
+                        }
+
+                        // LETTUCE 
+                        else if (lettuceSprite.getGlobalBounds().contains(mousePos))
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == hasPatty)
+                                {
+                                    plates[i] = hasLettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasCheese)
+                                {
+                                    plates[i] = hasCheese_Lettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasTomato)
+                                {
+                                    plates[i] = hasTomato_lettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasCheese_Tomato)
+                                {
+                                    plates[i] = full;
+                                    break;
+                                }
+
+                            }
+                        }
+
+                        // TOMATO click
+                        else if (tomatoSprite.getGlobalBounds().contains(mousePos))
+                        {
+                            for (int i = 0; i < 4; i++)
+                            {
+                                if (plates[i] == hasPatty)
+                                {
+                                    plates[i] = hasTomato;
+                                    break;
+                                }
+                                else if (plates[i] == hasCheese)
+                                {
+                                    plates[i] = hasCheese_Tomato;
+                                    break;
+                                }
+                                else if (plates[i] == hasLettuce)
+                                {
+                                    plates[i] = hasTomato_lettuce;
+                                    break;
+                                }
+                                else if (plates[i] == hasCheese_Lettuce)
+                                {
+                                    plates[i] = full;
+                                    break;
+                                }
+                                // if already has tomato, skip (prevents double add)
+                            }
+                        }
+                    }
+
+                }
+
+                if (event->is<Event::MouseButtonPressed>()) {
+                    auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
+                    if (mouseEvent->button == Mouse::Button::Left) {
+                        Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
+
+                        if (saltSprite.getGlobalBounds().contains(mousePos)) {
+
+                            if(friesbox1state == 1) {
+                                friesbox1state = 2;
+                            }
+                            else if (friesbox2state == 1) {
+                                friesbox2state = 2;
+                            }
+                            else if (friesbox3state == 1) {
+                                friesbox3state = 2;
+							}
+                        }
+                    }
+                }
+                if (event->is<Event::MouseButtonPressed>())
+                {
+                    if (event->getIf<Event::MouseButtonPressed>()->button == Mouse::Button::Left)
+                    {
+                        Vector2f mousePos = window.mapPixelToCoords(event->getIf<Event::MouseButtonPressed>()->position);
+
+                        if (drink1.contains(mousePos))
+                        {
+                            drink1state = 1;
+                        }
+                        else if (drink2.contains(mousePos)) {
+                            drink2state=1;
+                        }
+                        else if (drink3.contains(mousePos)) {
+                            drink3state=1;
+                        }
+                    }
+                }
+
+
+                if (event->is<Event::MouseButtonPressed>()) {
+                    auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
+                    if (mouseEvent->button == Mouse::Button::Left) {
+                        Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
+
+                        if (iceSprite.getGlobalBounds().contains(mousePos)) {
+
+                            if (drink1state == 1) {
+                                drink1state = 2;
+                            }
+                            else if (drink2state == 1) {
+                                drink2state = 2;
+                            }
+                            else if (drink3state == 1) {
+                                drink3state = 2;
+                            }
+                        }
+                    }
+                }
+            }
+
+
         }
         
 
@@ -773,6 +1140,8 @@ int main()
         window.clear(Color(50, 50, 50));
 
 
+
+        window.clear(Color::Black);
 
         if (currentState == HOME)
         {
@@ -792,6 +1161,7 @@ int main()
           
 
  
+            cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;
             window.draw(lawnSprite);
             window.draw(stationSprite);
             window.draw(topBar);
@@ -802,31 +1172,59 @@ int main()
             window.draw(pan1);
             window.draw(pan2);
             window.draw(pan3);
-            window.draw(fryerSprite);
-            window.draw(fryerwithfriesSprite);
+            //fryer
+            if (fryerisFull) {
+                window.draw(fryerwithfriesSprite);
+            }
+            else {
+                window.draw(fryerSprite);
+            }
+            //customers
             window.draw(cus1NeutralSprite);
             window.draw(cus2NeutralSprite);
             window.draw(cus3NeutralSprite);
+            window.draw(cus4NeutralSprite);
+            window.draw(cus5NeutralSprite);
+
+
             window.draw(cheese1Sprite);
             window.draw(cheese2Sprite);
             window.draw(lettuceSprite);
             window.draw(tomatoSprite);
             window.draw(bun1Sprite);
             window.draw(bun2Sprite);
-			window.draw(uncookedPatty1Sprite);
-			window.draw(uncookedPatty2Sprite);
+            window.draw(uncookedPatty1Sprite);
+            window.draw(uncookedPatty2Sprite);
             //empty drink
-			window.draw(emptyDrink1Sprite);
-			window.draw(emptyDrink2Sprite);
-			window.draw(emptyDrink3Sprite);
-			//full drink
-			window.draw(fullDrink1Sprite);
-			window.draw(fullDrink2Sprite);
-			window.draw(fullDrink3Sprite);
-			//iced drink
-			window.draw(icedDrink1Sprite);
-			window.draw(icedDrink2Sprite);
-			window.draw(icedDrink3Sprite);
+            if(drink1state == 0) {
+                window.draw(emptyDrink1Sprite);
+            }
+            else if (drink1state == 1) {
+				window.draw(fullDrink1Sprite);
+            }
+            else if (drink1state == 2) {
+				window.draw(icedDrink1Sprite);
+            }
+
+            if(drink2state == 0) {
+                window.draw(emptyDrink2Sprite);
+            }
+            else if (drink2state == 1) {
+				window.draw(fullDrink2Sprite);
+            }
+            else if (drink2state == 2) {
+				window.draw(icedDrink2Sprite);
+            }
+
+            if(drink3state == 0) {
+                window.draw(emptyDrink3Sprite);
+            }
+            else if (drink3state == 1) {
+				window.draw(fullDrink3Sprite);
+            }
+            else if (drink3state == 2) {
+				window.draw(icedDrink3Sprite);
+            }
             window.draw(iceSprite);
             //plate stack
             window.draw(platestackSprite);
@@ -835,63 +1233,228 @@ int main()
             window.draw(plate2Sprite);
             window.draw(plate3Sprite);
             //fries box
-            window.draw(friesboxSprite);
-            window.draw(friesbox1Sprite);
-            window.draw(friesbox2Sprite);
-            //fries box
-            window.draw(friesSprite);
-            window.draw(fries1Sprite);
-            window.draw(fries2Sprite);
-            //salted fries
-            window.draw(saltedFriesSprite);
-            window.draw(saltedFries1Sprite);
-            window.draw(saltedFries2Sprite);
-            window.draw(saltSprite);
+            if (friesbox1state == 0) {
+                window.draw(friesboxSprite);
+            }
+            else if (friesbox1state == 1) {
+                window.draw(friesSprite);
+            }
+            else if (friesbox1state == 2)
+            {
+                window.draw(saltedFriesSprite);
+            }
+            if (friesbox2state == 0) {
+                window.draw(friesbox1Sprite);
+            }
+            else if (friesbox2state == 1) {
+                window.draw(fries1Sprite);
+            }
+            else if (friesbox2state == 2)
+            {
+                window.draw(saltedFries1Sprite);
 
+            }
+            if (friesbox3state == 1) {
+                window.draw(fries2Sprite);
+            }
+            else if (friesbox3state == 0) {
+                window.draw(friesbox2Sprite);
+            }
+            else if (friesbox3state == 2)
+            {
+                window.draw(saltedFries2Sprite);
+            }
             window.draw(ketchupSprite);
+            window.draw(saltSprite);
             window.draw(mustardSprite);
-            //burger4
-			window.draw(Bun4Sprite);
-			window.draw(bunPatty4Sprite);
-			window.draw(bunPattyCheese4Sprite);
-			window.draw(bunPattyLattuce4Sprite);
-			window.draw(bunPattyTomatoes4Sprite);
-			window.draw(bunPattyCheeseTomatoes4Sprite);
-			window.draw(bunPattyCheeseLattuce4Sprite);
-			window.draw(bunPattyTomatoesLattuce4Sprite);
-            window.draw(fullBurger4Sprite);
-            //burger3
-            window.draw(Bun3Sprite);
-			window.draw(bunPatty3Sprite);
-            window.draw(bunPattyCheese3Sprite);
-            window.draw(bunPattyLattuce3Sprite);
-            window.draw(bunPattyTomatoes3Sprite);
-            window.draw(bunPattyCheeseTomatoes3Sprite);
-            window.draw(bunPattyCheeseLattuce3Sprite);
-            window.draw(bunPattyTomatoesLattuce3Sprite);
-            window.draw(fullBurger3Sprite);
-			//burger2
-            window.draw(Bun2Sprite);
-            window.draw(bunPatty2Sprite);
-            window.draw(bunPattyCheese2Sprite);
-            window.draw(bunPattyLattuce2Sprite);
-            window.draw(bunPattyTomatoes2Sprite);
-            window.draw(bunPattyCheeseTomatoes2Sprite);
-            window.draw(bunPattyCheeseLattuce2Sprite);
-            window.draw(bunPattyTomatoesLattuce2Sprite);
-            window.draw(fullBurger2Sprite);
-			//burger1
-            window.draw(Bun1Sprite);
-			window.draw(bunPatty1Sprite);
-            window.draw(bunPattyCheese1Sprite);
-            window.draw(bunPattyLattuce1Sprite);
-            window.draw(bunPattyTomatoes1Sprite);
-            window.draw(bunPattyCheeseTomatoes1Sprite);
-            window.draw(bunPattyCheeseLattuce1Sprite);
-            window.draw(bunPattyTomatoesLattuce1Sprite);
-            window.draw(fullBurger1Sprite);
-        }
 
+            // plate 0
+            if (plates[0] == hasBun)         
+                window.draw(Bun4Sprite);
+            else if (plates[0] == hasPatty)       
+                window.draw(bunPatty4Sprite);
+            else if (plates[0] == hasCheese)    
+                window.draw(bunPattyCheese4Sprite);
+            else if (plates[0] == hasLettuce)   
+                window.draw(bunPattyLattuce4Sprite);
+            else if (plates[0] == hasTomato)    
+                window.draw(bunPattyTomatoes4Sprite);
+            else if (plates[0] == hasCheese_Tomato) 
+                window.draw(bunPattyCheeseTomatoes4Sprite);
+            else if (plates[0] == hasCheese_Lettuce)
+                window.draw(bunPattyCheeseLattuce4Sprite);
+            else if (plates[0] == hasTomato_lettuce)
+                window.draw(bunPattyTomatoesLattuce4Sprite);
+            else if (plates[0] == full)         
+                window.draw(fullBurger4Sprite);
+
+            // plate 1 
+            if (plates[1] == hasBun)          
+                window.draw(Bun3Sprite);
+            else if (plates[1] == hasPatty)    
+                window.draw(bunPatty3Sprite);
+            else if (plates[1] == hasCheese)   
+                window.draw(bunPattyCheese3Sprite);
+            else if (plates[1] == hasLettuce)  
+                window.draw(bunPattyLattuce3Sprite);
+            else if (plates[1] == hasTomato)   
+                window.draw(bunPattyTomatoes3Sprite);
+            else if (plates[1] == hasCheese_Tomato)
+                window.draw(bunPattyCheeseTomatoes3Sprite);
+            else if (plates[1] == hasCheese_Lettuce)
+                window.draw(bunPattyCheeseLattuce3Sprite);
+            else if (plates[1] == hasTomato_lettuce)
+                window.draw(bunPattyTomatoesLattuce3Sprite);
+            else if (plates[1] == full)          
+                window.draw(fullBurger3Sprite);
+
+            // plate 2
+            if (plates[2] == hasBun)   
+                window.draw(Bun2Sprite);
+            else if (plates[2] == hasPatty)  
+                window.draw(bunPatty2Sprite);
+            else if (plates[2] == hasCheese) 
+                window.draw(bunPattyCheese2Sprite);
+            else if (plates[2] == hasLettuce)  
+                window.draw(bunPattyLattuce2Sprite);
+            else if (plates[2] == hasTomato)  
+                window.draw(bunPattyTomatoes2Sprite);
+            else if (plates[2] == hasCheese_Tomato) 
+                window.draw(bunPattyCheeseTomatoes2Sprite);
+            else if (plates[2] == hasCheese_Lettuce)
+                window.draw(bunPattyCheeseLattuce2Sprite);
+            else if (plates[2] == hasTomato_lettuce)
+                window.draw(bunPattyTomatoesLattuce2Sprite);
+            else if (plates[2] == full)       
+                window.draw(fullBurger2Sprite);
+
+            // plate 3 
+            if (plates[3] == hasBun)         
+                window.draw(Bun1Sprite);
+            else if (plates[3] == hasPatty) 
+                window.draw(bunPatty1Sprite);
+            else if (plates[3] == hasCheese) 
+                window.draw(bunPattyCheese1Sprite);
+            else if (plates[3] == hasLettuce) 
+                window.draw(bunPattyLattuce1Sprite);
+            else if (plates[3] == hasTomato)    
+                window.draw(bunPattyTomatoes1Sprite);
+            else if (plates[3] == hasCheese_Tomato) 
+                window.draw(bunPattyCheeseTomatoes1Sprite);
+            else if (plates[3] == hasCheese_Lettuce)
+                window.draw(bunPattyCheeseLattuce1Sprite);
+            else if (plates[3] == hasTomato_lettuce)
+                window.draw(bunPattyTomatoesLattuce1Sprite);
+            else if (plates[3] == full)           
+                window.draw(fullBurger1Sprite);
+
+            spawnTimer -= deltaTime;
+            if (spawnTimer <= 0 && cCount < maxC)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (queue[i] == false)
+                    {
+                        c[cCount].setQueuePos(i);
+                        cout << "adding cusotmer cust count=" << cCount << endl;
+                        res->addCustomer(*m, queueSpots[i], spawnPoint);
+                        cout << "customer added\n";
+                        queue[i] = true;
+                        break;
+                    }
+                }
+                cCount++;
+                spawnTimer = spawnInterval;
+            }
+            for (int i = 0; i < maxC; i++)
+            {
+                if (i == 0)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus1NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                        // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 1)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus5NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 2)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus3NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                        //c[i].updatePatience(deltaTime);
+                }
+                else if (i == 3)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus4NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 4)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
+                }
+            }
+
+            stove->update(deltaTime);
+
+            if (pattyOnStation) {
+                if (*stove->getStates(pattySlot) == SlotStates::Done) {
+                    pattyCooked = true;
+                    pattyOnStation = false;
+                    uncookedPatty1Sprite.setColor(Color(180, 100, 50));
+                }
+                if (*stove->getStates(pattySlot) == SlotStates::Burned) {
+                    pattyOnStation = false;
+                    pattyCooked = false;
+                    stove->resetSlot(pattySlot);
+                    pattySlot = -1;
+                    uncookedPatty1Sprite.setPosition({ 580.f,855.f });
+                    uncookedPatty1Sprite.setColor(sf::Color::White);
+                    cout << "Burned! Try again." << endl;
+                }
+            }
+
+        }
         window.display();
     }
 }
