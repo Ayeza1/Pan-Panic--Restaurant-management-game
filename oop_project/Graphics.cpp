@@ -18,10 +18,6 @@ int drink1state = 0;
 int drink2state = 0;
 int drink3state = 0;
 
-enum BurgerState { Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
-bool pattyOnStation = false, pattyCooked = false;
-int pattySlot = -1;
-BurgerState plates[4] = { Empty, Empty, Empty, Empty };
 int main()
 {
     GameState currentState = HOME;
