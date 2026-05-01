@@ -150,8 +150,8 @@ public:
 };
 
 class Restaurant {
-	Customer customers[10];
-	Station stations[4];  //4 fixed stations 
+	Customer customers[5];
+	Station stations[3];  //4 fixed stations 
 	int maxC;
 	int custCount;
 public:
