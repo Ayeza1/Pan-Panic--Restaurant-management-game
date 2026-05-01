@@ -24,7 +24,7 @@ Restaurant::Restaurant()
 	maxC = 0;
 	if (level == 1)
 	{
-		maxC = 3;
+		maxC = 4;
 		for (int i = 0; i < 3; i++)
 		{
 			customers[i].setPatience(20);
@@ -35,7 +35,7 @@ Restaurant::Restaurant()
 	else if (level == 2)
 	{
 		maxC = 4;
-		for (int i = 0; i < 7; i++)
+		for (int i = 0; i < 4; i++)
 		{
 			customers[i].setPatience(17);
 			customers[i].setOrderId(i);
@@ -44,7 +44,7 @@ Restaurant::Restaurant()
 	else if (level == 3)
 	{
 		maxC = 5;
-		for (int i = 0; i < 10; i++)
+		for (int i = 0; i < 5; i++)
 		{
 			customers[i].setPatience(14);
 			customers[i].setOrderId(i);

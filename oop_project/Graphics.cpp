@@ -466,38 +466,37 @@ int main()
     float scaleFactor1 = targetHeight / cus1NeutralTexture.getSize().y;
     cus1NeutralSprite.setScale({ scaleFactor1, scaleFactor1 });
     float posY1 = counterTopY - (cus1NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    //cus1NeutralSprite.setPosition({ 0.f, posY1 });
 
     float scaleFactor2 = targetHeight / cus2NeutralTexture.getSize().y;
     cus2NeutralSprite.setScale({ scaleFactor2, scaleFactor2 });
     float posY2 = counterTopY - (cus2NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    //cus2NeutralSprite.setPosition({ 0.f, posY2 });
 
     float scaleFactor3 = targetHeight / cus3NeutralTexture.getSize().y;
     cus3NeutralSprite.setScale({ scaleFactor3, scaleFactor3 });
     float posY3 = counterTopY - (cus3NeutralSprite.getGlobalBounds().size.y * 1.05f);
 
-    //cus3NeutralSprite.setPosition({ 0.f, posY3 });
     float scaleFactor4 = targetHeight / cus4NeutralTexture.getSize().y;
     cus4NeutralSprite.setScale({ scaleFactor4, scaleFactor4 });
     float posY4 = counterTopY - (cus4NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    cus4NeutralSprite.setPosition({ 0.f, posY4 });
 
     float scaleFactor5 = targetHeight / cus5NeutralTexture.getSize().y;
     cus5NeutralSprite.setScale({ scaleFactor5, scaleFactor5 });
     float posY5 = counterTopY - (cus5NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    cus5NeutralSprite.setPosition({ 0.f, posY5 });
 
 
     cus1NeutralSprite.setPosition({ -200.f, posY1 });
     cus2NeutralSprite.setPosition({ -200.f, posY2 });
     cus3NeutralSprite.setPosition({ -200.f, posY3 });
+    cus4NeutralSprite.setPosition({ -200.f, posY4 });
+    cus5NeutralSprite.setPosition({ -200.f, posY5 });
+
 
     sf::Vector2f queueSpots[4] = {  //arary of positions in the queue
-         sf::Vector2f(210.f, posY1),
-         sf::Vector2f(520.f, posY1),
-         sf::Vector2f(850.f, posY1),
-         sf::Vector2f(1160.f, posY1),
+         sf::Vector2f(1040.f, posY3),
+         sf::Vector2f(280.f, posY1),
+         sf::Vector2f(1420.f, posY4),
+         sf::Vector2f(660.f, posY2)
+
     };
 
     // Pans
@@ -794,7 +793,7 @@ int main()
     Customer* c = g.getRestaurant()->getCustomers();
     cout << "customer created\n";
     bool queue[4] = { false, false, false, false };
-    int cCount = 0, maxC = 3;//g.getRestaurant()->getMaxC();
+    int cCount = 0, maxC = 4;//g.getRestaurant()->getMaxC();
     float spawnTimer = 0, spawnInterval = 0;
     if (level == 1)
     {
@@ -1013,7 +1012,7 @@ int main()
                 {
                     if (c[i].getState() == Walking || c[i].getState() == Served)
                     {
-                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 });
+                        c[i].updatePosition(deltaTime, cus5NeutralSprite, { -100.f, posY1 });
                         if (c[i].getState() == Left)
                         {
                             queue[c[i].getQueuePos()] = false;
@@ -1034,6 +1033,32 @@ int main()
                     }
                     //if (c[i].getState() == Waiting);
                         //c[i].updatePatience(deltaTime);
+                }
+                else if (i == 3)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus4NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
+                }
+                else if (i == 4)
+                {
+                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    {
+                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 });
+                        if (c[i].getState() == Left)
+                        {
+                            queue[c[i].getQueuePos()] = false;
+                        }
+                    }
+                    //if (c[i].getState() == Waiting);
+                       // c[i].updatePatience(deltaTime);
                 }
             }
 
