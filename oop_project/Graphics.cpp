@@ -14,12 +14,25 @@ int friesbox3state = 0;
 enum BurgerState { Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
 
 BurgerState plates[4] = { Empty, Empty, Empty, Empty };
+int drink1state = 0;
+int drink2state = 0;
+int drink3state = 0;
+
 int main()
 {
-    GameState currentState = HOME;
-
+    Game game;
+    GameState currentState = HOME; 
+   
 
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
+    RectangleShape topBar({ 1900.f, 80.f }); 
+    topBar.setFillColor(Color(50, 50, 50));        
+    topBar.setPosition({ 0.f, 0.f });                
+   
+  
+    FloatRect drink1({ 1490.f, 640.f }, { 100.f, 200.f });
+    FloatRect drink2({ 1550.f, 640.f }, { 100.f, 200.f });
+    FloatRect drink3({ 1610.f, 640.f }, { 100.f, 200.f });
 
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
   
@@ -316,8 +329,25 @@ int main()
         cout << "Error loading iced drink.png" << endl;
         return -1;
     }
+    //Text
 
+    Font font;
+    if (!font.openFromFile("assets/font.ttf"))
+    {
+        cout << "Error loading font\n";
+    }
+   
+    Text levelText(font, "Level: 1", 30);
+    levelText.setFillColor(Color::White);
+    levelText.setPosition({ 20.f, 20.f });
 
+    Text scoreText(font, "Score: 0", 30);
+    scoreText.setFillColor(Color::White);
+    scoreText.setPosition({ 1600.f, 20.f });
+
+	Text customersServedText(font, "Customers Served: 0", 30);
+	customersServedText.setFillColor(Color::White);
+	customersServedText.setPosition({ 800.f, 20.f });
 
 
     // SPRITES 
@@ -1106,8 +1136,55 @@ int main()
                         }
                     }
                 }
+                if (event->is<Event::MouseButtonPressed>())
+                {
+                    if (event->getIf<Event::MouseButtonPressed>()->button == Mouse::Button::Left)
+                    {
+                        Vector2f mousePos = window.mapPixelToCoords(event->getIf<Event::MouseButtonPressed>()->position);
+
+                        if (drink1.contains(mousePos))
+                        {
+                            drink1state = 1;
+                        }
+                        else if (drink2.contains(mousePos)) {
+                            drink2state=1;
+                        }
+                        else if (drink3.contains(mousePos)) {
+                            drink3state=1;
+                        }
+                    }
+                }
+
+
+                if (event->is<Event::MouseButtonPressed>()) {
+                    auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
+                    if (mouseEvent->button == Mouse::Button::Left) {
+                        Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
+
+                        if (iceSprite.getGlobalBounds().contains(mousePos)) {
+
+                            if (drink1state == 1) {
+                                drink1state = 2;
+                            }
+                            else if (drink2state == 1) {
+                                drink2state = 2;
+                            }
+                            else if (drink3state == 1) {
+                                drink3state = 2;
+                            }
+                        }
+                    }
+                }
             }
+
+
         }
+        
+
+
+        window.clear(Color(50, 50, 50));
+
+
 
         window.clear(Color::Black);
 
@@ -1117,9 +1194,25 @@ int main()
         }
         else if (currentState == GAME)
         {
+            //Level Logic
+            if (level == 1)
+                levelText.setString("Level 1: Easy");
+            else if (level == 2)
+                levelText.setString("Level 2: Medium");
+            else if (level == 3)
+                levelText.setString("Level 3: Hard");
+
+            //Customer logic
+          
+
+ 
             cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;
             window.draw(lawnSprite);
             window.draw(stationSprite);
+            window.draw(topBar);
+            window.draw(levelText);
+            window.draw(scoreText);
+			window.draw(customersServedText);
 
             window.draw(pan1);
             window.draw(pan2);
@@ -1150,17 +1243,35 @@ int main()
 
             
             //empty drink
-            window.draw(emptyDrink1Sprite);
-            window.draw(emptyDrink2Sprite);
-            window.draw(emptyDrink3Sprite);
-            //full drink
-            window.draw(fullDrink1Sprite);
-            window.draw(fullDrink2Sprite);
-            window.draw(fullDrink3Sprite);
-            //iced drink
-            window.draw(icedDrink1Sprite);
-            window.draw(icedDrink2Sprite);
-            window.draw(icedDrink3Sprite);
+            if(drink1state == 0) {
+                window.draw(emptyDrink1Sprite);
+            }
+            else if (drink1state == 1) {
+				window.draw(fullDrink1Sprite);
+            }
+            else if (drink1state == 2) {
+				window.draw(icedDrink1Sprite);
+            }
+
+            if(drink2state == 0) {
+                window.draw(emptyDrink2Sprite);
+            }
+            else if (drink2state == 1) {
+				window.draw(fullDrink2Sprite);
+            }
+            else if (drink2state == 2) {
+				window.draw(icedDrink2Sprite);
+            }
+
+            if(drink3state == 0) {
+                window.draw(emptyDrink3Sprite);
+            }
+            else if (drink3state == 1) {
+				window.draw(fullDrink3Sprite);
+            }
+            else if (drink3state == 2) {
+				window.draw(icedDrink3Sprite);
+            }
             window.draw(iceSprite);
             //plate stack
             window.draw(platestackSprite);
@@ -1400,3 +1511,6 @@ int main()
         window.display();
     }
 }
+
+
+//cout <<res.getcuscount() << endl;  for customer count testing   int getCustCount();
