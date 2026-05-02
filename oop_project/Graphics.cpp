@@ -976,14 +976,17 @@ int main()
                         if (bun1Sprite.getGlobalBounds().contains(mousePos) ||
                             bun2Sprite.getGlobalBounds().contains(mousePos))
                         {
-                            for (int i = 0; i < 4; i++)
+                            /*for (int i = 0; i < 4; i++)
                             {
                                 if (plates[i] == Empty)
                                 {
                                     plates[i] = hasBun;
                                     break;
                                 }
-                            }
+                            }*/
+                            int idx = findFirst(plates, 4, Empty); //using template
+                            if (idx != -1)
+                                plates[idx] = hasBun;
                         }
 
                         // patty topan
@@ -1006,7 +1009,7 @@ int main()
                             if (*stove->getStates(0) == SlotStates::Done)
                             {
                                 bool placed = false;
-                                for (int i = 0; i < 4; i++)
+                                /*for (int i = 0; i < 4; i++)
                                 {
                                     if (plates[i] == hasBun)
                                     {
@@ -1014,10 +1017,19 @@ int main()
                                         placed = true;
                                         hasPanPatty[0] = false;
                                         stove->resetSlot(0);
-                                        break;
+                                        break;\
                                     }
+                                }*/
+                                int idx = findFirst(plates, 4, hasBun);   //using template
+                                if (idx != -1)
+                                {
+                                    plates[idx] = hasPatty;
+                                    placed = true;
+                                    hasPanPatty[0] = false;
+                                    stove->resetSlot(0);
                                 }
-                                if (!placed) cout << "Place bun first!" << endl;
+                                else
+                                    cout << "Place bun first!" << endl;
                             }
                         }
 
@@ -1026,7 +1038,7 @@ int main()
                             if (*stove->getStates(1) == SlotStates::Done)
                             {
                                 bool placed = false;
-                                for (int i = 0; i < 4; i++)
+                                /*for (int i = 0; i < 4; i++)
                                 {
                                     if (plates[i] == hasBun)
                                     {
@@ -1036,8 +1048,17 @@ int main()
                                         stove->resetSlot(1);
                                         break;
                                     }
+                                }*/
+                                int idx = findFirst(plates, 4, hasBun);   //using template
+                                if (idx != -1)
+                                {
+                                    plates[idx] = hasPatty;
+                                    placed = true;
+                                    hasPanPatty[1] = false;
+                                    stove->resetSlot(1);
                                 }
-                                if (!placed) cout << "Place bun first!" << endl;
+                                else
+                                    cout << "Place bun first!" << endl;
                             }
                         }
 
@@ -1046,7 +1067,7 @@ int main()
                             if (*stove->getStates(2) == SlotStates::Done)
                             {
                                 bool placed = false;
-                                for (int i = 0; i < 4; i++)
+                                /*for (int i = 0; i < 4; i++)
                                 {
                                     if (plates[i] == hasBun)
                                     {
@@ -1056,14 +1077,23 @@ int main()
                                         stove->resetSlot(2);
                                         break;
                                     }
+                                }*/
+                                int idx = findFirst(plates, 4, hasBun);  //using template
+                                if (idx != -1)
+                                {
+                                    plates[idx] = hasPatty;
+                                    placed = true;
+                                    hasPanPatty[2] = false;
+                                    stove->resetSlot(2);
                                 }
-                                if (!placed) cout << "Place bun first!" << endl;
+                                else
+                                    cout << "Place bun first!" << endl;
                             }
                         }
                         // CHEESE
                         else if (cheese1Sprite.getGlobalBounds().contains(mousePos) || cheese2Sprite.getGlobalBounds().contains(mousePos))
                         {
-                            for (int i = 0; i < 4; i++)
+                            /*for (int i = 0; i < 4; i++)
                             {
                                 if (plates[i] == hasPatty)
                                 {
@@ -1085,13 +1115,34 @@ int main()
                                     plates[i] = full;
                                     break;
                                 }
+                            }*/
+                            int idx = findFirst(plates, 4, hasPatty);  //using template
+                            if (idx != -1)
+                                plates[idx] = hasCheese;
+                            else
+                            {
+                                int idx = findFirst(plates, 4, hasLettuce);
+                                if (idx != -1)
+                                    plates[idx] = hasCheese;
+                                else
+                                {
+                                    int idx = findFirst(plates, 4, hasTomato);
+                                    if (idx != -1)
+                                        plates[idx] = hasCheese;
+                                    else
+                                    {
+                                        int idx = findFirst(plates, 4, hasTomato_lettuce);
+                                        if (idx != -1)
+                                            plates[idx] = hasCheese;
+                                    }
+                                }
                             }
                         }
 
                         // LETTUCE 
                         else if (lettuceSprite.getGlobalBounds().contains(mousePos))
                         {
-                            for (int i = 0; i < 4; i++)
+                            /*for (int i = 0; i < 4; i++)
                             {
                                 if (plates[i] == hasPatty)
                                 {
@@ -1114,13 +1165,34 @@ int main()
                                     break;
                                 }
 
+                            }*/
+                            int idx = findFirst(plates, 4, hasPatty);   //using template
+                            if (idx != -1)
+                                plates[idx] = hasLettuce;
+                            else
+                            {
+                                idx = findFirst(plates, 4, hasCheese);
+                                if (idx != -1)
+                                    plates[idx] = hasCheese_Lettuce;
+                                else
+                                {
+                                    idx = findFirst(plates, 4, hasTomato);
+                                    if (idx != -1)
+                                        plates[idx] = hasTomato_lettuce;
+                                    else
+                                    {
+                                        idx = findFirst(plates, 4, hasCheese_Tomato);
+                                        if (idx != -1)
+                                            plates[idx] = full;
+                                    }
+                                }
                             }
                         }
 
                         // TOMATO click
                         else if (tomatoSprite.getGlobalBounds().contains(mousePos))
                         {
-                            for (int i = 0; i < 4; i++)
+                            /*for (int i = 0; i < 4; i++)
                             {
                                 if (plates[i] == hasPatty)
                                 {
@@ -1141,10 +1213,31 @@ int main()
                                 {
                                     plates[i] = full;
                                     break;
+                                }*/
+                            int idx = findFirst(plates, 4, hasPatty);   //using template
+                            if (idx != -1)
+                                plates[idx] = hasTomato;
+                            else
+                            {
+                                idx = findFirst(plates, 4, hasCheese);
+                                if (idx != -1)
+                                    plates[idx] = hasCheese_Tomato;
+                                else
+                                {
+                                    idx = findFirst(plates, 4, hasLettuce);
+                                    if (idx != -1)
+                                        plates[idx] = hasTomato_lettuce;
+                                    else
+                                    {
+                                        idx = findFirst(plates, 4, hasCheese_Lettuce);
+                                        if (idx != -1)
+                                            plates[idx] = full;
+                                    }
                                 }
-                                // if already has tomato, skip (prevents double add)
                             }
+                            // if already has tomato, skip (prevents double add)
                         }
+
                     }
 
                 }
@@ -1156,7 +1249,7 @@ int main()
 
                         if (saltSprite.getGlobalBounds().contains(mousePos)) {
 
-                            if(friesbox1state == 1) {
+                            if (friesbox1state == 1) {
                                 friesbox1state = 2;
                             }
                             else if (friesbox2state == 1) {
@@ -1164,7 +1257,7 @@ int main()
                             }
                             else if (friesbox3state == 1) {
                                 friesbox3state = 2;
-							}
+                            }
                         }
                     }
                 }
@@ -1179,10 +1272,10 @@ int main()
                             drink1state = 1;
                         }
                         else if (drink2.contains(mousePos)) {
-                            drink2state=1;
+                            drink2state = 1;
                         }
                         else if (drink3.contains(mousePos)) {
-                            drink3state=1;
+                            drink3state = 1;
                         }
                     }
                 }
@@ -1207,8 +1300,8 @@ int main()
                         }
                     }
                 }
-            }
 
+            }
 
         }
         
@@ -1501,7 +1594,7 @@ int main()
             spawnTimer -= deltaTime;
             if (spawnTimer <= 0 && cCount < maxC)
             {
-                for (int i = 0; i < 4; i++)
+                /*for (int i = 0; i < 4; i++)
                 {
                     if (queue[i] == false)
                     {
@@ -1512,6 +1605,13 @@ int main()
                         queue[i] = true;
                         break;
                     }
+                }*/
+                int idx = findFirst(queue, 4, false);
+                if (idx != -1)
+                {
+                    c[cCount].setQueuePos(idx);
+                    res->addCustomer(*m, queueSpots[idx], spawnPoint);
+                    queue[idx] = true;
                 }
                 cCount++;
                 spawnTimer = spawnInterval;

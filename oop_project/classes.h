@@ -229,4 +229,12 @@ public:
 	//void setCurrentScore(float s);
  };
 
+template <typename T>
+int findFirst(T arr[], int size, T value) {
+	for (int i = 0; i < size; i++)
+		if (arr[i] == value)
+			return i;
+	return -1;
+}
+
 

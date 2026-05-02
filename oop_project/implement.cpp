@@ -177,12 +177,6 @@ void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spaw
 		}
 	}
 }
-//
-//void Order::display(sf::Vector2f customerPos, sf::CircleShape& circle)
-//{
-//	circle.setPosition({ customerPos.x + 160, customerPos.y - 60 });
-//}
-
 
 void Customer::update(float time) {
 	if (state!=CustomerState::Served) {
@@ -260,12 +254,7 @@ bool Customer::orderComplete() //function to check if order is cooked and matche
 //}
 int Station::freeSlot()
 {
-	for (int i = 0; i < slots; i++)
-	{
-		if (states[i] == SlotStates :: Idle)
-			return i;
-	}
-	return -1;
+	return findFirst(states, slots, SlotStates::Idle); //using template
 }
 void Station::startCooking(MenuItem* item)
 {
