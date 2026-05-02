@@ -7,6 +7,8 @@
 
 using namespace std;
 using namespace sf;
+
+int score = 0;
 enum GameState { HOME, GAME };
 bool fryerisFull = false;
 int friesbox1state = 0;
@@ -38,6 +40,8 @@ srand(time(0));
 
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
   
+    //Timers
+   
    // TEXTURES 
     Texture stationTexture, lawnTexture;
     Texture panTexture;
@@ -534,7 +538,6 @@ srand(time(0));
     float scaleFactor1 = targetHeight / cus1NeutralTexture.getSize().y;
     cus1NeutralSprite.setScale({ scaleFactor1, scaleFactor1 });
     float posY1 = counterTopY - (cus1NeutralSprite.getGlobalBounds().size.y * 1.05f);
-    cus1NeutralSprite.setPosition({ 0.f, posY1 });
 
     float scaleFactor2 = targetHeight / cus2NeutralTexture.getSize().y;
     cus2NeutralSprite.setScale({ scaleFactor2, scaleFactor2 });
@@ -893,6 +896,8 @@ srand(time(0));
         spawnInterval = 11;
     }
     //bool quit = false;
+    //bool quit = false;
+    
 
     while (window.isOpen())
     {
@@ -1304,6 +1309,7 @@ srand(time(0));
         }
         else if (currentState == GAME)
         {
+            
             //Level Logic
             if (level == 1)
                 levelText.setString("Level 1: Easy");
@@ -1313,7 +1319,20 @@ srand(time(0));
                 levelText.setString("Level 3: Hard");
 
             //Customer logic
-          
+            customersServedText.setString("Customers Served: " + std::to_string(res->getCustCount()));
+
+            //Score Logic
+            for (int i = 0; i < res->getMaxC(); i++)
+            {
+                if (c[i].orderComplete() && !c[i].counted)
+                {
+                    c[i].counted = true;
+
+                    res->setCustCount(res->getCustCount() + 1);
+                    score += 10;
+                }
+            }
+            scoreText.setString("Score: " + std::to_string(score));
 
  
             cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;
@@ -1327,6 +1346,11 @@ srand(time(0));
             window.draw(pan1);
             window.draw(pan2);
             window.draw(pan3);
+            
+
+            
+
+           
             //fryer
             if (fryerisFull) {
                 window.draw(fryerwithfriesSprite);
