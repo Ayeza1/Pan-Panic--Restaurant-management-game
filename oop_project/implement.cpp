@@ -55,7 +55,8 @@ Restaurant::Restaurant()
 Customer::Customer() {
 	patienceleft = 0;
 	patience = 0;
-	
+	decidetime = 2.0f;
+	decidetimer = 0.f;
 	order = nullptr;
 	orderID = 0;
 	name = "";
@@ -141,7 +142,8 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 			{
 				position = target;
 				sprite.setPosition(position);
-				state = Waiting;
+				state = Deciding;
+				decidetimer -= deltaTime;
 			}
 			else if (state == Served)
 			{

@@ -1237,71 +1237,71 @@ srand(time(0));
                             // if already has tomato, skip (prevents double add)
                         }
 
-                    }
 
 
-                    for (int i = 0; i < maxC; i++)
-                    {
-                        if (c[i].getState() == Waiting)
+
+                        for (int i = 0; i < maxC; i++)
                         {
-                            if (cusSprites[i]->getGlobalBounds().contains(mousePos))
+                            if (c[i].getState() == Waiting)
                             {
-                                Order* o = c[i].getOrder();
-                                MenuItem** items = o->getItems();
-
-                                bool hasBurger = false;
-                                bool hasFries = false;
-                                bool hasDrink = false;
-
-                                int needBurger = 0, needFries = 0, needDrink = 0;
-
-                                for (int j = 0; j < o->getNumItems(); j++)
+                                if (cusSprites[i]->getGlobalBounds().contains(mousePos))
                                 {
-                                    string name = items[j]->getName();
+                                    Order* o = c[i].getOrder();
+                                    MenuItem** items = o->getItems();
 
-                                    if (name == "Burger") needBurger++;
-                                    else if (name == "Fries") needFries++;
-                                    else if (name == "Cola") needDrink++;
-                                }
+                                    bool hasBurger = false;
+                                    bool hasFries = false;
+                                    bool hasDrink = false;
 
-                                int haveBurger = 0, haveFries = 0, haveDrink = 0;
+                                    int needBurger = 0, needFries = 0, needDrink = 0;
 
-                                for (int k = 0; k < 4; k++)
-                                {
-                                    if (plates[k] == full)
-                                        haveBurger++;
-                                }
-
-                                if (friesbox1state == 2) haveFries++;
-                                if (friesbox2state == 2) haveFries++;
-                                if (friesbox3state == 2) haveFries++;
-
-                                if (drink1state == 2) haveDrink++;
-                                if (drink2state == 2) haveDrink++;
-                                if (drink3state == 2) haveDrink++;
-
-                                if (haveBurger >= needBurger &&
-                                    haveFries >= needFries &&
-                                    haveDrink >= needDrink)
-                                {
-                                    for (int b = 0; b < needBurger; b++)
+                                    for (int j = 0; j < o->getNumItems(); j++)
                                     {
-                                        for (int k = 0; k < 4; k++)
+                                        string name = items[j]->getName();
+
+                                        if (name == "Burger") needBurger++;
+                                        else if (name == "Fries") needFries++;
+                                        else if (name == "Cola") needDrink++;
+                                    }
+
+                                    int haveBurger = 0, haveFries = 0, haveDrink = 0;
+
+                                    for (int k = 0; k < 4; k++)
+                                    {
+                                        if (plates[k] == full)
+                                            haveBurger++;
+                                    }
+
+                                    if (friesbox1state == 2) haveFries++;
+                                    if (friesbox2state == 2) haveFries++;
+                                    if (friesbox3state == 2) haveFries++;
+
+                                    if (drink1state == 2) haveDrink++;
+                                    if (drink2state == 2) haveDrink++;
+                                    if (drink3state == 2) haveDrink++;
+
+                                    if (haveBurger >= needBurger &&
+                                        haveFries >= needFries &&
+                                        haveDrink >= needDrink)
+                                    {
+                                        for (int b = 0; b < needBurger; b++)
                                         {
-                                            if (plates[k] == full)
+                                            for (int k = 0; k < 4; k++)
                                             {
-                                                plates[k] = Empty;
-                                                break;
+                                                if (plates[k] == full)
+                                                {
+                                                    plates[k] = Empty;
+                                                    break;
+                                                }
                                             }
                                         }
-                                    }
 
-                                    for (int f = 0; f < needFries; f++)
-                                    {
-                                        if (friesbox1state == 2) friesbox1state = 0;
-                                        else if (friesbox2state == 2) friesbox2state = 0;
-                                        else if (friesbox3state == 2) friesbox3state = 0;
-                                    }
+                                        for (int f = 0; f < needFries; f++)
+                                        {
+                                            if (friesbox1state == 2) friesbox1state = 0;
+                                            else if (friesbox2state == 2) friesbox2state = 0;
+                                            else if (friesbox3state == 2) friesbox3state = 0;
+                                        }
                                         for (int d = 0; d < needDrink; d++)
                                         {
                                             if (drink1state == 2) drink1state = 0;
@@ -1315,73 +1315,73 @@ srand(time(0));
                             }
                         }
                     }
-
-                }
-
-                if (event->is<Event::MouseButtonPressed>()) {
-                    auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
-                    if (mouseEvent->button == Mouse::Button::Left) {
-                        Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
-
-                        if (saltSprite.getGlobalBounds().contains(mousePos)) {
-
-                            if (friesbox1state == 1) {
-                                friesbox1state = 2;
-                            }
-                            else if (friesbox2state == 1) {
-                                friesbox2state = 2;
-                            }
-                            else if (friesbox3state == 1) {
-                                friesbox3state = 2;
-                            }
-                        }
-                    }
-                }
-                if (event->is<Event::MouseButtonPressed>())
-                {
-                    if (event->getIf<Event::MouseButtonPressed>()->button == Mouse::Button::Left)
-                    {
-                        Vector2f mousePos = window.mapPixelToCoords(event->getIf<Event::MouseButtonPressed>()->position);
-
-                        if (drink1.contains(mousePos) && drink1state==0)
-                        {
-                            drink1state = 1;
-                        }
-                        else if (drink2.contains(mousePos) && drink2state==0) {
-                            drink2state=1;
-                        }
-                        else if (drink3.contains(mousePos) && drink3state==0) {
-                            drink3state=1;
-                        }
-                    }
-                }
-
-
-                if (event->is<Event::MouseButtonPressed>()) {
-                    auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
-                    if (mouseEvent->button == Mouse::Button::Left) {
-                        Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
-
-                        if (iceSprite.getGlobalBounds().contains(mousePos)) {
-
-                            if (drink1state == 1) {
-                                drink1state = 2;
-                            }
-                            else if (drink2state == 1) {
-                                drink2state = 2;
-                            }
-                            else if (drink3state == 1) {
-                                drink3state = 2;
-                            }
-
-                           
-                        }
-                    }
-
-                   
                 }
 
             }
+
+            if (event->is<Event::MouseButtonPressed>()) {
+                auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
+                if (mouseEvent->button == Mouse::Button::Left) {
+                    Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
+
+                    if (saltSprite.getGlobalBounds().contains(mousePos)) {
+
+                        if (friesbox1state == 1) {
+                            friesbox1state = 2;
+                        }
+                        else if (friesbox2state == 1) {
+                            friesbox2state = 2;
+                        }
+                        else if (friesbox3state == 1) {
+                            friesbox3state = 2;
+                        }
+                    }
+                }
+            }
+            if (event->is<Event::MouseButtonPressed>())
+            {
+                if (event->getIf<Event::MouseButtonPressed>()->button == Mouse::Button::Left)
+                {
+                    Vector2f mousePos = window.mapPixelToCoords(event->getIf<Event::MouseButtonPressed>()->position);
+
+                    if (drink1.contains(mousePos) && drink1state == 0)
+                    {
+                        drink1state = 1;
+                    }
+                    else if (drink2.contains(mousePos) && drink2state == 0) {
+                        drink2state = 1;
+                    }
+                    else if (drink3.contains(mousePos) && drink3state == 0) {
+                        drink3state = 1;
+                    }
+                }
+            }
+
+
+            if (event->is<Event::MouseButtonPressed>()) {
+                auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
+                if (mouseEvent->button == Mouse::Button::Left) {
+                    Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
+
+                    if (iceSprite.getGlobalBounds().contains(mousePos)) {
+
+                        if (drink1state == 1) {
+                            drink1state = 2;
+                        }
+                        else if (drink2state == 1) {
+                            drink2state = 2;
+                        }
+                        else if (drink3state == 1) {
+                            drink3state = 2;
+                        }
+
+
+                    }
+                }
+
+
+            }
+
 
         }
         
