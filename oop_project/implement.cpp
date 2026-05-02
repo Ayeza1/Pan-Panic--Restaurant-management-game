@@ -5,7 +5,7 @@ string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saar
 MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
-Station::Station(int id = 0, int slots=1) : id(id), slots(slots)
+Station::Station(int id , int slots) : id(id), slots(slots)
 {
 	for (int i = 0; i < 4; i++) {
 		states[i] = SlotStates::Idle;
@@ -17,9 +17,9 @@ Station::Station(int id = 0, int slots=1) : id(id), slots(slots)
 Restaurant::Restaurant() 
 {
 	cout << "restaruant ocnstructor called\n";
-	stations[0] = Station(1);//fryer
-	stations[1] = Station(2);//stove
-	stations[2] = Station(3);//drink dispenser
+	stations[0] = Station(1,3);//fryer
+	stations[1] = Station(2,1);//stove
+	stations[2] = Station(3,3);//drink dispenser
 	custCount = 0;
 	maxC = 0;
 	if (level == 1)
@@ -241,13 +241,15 @@ void Station::startCooking(MenuItem* item)
 	{
 		states[slot] = SlotStates::Occupied;
 		cookTimer[slot] = item->getCookingTime();
-		itemtomake[slot]=item;
+		itemtomake[slot] = new MenuItem(*item);
 	}
+	else
+		return;
 }
 
 Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 150, 5, false, 2), cola("Cola", 100, 5, false, 3) {
 	cout << "gamme constructor called\n";
-	string burgerIng[] = {"Bun", "Patty"};
+	string burgerIng[] = {"Bun", "Patty", "Cheese", "Lettuce", "Tomato"};
 	string friesIng[] = {"Fries", "Salt"};
 	string colaIng[] = {"Cola", "Ice"};
 	burger.addIngredients(burgerIng, 2);
@@ -337,6 +339,7 @@ void Order::setStatus(bool s) { status = s; }
 void Order::setOrderID(int id) { orderID = id; }
 void Order::setNumItems(int n) { numItems = n; }
 void Order::setCooked(bool c, int i) { cooked[i] = c; }
+
 void Station::setStates(SlotStates s, int i) { states[i] = s; }
 void Station::setCookTimer(float t, int i) { cookTimer[i] = t; }
 void Station::setBurnTimer(float t, int i) { burnTimer[i] = t; }

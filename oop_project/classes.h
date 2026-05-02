@@ -96,7 +96,8 @@ class Station {
 	int slots; //total number of slots of the station
 	//add a burn timer which starts after the cooktimer is over and order hasnt been delivered
 public:
-	Station(int id,int slots);
+	Station(int id=0,int slots=1);
+
 	int freeSlot();
 	void startCooking(MenuItem* item); //once id matches, graphics, loop through all states, find first ready and turn it false, starts corresponding timer
 	void update(float deltatime);
@@ -188,8 +189,9 @@ public:
 	Food& getBurger();
 	Food getFries();
 	Drinks getCola();
-	float getTimeLeft();
-	void setTimeLeft(float t);
+	//float getTimeLeft();
+	//void setTimeLeft(float t);
+	
 };
 
 class ScoreManager {
@@ -198,7 +200,6 @@ class ScoreManager {
 public:
 	//float calculateScore(float patienceLeft, float maxPatience, float basePrice);
 	//void addEarnings(float amount);
-	//int getTotalScore();
 	float getTotalEarnings();
 	int getCurrentScore();
 	void setTotalEarnings(float s);
