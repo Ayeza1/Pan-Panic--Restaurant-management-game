@@ -28,7 +28,7 @@ Restaurant::Restaurant()
 		maxC = 3;
 		for (int i = 0; i < 3; i++)
 		{
-			customers[i].setPatience(20);
+			customers[i].setPatience(40);
 			customers[i].setOrderId(i);
 		}
 		//order array size is fixed per level
@@ -188,7 +188,7 @@ void Customer::update(float time) {
 	if (state!=CustomerState::Served) {
 		patienceleft -= time;
 	}
-	if (patienceleft <= 0)
+	if (patienceleft <= 0){
 		patienceleft = 0;
 	}
     if (state == Deciding) {
