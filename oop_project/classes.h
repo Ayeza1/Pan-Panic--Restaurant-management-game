@@ -98,6 +98,8 @@ public:
 	void setOrderID(int id);
 	void setNumItems(int n);
 	void setCooked(bool c, int ind);
+	bool match(int burgers, int fries, int drinks);
+
 };
 
 class Station {
@@ -150,7 +152,7 @@ public:
 	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
 	void update(float time);
 	//void patienceDisplay();
-	bool orderComplete();
+	bool orderComplete(int burgers, int fries, int drinks);
 	string getName();
 	float getPatience();
 	Order* getOrder();
@@ -166,6 +168,8 @@ public:
 	void setPos(sf::Vector2f pos);
 	void setQueuePos(int s);
 	int getQueuePos();
+	bool Serve(int burgers, int fries, int drinks);
+
 
 
 };
