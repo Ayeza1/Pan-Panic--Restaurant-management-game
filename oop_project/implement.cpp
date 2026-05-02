@@ -18,9 +18,9 @@ Station::Station(int id , int slots) : id(id), slots(slots)
 Restaurant::Restaurant() 
 {
 	cout << "restaruant ocnstructor called\n";
-	stations[0] = Station(1);//fryer
-	stations[1] = Station(2);//stove
-	stations[2] = Station(3);//drink dispenser
+	stations[0] = Station(1,3);//stove
+	stations[1] = Station(2,1);//fryer
+	stations[2] = Station(3,3);//drink dispenser
 	custCount = 0;
 	maxC = 0;
 	if (level == 1)
@@ -55,8 +55,7 @@ Restaurant::Restaurant()
 Customer::Customer() {
 	patienceleft = 0;
 	patience = 0;
-	present = false;
-	served = false;
+	
 	order = nullptr;
 	orderID = 0;
 	name = "";
@@ -186,7 +185,7 @@ void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spaw
 
 
 void Customer::update(float time) {
-	if (present && !served) {
+	if (state!=CustomerState::Served) {
 		patienceleft -= time;
 	}
 	if (patienceleft <= 0)
@@ -241,10 +240,10 @@ void Game::nextLevel() //function to move to next level, tentative
 }
 bool Customer::orderComplete() //function to check if order is cooked and matched to correct customer
 {
-	if (order && order->Complete() && !served)
+	if (order && order->Complete() && state!=CustomerState::Served)
 	{
 		//graphics for delivering order to customer
-		served = true;
+		state=Served;
 		return true;
 	}
 	
@@ -323,7 +322,10 @@ void Station::update(float deltaTime) {
 }
 Customer::~Customer()
 {
-	delete order;
+	if (order != nullptr) {
+		delete order;
+		order = nullptr;
+	}
 }
 
 float MenuItem::getCookingTime() { return cookingTime; }
