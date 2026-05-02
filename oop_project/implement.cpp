@@ -267,7 +267,7 @@ void Order::generateOrder(int id, MenuBook& m) {//randomly generate an item from
 	if (m.getCount() == 0)
 		throw gameException("The menu is empty socannot generate order", "Order::generateOrder");
 
-	numItems = (rand() % level) + 1; 
+	numItems = (rand() % level) + 1;
 	status = false;
 	for (int i = 0; i < 3; i++) {
 		cooked[i] = false;
@@ -277,19 +277,8 @@ void Order::generateOrder(int id, MenuBook& m) {//randomly generate an item from
 		if (item == nullptr)
 			throw gameException("Order generation error!Menu returned a null item", "Order::generateOrder");
 		items[i] = item;
-void Order::generateOrder(int id, MenuBook& m)
-{
-	numItems = (rand() % level) + 1;
-
-	for (int i = 0; i < 3; i++)
-		items[i] = nullptr;  
-
-	for (int i = 0; i < numItems; i++)
-	{
-		items[i] = m.getitem();
 	}
 }
-	
 bool Customer::Serve(int burgers, int fries, int drinks)
 {
 	if (state != Waiting || order == nullptr)
