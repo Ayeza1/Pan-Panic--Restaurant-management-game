@@ -96,7 +96,7 @@ float MenuItem::cookTime()
 }
 
 void Station::resetSlot(int slot) {
-	states[slot] = SlotStates::Idle;
+	states[slot] = Idle;
 	cookTimer[slot] = 0.0f;
 	burnTimer[slot] = 0.0f;
 	itemtomake[slot] = nullptr;
@@ -277,12 +277,12 @@ MenuItem* MenuBook::getitem() {
 
 void Station::update(float deltaTime) {
 	for (int i = 0; i < slots; i++) {
-		if (states[i] == SlotStates::Occupied) {
+		if (states[i] == Occupied) {
 			cookTimer[i] += deltaTime;
 			if (cookTimer[i] >= itemtomake[i]->getCookingTime() * 2.0f)
-				states[i] = SlotStates::Burned;
+				states[i] = Burned;
 			else if (cookTimer[i] >= itemtomake[i]->getCookingTime())
-				states[i] = SlotStates::Done;
+				states[i] = Done;
 		}
 	}
 }
@@ -293,6 +293,46 @@ Customer::~Customer()
 		order = nullptr;
 	}
 }
+
+
+float ScoreManager::findBurgerEarning(float patiencerem, float maxPatience, float basePrice, int numIng) {
+	float earn = 300.0f * (patiencerem / maxPatience);
+	if (numIng == 3)
+		earn += 30;
+	else if (numIng == 4)
+		earn += 60;
+	else if (numIng == 5)
+		earn += 100;
+	else
+		earn -= 100;
+	if (earn < 0)
+		earn = 0;
+	return earn;
+	
+}
+float ScoreManager::findFriesEarning(float patienceRem, float maxPatience, bool hasSalt) {
+	float earn = 200.0f * (patienceRem / maxPatience);
+	if (hasSalt == true)
+		earn += 50;
+	if (earn < 0)
+		earn = 0;
+	return earn;
+}
+
+float ScoreManager:: findDrinkEarning(float patienceRem, float maxPatience, bool hasIce) {
+	float earn = 100.0f * (patienceRem / maxPatience);
+	if (hasIce == true)
+		earn += 50;
+	if (earn < 0)
+		earn = 0;
+	return earn;
+
+}
+void ScoreManager::addEarnings(float earn) {
+	totalEarnings += earn;
+}
+
+
 
 float MenuItem::getCookingTime() { return cookingTime; }
 bool MenuItem::getState() { return ready; }
@@ -332,7 +372,7 @@ Food Game::getFries() { return fries; }
 Drinks Game::getCola() { return cola; }
 //float Game::getTimeLeft() { return timeLeft; }
 float ScoreManager::getTotalEarnings() { return totalEarnings; }
-int ScoreManager::getCurrentScore() { return currentScore; }
+//int ScoreManager::getCurrentEarning() { return currentScore; }
 
 void MenuItem::setName(string n) { name = n; }
 void MenuItem::setPrice(float p) { price = p; }
@@ -367,7 +407,7 @@ void Restaurant::setMaxC(int m) { maxC = m; }
 void Restaurant::setCustCount(int c) { custCount = c; }
 //void Game::setTimeLeft(float t) { timeLeft = t; }
 void ScoreManager::setTotalEarnings(float s) { totalEarnings = s; }
-void ScoreManager::setCurrentScore(float s) { currentScore = s; }////void MenuBook::addItems(MenuItem* obj)
+//void ScoreManager::setCurrentScore(float s) { currentScore = s; }////void MenuBook::addItems(MenuItem* obj)
 ////{
 ////	if(count<size)
 ////		menu[count++] = obj;// stores pointer to menu item
