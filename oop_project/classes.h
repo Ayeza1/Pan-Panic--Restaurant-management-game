@@ -16,7 +16,8 @@ class MenuItem {
 public:
 	MenuItem(string name = " ", float price = 0.0, float cookingTime = 0.0, bool ready = false, int id = 0);
 	string getName();
-	virtual float getPrice() = 0;
+
+	virtual float getPrice();
 	float getCookingTime();
 	bool getState();
 	string* getIngredients();
@@ -62,7 +63,7 @@ public:
 	//void displayItem();
 	int getSize();
 	int getCount();
-	MenuItem* getMenu();
+	MenuItem** getMenu();
 	void setSize(int s);
 	void setCount(int c);
 };

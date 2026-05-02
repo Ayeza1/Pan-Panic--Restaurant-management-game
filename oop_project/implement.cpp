@@ -374,7 +374,7 @@ string* MenuItem::getIngredients() { return ingredients; }
 int MenuItem::getStationId() { return stationid; }
 int MenuBook::getSize() { return size; }
 int MenuBook::getCount() { return count; }
-MenuItem* MenuBook::getMenu() { return *menu; }
+MenuItem** MenuBook::getMenu() { return menu; }
 MenuItem* Order::getItems() { return *items; }
 bool Order::getStatus() { return status; }
 int Order::getOrderID() { return orderID; }
@@ -413,8 +413,10 @@ void MenuItem::setName(string n) { name = n; }
 void MenuItem::setCookingTime(float t) { cookingTime = t; }
 void MenuItem::setState(bool s) { ready = s; }
 void MenuItem::setStationId(int id) { stationid = id; }
+
 void MenuBook::setSize(int s) { size = s; }
 void MenuBook::setCount(int c) { count = c; }
+
 void Order::setItems(MenuItem* i, int x) { items[x] = i; }
 void Order::setStatus(bool s) { status = s; }
 void Order::setOrderID(int id) { orderID = id; }
@@ -434,6 +436,7 @@ void Customer::setState(CustomerState s) { state = s; }
 void Customer::setPos(sf::Vector2f pos) { position = pos; }
 void Customer::setQueuePos(int s) { queuePos = s; }
 void Customer::setName(string n) { name = n; }
+
 void Restaurant::setCustomers(Customer c, int i) { customers[i] = c; }
 void Restaurant::setStations(Station s, int i) { stations[i] = s; }
 void Restaurant::setLevel(int l) { level = l; }

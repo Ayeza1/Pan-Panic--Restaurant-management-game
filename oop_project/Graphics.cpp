@@ -23,6 +23,7 @@ int main()
 {
     GameState currentState = HOME; 
    
+   
 
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
     RectangleShape topBar({ 1900.f, 80.f }); 
@@ -385,6 +386,10 @@ int main()
 	Text customersServedText(font, "Customers Served: 0", 30);
 	customersServedText.setFillColor(Color::White);
 	customersServedText.setPosition({ 800.f, 20.f });
+
+
+
+
 
 
     // SPRITES 
@@ -872,7 +877,7 @@ int main()
     cout << "restaurant created\n";
     Clock clock;
     Vector2f spawnPoint(-100.f, posY1);
-    MenuBook* m = &g.getMenuList();
+    MenuBook* m = &g.getMenuList();  
     cout << "menubook created\n";
     Customer* c = g.getRestaurant()->getCustomers();
     cout << "customer created\n";
@@ -893,6 +898,17 @@ int main()
     }
     //bool quit = false;
     //bool quit = false;
+
+
+    //Menu book
+    RectangleShape rect;
+    rect.setSize({ 300.f, 460.f });
+    rect.setPosition({ 1700.f, 80.f });
+    rect.setFillColor(sf::Color(255, 255, 240));
+    Text menuText(font, "Menu", 40);
+    menuText.setFillColor(Color::Black);
+    menuText.setPosition({ 1740.f, 100.f });
+
     
 
     while (window.isOpen())
@@ -1259,8 +1275,27 @@ int main()
             window.draw(pan1);
             window.draw(pan2);
             window.draw(pan3);
+             
+			//menu book
+            window.draw(rect);
+            window.draw(menuText);
+            MenuItem** items = m->getMenu();
+            int count = m->getCount();
             
+            items[0]->setPrice(10);
+			items[1]->setPrice(5);
+			items[2]->setPrice(3);
 
+
+            
+            for (int i = 0; i < count; i++) {
+                MenuItem* item = items[i];
+                Text text(font, "", 24);
+                text.setFillColor(Color::Black);
+                text.setString(item->getName() + " - $" + to_string(item->getPrice()));
+                text.setPosition({ 1720.f, 160.f + i * 40.f });
+                window.draw(text);
+            }
             
 
            
