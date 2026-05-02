@@ -2,7 +2,7 @@
 
 int level = 1;
 string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saaria", "Ruhaan", "Haseeb", "Ashar", "Iqbal", "Usman" };
-MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
+MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 
@@ -83,14 +83,42 @@ void MenuItem::addIngredients(string arr[], int n)
 		ingredients[i] = arr[i];
 	}
 }
+void Food::addIngredients(string arr[], int n)
+{
+	NoOfIng = n;
+	for (int i = 0; i < n; i++)
+	{
+		ingredients[i] = arr[i];
+	}
+}
+void Drinks::addIngredients(string arr[], int n = 2)
+{
+	for (int i = 0; i < n; i++)
+	{
+		ingredients[i] = arr[i];
+	}
+}
 string MenuItem::getName()
 {
 	return name;
 }
-float MenuItem::getPrice()
+float Food::getPrice()
+{
+	return price * NoOfIng;
+}
+float Drinks::getPrice()
 {
 	return price;
 }
+void Food::setPrice(float p)
+{
+	price = p;
+}
+void Drinks::setPrice(float p)
+{
+	price = p;;
+}
+
 float MenuItem::cookTime()
 {
 	return cookingTime;
@@ -222,15 +250,15 @@ bool Customer::orderComplete() //function to check if order is cooked and matche
 	
 	return false;
 }
-Station* Restaurant::getStation(MenuItem item)
-{
-	for (int i = 0; i < 4; i++)
-	{
-		if (stations[i].getId() == item.getStationId())
-			return &stations[i];
-	}
-	return nullptr;
-}
+//Station* Restaurant::getStation(MenuItem item)
+//{
+//	for (int i = 0; i < 4; i++)
+//	{
+//		if (stations[i].getId() == item.getStationId())
+//			return &stations[i];
+//	}
+//	return nullptr;
+//}
 int Station::freeSlot()
 {
 	for (int i = 0; i < slots; i++)
@@ -339,13 +367,13 @@ float ScoreManager::getTotalEarnings() { return totalEarnings; }
 int ScoreManager::getCurrentScore() { return currentScore; }
 
 void MenuItem::setName(string n) { name = n; }
-void MenuItem::setPrice(float p) { price = p; }
+//void MenuItem::setPrice(float p) { price = p; }
 void MenuItem::setCookingTime(float t) { cookingTime = t; }
 void MenuItem::setState(bool s) { ready = s; }
 void MenuItem::setStationId(int id) { stationid = id; }
 void MenuBook::setSize(int s) { size = s; }
 void MenuBook::setCount(int c) { count = c; }
-void Order::setItems(MenuItem i, int x) { items[x] = &i; }
+void Order::setItems(MenuItem* i, int x) { items[x] = i; }
 void Order::setStatus(bool s) { status = s; }
 void Order::setOrderID(int id) { orderID = id; }
 void Order::setNumItems(int n) { numItems = n; }

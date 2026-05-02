@@ -9,7 +9,6 @@ enum CustomerState { Inactive, Walking,Deciding, Waiting, Served, Left};
 
 class MenuItem {
 	string name;
-	float price;
 	bool ready;
 	string ingredients[10];	
 	int stationid;// identifies which station the food goes to
@@ -17,32 +16,39 @@ class MenuItem {
 public:
 	MenuItem(string name = " ", float price = 0.0, float cookingTime = 0.0, bool ready = false, int id = 0);
 	string getName();
-	float getPrice();
+	virtual float getPrice() = 0;
 	float getCookingTime();
 	bool getState();
 	string* getIngredients();
 	int getStationId();
 	float cookTime();
-	void addIngredients(string arr[], int n);
+	virtual void addIngredients(string arr[], int n);
 	void setName(string n);
-	void setPrice(float p);
+	virtual void setPrice(float p) = 0;
 	void setCookingTime(float t);
 	void setState(bool s);
 	void setStationId(int id);
 };
 
 class Food : public MenuItem {
+	float price; //per ingredient
+	int NoOfIng;
+	string ingredients[10];
 public:
 	Food(string name, float price, float cookingTime, bool ready, int id);
-	//float getPrice();
-	//float getCookTime();
+	float getPrice();
+	void setPrice(float p) override;
+	void addIngredients(string arr[], int n) override;
 };
 
 class Drinks : public MenuItem {
+	float price; //fixed, constant
+	string ingredients[2];
 public:
 	Drinks(string name, float price, float cookingTime, bool ready, int id);
-	//float getPrice();
-	//float getCookTime();
+	float getPrice();
+	void setPrice(float p) override;
+	void addIngredients(string arr[], int n) override;
 };
 
 class MenuBook {
@@ -80,7 +86,7 @@ public:
 	int getOrderID();
 	int getNumItems();
 	bool* getCooked();
-	void setItems(MenuItem i, int ind);
+	void setItems(MenuItem* i, int ind);
 	void setStatus(bool s);
 	void setOrderID(int id);
 	void setNumItems(int n);
@@ -167,7 +173,7 @@ public:
 	Restaurant();
 	void addCustomer(MenuBook& m, sf::Vector2f pos, sf::Vector2f spawn);
 	//bool serveCustomer(Customer customer);  repetitve?since we already have orderComplete() in Customer
-	Station* getStation(MenuItem item);//matches station id to menutem id for each menuitem in order
+	//Station* getStation(MenuItem item);//matches station id to menutem id for each menuitem in order
 	Customer* getCustomers();
 	Station* getStations(int ind);
 	int getLevel();

@@ -892,7 +892,8 @@ int main()
         spawnInterval = 11;
     }
     //bool quit = false;
-
+    //bool quit = false;
+    
 
     while (window.isOpen())
     {
