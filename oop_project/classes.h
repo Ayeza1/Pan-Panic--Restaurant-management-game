@@ -152,7 +152,8 @@ public:
 	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
 	void update(float time);
 	//void patienceDisplay();
-	bool orderComplete(int burgers, int fries, int drinks);
+	//bool orderComplete(int burgers, int fries, int drinks);
+	bool Serve(int burgers, int fries, int drinks);
 	string getName();
 	float getPatience();
 	Order* getOrder();
@@ -168,10 +169,6 @@ public:
 	void setPos(sf::Vector2f pos);
 	void setQueuePos(int s);
 	int getQueuePos();
-	bool Serve(int burgers, int fries, int drinks);
-
-
-
 };
 
 class Restaurant {
@@ -208,7 +205,7 @@ public:
 	Game();
 	//void run();
 	//void arrival();
-	void orderComplete();
+	//void orderComplete();
 	void nextLevel();
 	Restaurant* getRestaurant();
 	MenuBook& getMenuList();

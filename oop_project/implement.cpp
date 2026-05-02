@@ -317,19 +317,21 @@ void Game::nextLevel() //function to move to next level, tentative
 		//game ends
 	}
 }
-bool Customer::orderComplete(int burgers, int fries, int drinks)
-{
-	if (state != Waiting || order == nullptr)
-		return false;
+//bool Customer::orderComplete(int burgers, int fries, int drinks)
+//{
+//	if (state != Waiting || order == nullptr)
+//		return false;
+//
+//	if (order->match(burgers, fries, drinks))
+//	{
+//		state = Served;
+//		return true;
+//	}
+//
+//	return false;
+//}
 
-	if (order->match(burgers, fries, drinks))
-	{
-		state = Served;
-		return true;
-	}
 
-	return false;
-}
 
 //Station* Restaurant::getStation(MenuItem item)
 //{
