@@ -1270,7 +1270,7 @@ srand(time(0));
                                             }
                                         }
 
-                                        for (int f = 0; f < needFries; f++)
+                                       /* for (int f = 0; f < needFries; f++)
                                         {
                                             if (friesbox1state == 2) friesbox1state = 0;
                                             else if (friesbox2state == 2) friesbox2state = 0;
@@ -1281,10 +1281,18 @@ srand(time(0));
                                             if (drink1state == 2) drink1state = 0;
                                             else if (drink2state == 2) drink2state = 0;
                                             else if (drink3state == 2) drink3state = 0;
-                                        }
+                                        }*/
+                                        if (friesbox1state == 2) friesbox1state = 0;
+                                        else if (friesbox2state == 2) friesbox2state = 0;
+                                        else if (friesbox3state == 2) friesbox3state = 0;
 
-                                        c[i].setState(Served);
+                                        if (drink1state == 2) drink1state = 0;
+                                        else if (drink2state == 2) drink2state = 0;
+                                        else if (drink3state == 2) drink3state = 0;
                                     }
+
+                                     /*   c[i].setState(Served);
+                                    }*/
                                 }
                             }
                         }
