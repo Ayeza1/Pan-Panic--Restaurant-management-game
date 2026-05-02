@@ -867,15 +867,22 @@ srand(time(0));
     mustardSprite.setScale({ ketchupScale ,ketchupScale });
     mustardSprite.setPosition({ 880.f,550.f });
     cout << "starting\n";
-    Game g;
+    Game* g = nullptr;
+    try {
+        g = new Game();
+    }
+    catch(gameException& e){
+        cout << "Failed to initialize game: " << e.display() << " (in " << e.findwhere() << ")" << endl;
+        return -1;  // exit safely
+    }
     cout << "game created\n";
-    Restaurant* res = g.getRestaurant();
+    Restaurant* res = g->getRestaurant();
     cout << "restaurant created\n";
     Clock clock;
     Vector2f spawnPoint(-100.f, posY1);
-    MenuBook* m = &g.getMenuList();
+    MenuBook* m = &g->getMenuList();
     cout << "menubook created\n";
-    Customer* c = g.getRestaurant()->getCustomers();
+    Customer* c = g->getRestaurant()->getCustomers();
     cout << "customer created\n";
     bool queue[4] = { false, false, false, false };
     int cCount = 0, maxC = 4;//g.getRestaurant()->getMaxC();
@@ -994,7 +1001,13 @@ srand(time(0));
                             int slot = stove->freeSlot();
                             if (slot != -1)
                             {
-                                stove->startCooking(&g.getBurger());
+                                try {
+                                    stove->startCooking(&g->getBurger());
+                                }
+                                catch (gameException& e) {
+                                    cout << "Cooking error: " << e.display() << endl;
+                                }
+
                                 hasPanPatty[slot] = true;
                                 panPattySprites[slot].setColor(sf::Color::White); // reset color
                             }
@@ -1681,7 +1694,12 @@ srand(time(0));
                 if (idx != -1)
                 {
                     c[cCount].setQueuePos(idx);
-                    res->addCustomer(*m, queueSpots[idx], spawnPoint);
+                    try {
+                        res->addCustomer(*m, queueSpots[idx], spawnPoint);
+                    }
+                    catch (gameException& e) {
+                        cout << "Customer error: " << e.display() << endl;
+                    }      
                     queue[idx] = true;
                 }
                 cCount++;

@@ -72,8 +72,13 @@ MenuBook::MenuBook(int size) : size(size)
 }
 void MenuBook::addItems(MenuItem* obj)
 {
-	if(count<size)
-		menu[count++] = obj;// stores pointer to menu item
+	if (obj == nullptr) {
+		throw gameException("Cannot adda null item to the menu", "MenuBook:::addItems");
+	}
+	if (count >= size)
+		throw gameException("Cannot add item, Menu is full", "MenuBook::addItems");
+	menu[count++] = obj;// stores pointer to menu item
+
 }
 void MenuItem::addIngredients(string arr[], int n)
 {
@@ -115,7 +120,7 @@ void Food::setPrice(float p)
 }
 void Drinks::setPrice(float p)
 {
-	price = p;;
+	price = p;
 }
 
 float MenuItem::cookTime()
@@ -161,10 +166,12 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 }
 void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spawn)
 {
+	bool found = false;
 	for (int i = 0; i < maxC; i++)
 	{
 		if (customers[i].getState() == Inactive)
 		{
+			found = true;
 			customers[i].setState(Walking);
 			customers[i].setTarget(target);
 			customers[i].setPos(spawn);
@@ -172,10 +179,18 @@ void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spaw
 			customers[i].setName(names[x]);  //add srand in main
 			Order* o = new Order;
 			customers[i].setOrder(o);
-			customers[i].getOrder()->generateOrder(customers[i].getOrderId(), m);
+			try {
+				customers[i].getOrder()->generateOrder(customers[i].getOrderId(), m);
+			}
+			catch (gameException& e) {
+				cout << "Order generation failed: " << e.display() << endl;
+				customers[i].setState(Inactive); // roll back the customer
+			}	
 			break;
 		}
 	}
+	if (found==false)
+		throw gameException("No inactive customer slot available for now.", "Restaurant::addCustomer");
 }
 
 void Customer::update(float time) {
@@ -215,14 +230,21 @@ Order::Order() {
 }
 
 void Order::generateOrder(int id, MenuBook& m) {//randomly generate an item from the menubook and add it to the items array
-	//menubookobject passedfrom game to restaurant and restaurant to ordero
+	//menubookobject passedfrom game to restaurant and restaurant to order
+
+	if (m.getCount() == 0)
+		throw gameException("The menu is empty socannot generate order", "Order::generateOrder");
+
 	numItems = (rand() % level) + 1; 
 	status = false;
 	for (int i = 0; i < 3; i++) {
 		cooked[i] = false;
 	}
 	for (int i = 0; i < numItems; i++) {
-		items[i] = m.getitem();  
+		MenuItem* item = m.getitem();
+		if (item == nullptr)
+			throw gameException("Order generation error!Menu returned a null item", "Order::generateOrder");
+		items[i] = item;
 	}
 }
 	
@@ -277,14 +299,16 @@ int Station::freeSlot()
 }
 void Station::startCooking(MenuItem* item)
 {
+	
+	if (item == nullptr)
+		throw("Item is null, cannot cook", "Station::startCooking");
 	int slot = freeSlot();
-	if (slot != -1)
-	{
-		states[slot] = SlotStates::Occupied;
-		cookTimer[slot] = 0.0f;
-		burnTimer[slot] = 0.0f;
-		itemtomake[slot]=item;
-	}
+	if (slot == -1)
+		throw("All cooking slots are full at the staion right now", "Station::startCooking");
+	states[slot] = Occupied;
+	cookTimer[slot] = 0.0f;
+	burnTimer[slot] = 0.0f;
+	itemtomake[slot] = item;
 }
 
 Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 150, 5, false, 2), cola("Cola", 100, 5, false, 3) {
@@ -298,12 +322,14 @@ Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 15
 	cout << "fries ing added\n";
 	cola.addIngredients(colaIng, 2);
 	cout << "cola ing added\n";
-	menulist.addItems(&burger);
-	cout << "burger added\n";
-	menulist.addItems(&fries);
-	cout << "fries added\n";
-	menulist.addItems(&cola);
-	cout << "cola added\n";
+	try {
+		menulist.addItems(&burger);
+		menulist.addItems(&fries);
+		menulist.addItems(&cola);
+	}
+	catch (gameException& e) {
+		cout << "Menu setup failed: " << e.display() << " in " << e.findwhere() << endl;
+	}
 	restaurant = new Restaurant();
 	cout << "restaurant created\n";
 }
@@ -338,6 +364,11 @@ Customer::~Customer()
 
 
 float ScoreManager::findBurgerEarning(float patiencerem, float maxPatience, float minPrice, int numIng) {
+	if (maxPatience <= 0)
+		throw gameException("Error! Max patience is invalid(<=0", "ScoreManager::findBurgerEarning");
+
+	if (minPrice < 0)
+		throw gameException("Error! price cannot be negative", "ScoreManager::findBurgerEarning");
 	float earn = minPrice * (patiencerem / maxPatience);
 	if (numIng == 3)
 		earn += 30;
@@ -353,6 +384,11 @@ float ScoreManager::findBurgerEarning(float patiencerem, float maxPatience, floa
 	
 }
 float ScoreManager::findFriesEarning(float patienceRem, float maxPatience,float minPrice, bool hasSalt) {
+	if (maxPatience <= 0)
+		throw gameException("Error! Max patience is invalid(<=0", "ScoreManager::findFriesEarning");
+
+	if (minPrice < 0)
+		throw gameException("Error! price cannot be negative", "ScoreManager::findFriesEarning");
 	float earn = minPrice * (patienceRem / maxPatience);
 	if (hasSalt == true)
 		earn += 50;
@@ -362,6 +398,11 @@ float ScoreManager::findFriesEarning(float patienceRem, float maxPatience,float 
 }
 
 float ScoreManager:: findDrinkEarning(float patienceRem, float maxPatience,float minPrice, bool hasIce) {
+	if (maxPatience <= 0)
+		throw gameException("Error! Max patience is invalid(<=0", "ScoreManager::findDrinkEarning");
+
+	if (minPrice < 0)
+		throw gameException("Error! price cannot be negative", "ScoreManager::findDrinkEarning");
 	float earn = minPrice * (patienceRem / maxPatience);
 	if (hasIce == true)
 		earn += 50;
@@ -374,6 +415,12 @@ void ScoreManager::addEarnings(float earn) {
 	totalEarnings += earn;
 }
 
+string gameException::display() {
+	return dispmsg;
+}
+string gameException::findwhere() {
+	return source;
+}
 
 
 float MenuItem::getCookingTime() { return cookingTime; }

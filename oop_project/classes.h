@@ -6,7 +6,14 @@ using namespace std;
 extern int level; //global
 enum SlotStates { Idle, Occupied, Done,Burned };
 enum CustomerState { Inactive, Walking,Deciding,Angry, Waiting, Served, Left};
-
+class gameException {
+	string dispmsg;
+	string source;
+public:
+	gameException(string msg, string src = "Unknown"):dispmsg(msg), source(src){}
+	string display();
+	string findwhere();
+};
 class MenuItem {
 	string name;
 	bool ready;
