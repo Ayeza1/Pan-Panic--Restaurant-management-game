@@ -119,8 +119,7 @@ class Customer {
 	string name;
 	float patience;
 	float patienceleft;
-	bool present;//tells if customer has entered the restaurant i-e its sprite is visible on screen
-	bool served;// ifthe customer has recievedits complete order then true
+
 	Order* order;
 	int orderID;
 	sf::Vector2f position;
