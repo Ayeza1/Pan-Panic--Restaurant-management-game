@@ -1,5 +1,6 @@
 ﻿#include <SFML/Graphics.hpp>
 #include <iostream>
+#include <string>
 #include "classes.h"
 using namespace std;
 using namespace sf;
@@ -18,7 +19,6 @@ int drink3state = 0;
 
 int main()
 {
-    //Game game;
     GameState currentState = HOME; 
    
 
@@ -64,7 +64,10 @@ int main()
     //sauces
     Texture ketchupTexture;
     Texture mustardTexture;
-
+    //order items
+    Texture orderPopUpTexture;
+    Texture satisfiedPopUpTexture;
+    Texture angryPopUpTexture;
 
     //Utensils Texture
     Texture emptydrinkTexture;
@@ -109,6 +112,7 @@ int main()
         &cus5AngryTexture
     };
 
+  
     // Load textures
     if (!stationTexture.loadFromFile("assets/cooking_stationL.png")) {
         cout << "Error loading cooking_stationL.png" << endl;
@@ -352,6 +356,12 @@ int main()
         cout << "Error loading iced drink.png" << endl;
         return -1;
     }
+    //popUp
+    if (!orderPopUpTexture.loadFromFile("assets/order.png")) {
+        cout << "Error loading order.png" << endl;
+        return -1;
+    }
+    
     //Text
 
     Font font;
@@ -589,7 +599,7 @@ int main()
     fryerwithfriesSprite.setScale({ frierScale, frierScale });
     fryerwithfriesSprite.setPosition({ 90.f, 590.f });
 
-
+    Sprite orderPopUpSprite(orderPopUpTexture);
 
     //Food
     float cheeseScale = 100.f / cheeseTexture.getSize().x;
@@ -1262,6 +1272,43 @@ int main()
                 if (c[i].getState() != Left)
                     window.draw(*cusSprites[i]);
             }
+            for (int i = 0; i < maxC; i++)
+            {
+                if (c[i].getState() == Waiting)
+                {
+                    Vector2f pos = (*cusSprites[i]).getPosition();
+
+                    float SCC = 125.f / orderPopUpTexture.getSize().x;
+                    orderPopUpSprite.setScale({ SCC ,SCC });
+                    orderPopUpSprite.setPosition({ pos.x + 140.f, pos.y - 90.f });
+                    window.draw(orderPopUpSprite);
+
+                    Order* o = c[i].getOrder();
+                    MenuItem* items = o->getItems();
+
+                    for (int j = 0; j < o->getNumItems(); j++)
+                    {
+                        Sprite item(fullBurgerTexture);
+
+                        string name = items[j].getName();
+
+                        if (name == "Burger")
+                            item.setTexture(fullBurgerTexture);
+                        else if (name == "Fries")
+                            item.setTexture(friesTexture);
+                        else if (name == "Cola")
+                            item.setTexture(fulldrinkTexture);
+
+                        float ISC = 125.f / item.getGlobalBounds().size.x;
+                        item.setScale({ ISC, ISC });
+                        item.setPosition({ pos.x + 155.f + j * 60.f, pos.y - 70.f });
+
+                        //item.setPosition(Vector2f(pos.x + 60.f + j * 60.f, pos.y - 60.f));
+
+                        window.draw(item);
+                    }
+                }
+            }
 
 
             window.draw(cheese1Sprite);
@@ -1457,7 +1504,11 @@ int main()
 
                 if (c[i].getState() == Walking || c[i].getState() == Served)
                 {
-                    c[i].updatePosition(deltaTime, *cusSprites[i], { -100.f, posY1 });
+
+                    float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
+
+                    c[i].updatePosition(deltaTime, *cusSprites[i], { -100.f, posY[i] });
+
 
                     if (c[i].getState() == Left)
                     {
