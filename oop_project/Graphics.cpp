@@ -25,6 +25,7 @@ int main()
 srand(time(0));
     GameState currentState = HOME; 
    
+   
 
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
     RectangleShape topBar({ 1900.f, 80.f }); 
@@ -385,6 +386,10 @@ srand(time(0));
 	Text customersServedText(font, "Customers Served: 0", 30);
 	customersServedText.setFillColor(Color::White);
 	customersServedText.setPosition({ 800.f, 20.f });
+
+
+
+
 
 
     // SPRITES 
@@ -881,6 +886,7 @@ srand(time(0));
     Clock clock;
     Vector2f spawnPoint(-100.f, posY1);
     MenuBook* m = &g->getMenuList();
+    
     cout << "menubook created\n";
     Customer* c = g->getRestaurant()->getCustomers();
     cout << "customer created\n";
@@ -900,7 +906,24 @@ srand(time(0));
         spawnInterval = 11;
     }
     //bool quit = false;
+    //bool quit = false;
     Station* stove = res->getStations(0);
+
+
+    //Menu book
+    RectangleShape rect;
+    rect.setSize({ 300.f, 460.f });
+    rect.setPosition({ 1700.f, 80.f });
+    rect.setFillColor(sf::Color(255, 255, 240));
+    Text menuText(font, "Menu", 40);
+    menuText.setFillColor(Color::Black);
+    menuText.setPosition({ 1740.f, 100.f });
+
+
+
+   
+
+    
 
     while (window.isOpen())
     {
@@ -1431,6 +1454,60 @@ srand(time(0));
             window.draw(pan1);
             window.draw(pan2);
             window.draw(pan3);
+             
+			//menu book
+            window.draw(rect);
+            window.draw(menuText);
+            MenuItem** items = m->getMenu();
+            int count = m->getCount();
+            items[0]->setPrice(10);
+            items[1]->setPrice(5);
+            items[2]->setPrice(3);
+
+           
+
+           
+
+            for (int i = 0; i < count; i++)
+            {
+                MenuItem** items = m->getMenu();
+                int count = m->getCount();
+
+                float startX = 1720.f;
+                float startY = 160.f;
+                float spacing = 90.f; 
+
+                for (int i = 0; i < count; i++)
+                {
+                    MenuItem* item = items[i];
+
+                    string ingText = "";
+                    string* ing = item->getIngredients();
+                    int ingCount = item->getIngCount();
+
+                    for (int j = 0; j < ingCount; j++) {
+                        ingText += ing[j];
+                        if (j < ingCount - 1)
+                            ingText += ", ";
+                    }
+
+                    string fullText =
+                        item->getName() +
+                        " - $" + to_string((int)item->getPrice()) + "\n"+ingText;
+
+                    sf::Text text(font, "", 24);   // ensure font is valid
+                    text.setFillColor(sf::Color::Black);
+                    text.setString(fullText);
+
+                    text.setPosition({ startX, startY + i * spacing });
+
+                    window.draw(text);
+                }
+            }
+         
+            
+
+           
             //fryer
             if (fryerisFull) {
                 window.draw(fryerwithfriesSprite);

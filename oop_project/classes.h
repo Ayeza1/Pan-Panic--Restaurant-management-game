@@ -17,17 +17,20 @@ public:
 class MenuItem {
 	string name;
 	bool ready;
-	string ingredients[10];	
+	string ingredients[10];
+	int ingCount;
 	int stationid;// identifies which station the food goes to
 	float cookingTime;
 public:
 	MenuItem(string name = " ", float price = 0.0, float cookingTime = 0.0, bool ready = false, int id = 0);
 	string getName();
+
 	virtual float getPrice() = 0;
 	float getCookingTime();
 	bool getState();
 	string* getIngredients();
 	int getStationId();
+	int getIngCount();
 	float cookTime();
 	virtual void addIngredients(string arr[], int n);
 	void setName(string n);
@@ -40,7 +43,7 @@ public:
 class Food : public MenuItem {
 	float price; //per ingredient
 	int NoOfIng;
-	string ingredients[10];
+	//string ingredients[10];
 public:
 	Food(string name, float price, float cookingTime, bool ready, int id);
 	float getPrice();
@@ -50,7 +53,7 @@ public:
 
 class Drinks : public MenuItem {
 	float price; //fixed, constant
-	string ingredients[2];
+	//string ingredients[2];
 public:
 	Drinks(string name, float price, float cookingTime, bool ready, int id);
 	float getPrice();
@@ -69,7 +72,7 @@ public:
 	//void displayItem();
 	int getSize();
 	int getCount();
-	MenuItem* getMenu();
+	MenuItem** getMenu();
 	void setSize(int s);
 	void setCount(int c);
 };
