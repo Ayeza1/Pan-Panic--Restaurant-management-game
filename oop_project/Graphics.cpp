@@ -886,7 +886,7 @@ srand(time(0));
     Clock clock;
     Vector2f spawnPoint(-100.f, posY1);
     MenuBook* m = &g->getMenuList();
-    MenuBook* m = &g.getMenuList();  
+    
     cout << "menubook created\n";
     Customer* c = g->getRestaurant()->getCustomers();
     cout << "customer created\n";
@@ -907,6 +907,7 @@ srand(time(0));
     }
     //bool quit = false;
     //bool quit = false;
+    Station* stove = res->getStations(0);
 
 
     //Menu book
@@ -917,6 +918,10 @@ srand(time(0));
     Text menuText(font, "Menu", 40);
     menuText.setFillColor(Color::Black);
     menuText.setPosition({ 1740.f, 100.f });
+
+
+
+   
 
     
 
@@ -1441,21 +1446,51 @@ srand(time(0));
             window.draw(menuText);
             MenuItem** items = m->getMenu();
             int count = m->getCount();
-            
             items[0]->setPrice(10);
-			items[1]->setPrice(5);
-			items[2]->setPrice(3);
+            items[1]->setPrice(5);
+            items[2]->setPrice(3);
 
+           
 
-            
-            for (int i = 0; i < count; i++) {
-                MenuItem* item = items[i];
-                Text text(font, "", 24);
-                text.setFillColor(Color::Black);
-                text.setString(item->getName() + " - $" + to_string(item->getPrice()));
-                text.setPosition({ 1720.f, 160.f + i * 40.f });
-                window.draw(text);
+           
+
+            for (int i = 0; i < count; i++)
+            {
+                MenuItem** items = m->getMenu();
+                int count = m->getCount();
+
+                float startX = 1720.f;
+                float startY = 160.f;
+                float spacing = 90.f; 
+
+                for (int i = 0; i < count; i++)
+                {
+                    MenuItem* item = items[i];
+
+                    string ingText = "";
+                    string* ing = item->getIngredients();
+                    int ingCount = item->getIngCount();
+
+                    for (int j = 0; j < ingCount; j++) {
+                        ingText += ing[j];
+                        if (j < ingCount - 1)
+                            ingText += ", ";
+                    }
+
+                    string fullText =
+                        item->getName() +
+                        " - $" + to_string((int)item->getPrice()) + "\n"+ingText;
+
+                    sf::Text text(font, "", 24);   // ensure font is valid
+                    text.setFillColor(sf::Color::Black);
+                    text.setString(fullText);
+
+                    text.setPosition({ startX, startY + i * spacing });
+
+                    window.draw(text);
+                }
             }
+         
             
 
            

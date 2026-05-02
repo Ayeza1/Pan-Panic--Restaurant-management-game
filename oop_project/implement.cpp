@@ -2,9 +2,9 @@
 
 int level = 1;
 string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saaria", "Ruhaan", "Haseeb", "Ashar", "Iqbal", "Usman" };
-MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), cookingTime(cookingTime), ready(ready), stationid(id) {}
-Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
-Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
+MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), cookingTime(cookingTime), ready(ready), stationid(id), ingCount(0) {}
+Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id), NoOfIng(0), price(price) {}
+Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id), price(price) {}
 
 Station::Station(int id , int slots) : id(id), slots(slots)
 {
@@ -83,6 +83,7 @@ void MenuBook::addItems(MenuItem* obj)
 }
 void MenuItem::addIngredients(string arr[], int n)
 {
+	ingCount = n;  
 	for (int i = 0; i < n; i++)
 	{
 		ingredients[i] = arr[i];
@@ -91,17 +92,20 @@ void MenuItem::addIngredients(string arr[], int n)
 void Food::addIngredients(string arr[], int n)
 {
 	NoOfIng = n;
-	for (int i = 0; i < n; i++)
+	MenuItem::addIngredients(arr, n);
+
+	/*for (int i = 0; i < n; i++)
 	{
 		ingredients[i] = arr[i];
-	}
+	}*/
 }
 void Drinks::addIngredients(string arr[], int n = 2)
 {
-	for (int i = 0; i < n; i++)
+	MenuItem::addIngredients(arr, n);
+	/*for (int i = 0; i < n; i++)
 	{
 		ingredients[i] = arr[i];
-	}
+	}*/
 }
 string MenuItem::getName()
 {
@@ -477,7 +481,7 @@ int MenuItem::getStationId() { return stationid; }
 int MenuBook::getSize() { return size; }
 int MenuBook::getCount() { return count; }
 MenuItem** MenuBook::getMenu() { return menu; }
-MenuItem* Order::getItems() { return *items; }
+MenuItem** Order::getItems() { return items; }
 bool Order::getStatus() { return status; }
 int Order::getOrderID() { return orderID; }
 int Order::getNumItems() { return numItems; }
@@ -515,6 +519,7 @@ void MenuItem::setName(string n) { name = n; }
 void MenuItem::setCookingTime(float t) { cookingTime = t; }
 void MenuItem::setState(bool s) { ready = s; }
 void MenuItem::setStationId(int id) { stationid = id; }
+int MenuItem::getIngCount() {return ingCount;}
 
 void MenuBook::setSize(int s) { size = s; }
 void MenuBook::setCount(int c) { count = c; }
