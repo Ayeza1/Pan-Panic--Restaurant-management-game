@@ -5,8 +5,6 @@ using namespace std;
 using namespace sf;
 enum GameState { HOME, GAME };
 bool fryerisFull = false;
-bool juiceisfull = false;
-bool icedjuice = false;
 int friesbox1state = 0;
 int friesbox2state = 0;
 int friesbox3state = 0;
@@ -17,11 +15,10 @@ BurgerState plates[4] = { Empty, Empty, Empty, Empty };
 int drink1state = 0;
 int drink2state = 0;
 int drink3state = 0;
-enum CustomerMood { Neutral, Decide, Satisfied, Happy,Angry };
 
 int main()
 {
-    Game game;
+    //Game game;
     GameState currentState = HOME; 
    
 
@@ -86,6 +83,31 @@ int main()
     Texture cus3NeutralTexture, cus3HappyTexture, cus3SatisfiedTexture, cus3AngryTexture, cus3DecideTexture;
     Texture cus4NeutralTexture, cus4HappyTexture, cus4SatisfiedTexture, cus4AngryTexture, cus4DecideTexture;
     Texture cus5NeutralTexture, cus5HappyTexture, cus5SatisfiedTexture, cus5AngryTexture, cus5DecideTexture;
+
+
+    Texture* neutralTex[5] = {
+    &cus1NeutralTexture, &cus2NeutralTexture,
+    &cus3NeutralTexture, &cus4NeutralTexture,
+    &cus5NeutralTexture
+    };
+
+    Texture* decideTex[5] = {
+        &cus1DecideTexture, &cus2DecideTexture,
+        &cus3DecideTexture, &cus4DecideTexture,
+        &cus5DecideTexture
+    };
+
+    Texture* happyTex[5] = {
+        &cus1HappyTexture, &cus2HappyTexture,
+        &cus3HappyTexture, &cus4HappyTexture,
+        &cus5HappyTexture
+    };
+
+    Texture* angryTex[5] = {
+        &cus1AngryTexture, &cus2AngryTexture,
+        &cus3AngryTexture, &cus4AngryTexture,
+        &cus5AngryTexture
+    };
 
     // Load textures
     if (!stationTexture.loadFromFile("assets/cooking_stationL.png")) {
@@ -452,34 +474,28 @@ int main()
 
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
-    Sprite cus1HappySprite(cus1HappyTexture);
-    Sprite cus1SatisfiedSprite(cus1SatisfiedTexture);
-    Sprite cus1AngrySprite(cus1AngryTexture);
-    Sprite cus1DecideSprite(cus1DecideTexture);
+    
     //cus2
     Sprite cus2NeutralSprite(cus2NeutralTexture);
-    Sprite cus2HappySprite(cus2HappyTexture);
-    Sprite cus2SatisfiedSprite(cus2SatisfiedTexture);
-    Sprite cus2AngrySprite(cus2AngryTexture);
-    Sprite cus2DecideSprite(cus2DecideTexture);
+    
     //cus3
     Sprite cus3NeutralSprite(cus3NeutralTexture);
-    Sprite cus3HappySprite(cus3HappyTexture);
-    Sprite cus3SatisfiedSprite(cus3SatisfiedTexture);
-    Sprite cus3AngrySprite(cus3AngryTexture);
-    Sprite cus3DecideSprite(cus3DecideTexture);
+    
     //cus4
     Sprite cus4NeutralSprite(cus4NeutralTexture);
-    Sprite cus4HappySprite(cus4HappyTexture);
-    Sprite cus4SatisfiedSprite(cus4SatisfiedTexture);
-    Sprite cus4AngrySprite(cus4AngryTexture);
-    Sprite cus4DecideSprite(cus4DecideTexture);
+    
     //cus5
     Sprite cus5NeutralSprite(cus5NeutralTexture);
-    Sprite cus5HappySprite(cus5HappyTexture);
-    Sprite cus5SatisfiedSprite(cus5SatisfiedTexture);
-    Sprite cus5AngrySprite(cus5AngryTexture);
-    Sprite cus5DecideSprite(cus5DecideTexture);
+   
+
+    Sprite* cusSprites[5] = {
+        &cus1NeutralSprite,
+        &cus2NeutralSprite,
+        &cus3NeutralSprite,
+        &cus4NeutralSprite,
+        &cus5NeutralSprite
+    };
+
     // SCALING & POSITION
     //Home Screen
     float scaleX_home = 1900.f / homeTexture.getSize().x; float scaleY_home = 950.f / homeTexture.getSize().y;
@@ -1183,10 +1199,6 @@ int main()
         
 
 
-        window.clear(Color(50, 50, 50));
-
-
-
         window.clear(Color::Black);
 
         if (currentState == HOME)
@@ -1225,12 +1237,31 @@ int main()
             else {
                 window.draw(fryerSprite);
             }
-            //customers
-            window.draw(cus1NeutralSprite);
-            window.draw(cus2NeutralSprite);
-            window.draw(cus3NeutralSprite);
-            window.draw(cus4NeutralSprite);
-            window.draw(cus5NeutralSprite);
+            //customer1
+            for (int i = 0; i < maxC; i++)
+            {
+                if (c[i].getState() == Walking)
+                    cusSprites[i]->setTexture(*neutralTex[i]);
+
+                else if (c[i].getState() == Deciding)
+                    cusSprites[i]->setTexture(*decideTex[i]);
+
+                else if (c[i].getState() == Waiting)
+                {
+                    if (c[i].getPatienceLeft() < c[i].getPatience() * 0.4)
+                        cusSprites[i]->setTexture(*angryTex[i]);
+                    else
+                        cusSprites[i]->setTexture(*neutralTex[i]);
+                }
+
+                else if (c[i].getState() == Served)
+                    cusSprites[i]->setTexture(*happyTex[i]);
+            }
+            for (int i = 0; i < maxC; i++)
+            {
+                if (c[i].getState() != Left)
+                    window.draw(*cusSprites[i]);
+            }
 
 
             window.draw(cheese1Sprite);
@@ -1414,72 +1445,29 @@ int main()
                 cCount++;
                 spawnTimer = spawnInterval;
             }
+          
+
             for (int i = 0; i < maxC; i++)
             {
-                if (i == 0)
+
+                if (c[i].getState() == Waiting && c[i].orderComplete())
                 {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
-                    {
-                        c[i].updatePosition(deltaTime, cus1NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
-                    }
-                    //if (c[i].getState() == Waiting);
-                        // c[i].updatePatience(deltaTime);
+                    c[i].setState(Served);
                 }
-                else if (i == 1)
+
+                if (c[i].getState() == Walking || c[i].getState() == Served)
                 {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
+                    c[i].updatePosition(deltaTime, *cusSprites[i], { -100.f, posY1 });
+
+                    if (c[i].getState() == Left)
                     {
-                        c[i].updatePosition(deltaTime, cus5NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
+                        queue[c[i].getQueuePos()] = false;
                     }
-                    //if (c[i].getState() == Waiting);
-                       // c[i].updatePatience(deltaTime);
                 }
-                else if (i == 2)
+
+                if (c[i].getState() == Deciding || c[i].getState() == Waiting)
                 {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
-                    {
-                        c[i].updatePosition(deltaTime, cus3NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
-                    }
-                    //if (c[i].getState() == Waiting);
-                        //c[i].updatePatience(deltaTime);
-                }
-                else if (i == 3)
-                {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
-                    {
-                        c[i].updatePosition(deltaTime, cus4NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
-                    }
-                    //if (c[i].getState() == Waiting);
-                       // c[i].updatePatience(deltaTime);
-                }
-                else if (i == 4)
-                {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
-                    {
-                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
-                    }
-                    //if (c[i].getState() == Waiting);
-                       // c[i].updatePatience(deltaTime);
+                    c[i].update(deltaTime);
                 }
             }
 

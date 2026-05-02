@@ -5,7 +5,7 @@ using namespace std;
 
 extern int level; //global
 enum SlotStates { Idle, Occupied, Done,Burned };
-enum CustomerState { Inactive, Walking, Waiting, Served, Left};
+enum CustomerState { Inactive, Walking,Deciding, Waiting, Served, Left};
 
 class MenuItem {
 	string name;
@@ -127,6 +127,8 @@ class Customer {
 	CustomerState state;
 	float speed = 200.f;
 	int queuePos;
+	float decidetime;
+	float decidetimer;
 public:
 	Customer();
 	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
@@ -140,6 +142,7 @@ public:
 	CustomerState getState();
 	void setName(string n);
 	void setPatience(float p);
+	float getPatienceLeft();
 	void setOrder(Order* o);
 	void setOrderId(int id);
 	void setTarget(sf::Vector2f pos);

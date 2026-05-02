@@ -61,6 +61,8 @@ Customer::Customer() {
 	name = "";
 	state = Inactive;
 	queuePos = -1;
+	decidetime = 2.0f;
+	decidetimer = 0;
 }
 
 MenuBook::MenuBook(int size) : size(size) 
@@ -112,7 +114,10 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 			{
 				position = target;
 				sprite.setPosition(position);
-				state = Waiting;
+				state = Deciding;
+				decidetimer = 0;
+				present = true;
+
 			}
 			else if (state == Served)
 			{
@@ -149,13 +154,32 @@ void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spaw
 	}
 }
 
+float Customer::getPatienceLeft() {
+	return patienceleft;
+}
+
+
 void Customer::update(float time) {
 	if (present && !served) {
 		patienceleft -= time;
 	}
-	if (patienceleft <= 0)
+	if (patienceleft <= 0) {
 		patienceleft = 0;
-
+	}
+	if (state == Deciding) {
+		decidetimer += time;
+		if (decidetimer >= decidetime) {
+			state = Waiting;
+			patienceleft = patience;
+		}
+	}
+	else if (state == Waiting) {
+		patienceleft -= time;
+		if (patienceleft <= 0) {
+			patienceleft = 0;
+			state = Served;
+		}
+	}
 
 	
 }
