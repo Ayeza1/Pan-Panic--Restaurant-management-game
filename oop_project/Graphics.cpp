@@ -4,6 +4,8 @@
 #include "classes.h"
 using namespace std;
 using namespace sf;
+
+int score = 0;
 enum GameState { HOME, GAME };
 bool fryerisFull = false;
 int friesbox1state = 0;
@@ -1230,6 +1232,19 @@ int main()
 
             //Customer logic
             customersServedText.setString("Customers Served: " + std::to_string(res->getCustCount()));
+
+            //Score Logic
+            for (int i = 0; i < res->getMaxC(); i++)
+            {
+                if (c[i].orderComplete() && !c[i].counted)
+                {
+                    c[i].counted = true;
+
+                    res->setCustCount(res->getCustCount() + 1);
+                    score += 10;
+                }
+            }
+            scoreText.setString("Score: " + std::to_string(score));
 
  
             cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;

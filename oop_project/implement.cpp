@@ -62,6 +62,7 @@ Customer::Customer() {
 	name = "";
 	state = Inactive;
 	queuePos = -1;
+	counted = false;
 }
 
 MenuBook::MenuBook(int size) : size(size) 
@@ -206,9 +207,10 @@ void Game::nextLevel() //function to move to next level, tentative
 }
 bool Customer::orderComplete() //function to check if order is cooked and matched to correct customer
 {
-	if (order->Complete())
+	if (order && order->Complete() && !served)
 	{
 		//graphics for delivering order to customer
+		served = true;
 		return true;
 	}
 	
@@ -285,7 +287,10 @@ void Station::update(float deltaTime) {
 		}
 	}
 }
-
+Customer::~Customer()
+{
+	delete order;
+}
 
 float MenuItem::getCookingTime() { return cookingTime; }
 bool MenuItem::getState() { return ready; }
@@ -344,7 +349,7 @@ void Station::setStates(SlotStates s, int i) { states[i] = s; }
 void Station::setCookTimer(float t, int i) { cookTimer[i] = t; }
 void Station::setBurnTimer(float t, int i) { burnTimer[i] = t; }
 void Station::setSlots(int s) { slots = s; }
-void Station::setId(int id) { id = id; }
+void Station::setId(int id) { this->id = id; }
 void Customer::setPatience(float p) { patience = p; }
 void Customer::setOrder(Order* o) { order = o; }
 void Customer::setOrderId(int id) { orderID = id; }

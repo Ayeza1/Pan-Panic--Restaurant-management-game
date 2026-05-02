@@ -130,8 +130,11 @@ class Customer {
 	int queuePos;
 	float decidetime;
 	float decidetimer;
+
 public:
+	bool counted;
 	Customer();
+	~Customer();
 	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
 	void update(float time);
 	//void patienceDisplay();
@@ -151,6 +154,8 @@ public:
 	void setPos(sf::Vector2f pos);
 	void setQueuePos(int s);
 	int getQueuePos();
+
+
 };
 
 class Restaurant {
