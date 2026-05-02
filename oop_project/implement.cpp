@@ -28,7 +28,7 @@ Restaurant::Restaurant()
 		maxC = 3;
 		for (int i = 0; i < 3; i++)
 		{
-			customers[i].setPatience(20);
+			customers[i].setPatience(40);
 			customers[i].setOrderId(i);
 		}
 		//order array size is fixed per level
@@ -145,8 +145,8 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 			}
 			else if (state == Served)
 			{
-				position = target;
-				sprite.setPosition(spawnPoint);
+				/*position = target;
+				sprite.setPosition(spawnPoint);*/
 				state = Left;
 
 			}
@@ -182,8 +182,26 @@ void Customer::update(float time) {
 	if (state!=CustomerState::Served) {
 		patienceleft -= time;
 	}
-	if (patienceleft <= 0)
+	if (patienceleft <= 0){
 		patienceleft = 0;
+	}
+    if (state == Deciding) {
+		decidetimer += time;
+		if (decidetimer >= decidetime) {
+			state = Waiting;
+			patienceleft = patience;
+		}
+	}
+
+	else if (state == Waiting) {
+		patienceleft -= time;
+
+		if (patienceleft <= 0) {
+			patienceleft = 0;
+			state = Angry;  
+		}
+	}
+	
 }
 
 Order::Order() {
@@ -232,6 +250,7 @@ void Game::nextLevel() //function to move to next level, tentative
 		//game ends
 	}
 }
+
 bool Customer::orderComplete() //function to check if order is cooked and matched to correct customer
 {
 	if (order && order->Complete() && state!=CustomerState::Served)
@@ -364,7 +383,7 @@ int MenuItem::getStationId() { return stationid; }
 int MenuBook::getSize() { return size; }
 int MenuBook::getCount() { return count; }
 MenuItem* MenuBook::getMenu() { return *menu; }
-MenuItem* Order::getItems() { return *items; }
+MenuItem** Order::getItems() { return items; }
 bool Order::getStatus() { return status; }
 int Order::getOrderID() { return orderID; }
 int Order::getNumItems() { return numItems; }

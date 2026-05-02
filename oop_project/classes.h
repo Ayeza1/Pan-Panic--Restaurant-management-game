@@ -5,7 +5,7 @@ using namespace std;
 
 extern int level; //global
 enum SlotStates { Idle, Occupied, Done,Burned };
-enum CustomerState { Inactive, Walking,Deciding, Waiting, Served, Left};
+enum CustomerState { Inactive, Walking,Deciding,Angry, Waiting, Served, Left};
 
 class MenuItem {
 	string name;
@@ -81,7 +81,7 @@ public:
 	//void findItem();
 	//void display(sf::Vector2f customerPos, sf::CircleShape& circle);
 	//bool match();
-	MenuItem* getItems();
+	MenuItem** getItems();
 	bool getStatus();
 	int getOrderID();
 	int getNumItems();
