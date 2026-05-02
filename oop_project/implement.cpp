@@ -5,11 +5,12 @@ string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saar
 MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
-Station::Station(int id = 0, int slots=1) : id(id), slots(slots)
+
+Station::Station(int id , int slots) : id(id), slots(slots)
 {
-	for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < 3; i++) {
 		states[i] = SlotStates::Idle;
-		cookTimer[i] = 0;
+		cookTimer[i] = 0.;
 		burnTimer[i] = 0;
 		itemtomake[i] = nullptr;
 	}
@@ -61,6 +62,7 @@ Customer::Customer() {
 	name = "";
 	state = Inactive;
 	queuePos = -1;
+	counted = false;
 }
 
 MenuBook::MenuBook(int size) : size(size) 
@@ -96,8 +98,8 @@ float MenuItem::cookTime()
 
 void Station::resetSlot(int slot) {
 	states[slot] = SlotStates::Idle;
-	cookTimer[slot] = 0;
-	burnTimer[slot] = 0;
+	cookTimer[slot] = 0.0f;
+	burnTimer[slot] = 0.0f;
 	itemtomake[slot] = nullptr;
 }
 void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f spawnPoint)
@@ -211,9 +213,10 @@ void Game::nextLevel() //function to move to next level, tentative
 }
 bool Customer::orderComplete() //function to check if order is cooked and matched to correct customer
 {
-	if (order->Complete())
+	if (order && order->Complete() && !served)
 	{
 		//graphics for delivering order to customer
+		served = true;
 		return true;
 	}
 	
@@ -243,7 +246,8 @@ void Station::startCooking(MenuItem* item)
 	if (slot != -1)
 	{
 		states[slot] = SlotStates::Occupied;
-		cookTimer[slot] = item->getCookingTime();
+		cookTimer[slot] = 0.0f;
+		burnTimer[slot] = 0.0f;
 		itemtomake[slot]=item;
 	}
 }
@@ -289,6 +293,10 @@ void Station::update(float deltaTime) {
 		}
 	}
 }
+Customer::~Customer()
+{
+	delete order;
+}
 
 float MenuItem::getCookingTime() { return cookingTime; }
 bool MenuItem::getState() { return ready; }
@@ -309,6 +317,8 @@ int Station::getSlots() { return slots; }
 int Station::getId() { return id; }
 string Customer::getName() { return name; }
 float Customer::getPatience() { return patience; }
+float Customer::getPatienceLeft() { return patienceleft; }
+
 Order* Customer::getOrder() { return order; }
 int Customer::getOrderId() { return orderID; }
 CustomerState Customer::getState() { return state; }
@@ -340,11 +350,12 @@ void Order::setStatus(bool s) { status = s; }
 void Order::setOrderID(int id) { orderID = id; }
 void Order::setNumItems(int n) { numItems = n; }
 void Order::setCooked(bool c, int i) { cooked[i] = c; }
+
 void Station::setStates(SlotStates s, int i) { states[i] = s; }
 void Station::setCookTimer(float t, int i) { cookTimer[i] = t; }
 void Station::setBurnTimer(float t, int i) { burnTimer[i] = t; }
 void Station::setSlots(int s) { slots = s; }
-void Station::setId(int id) { id = id; }
+void Station::setId(int id) { this->id = id; }
 void Customer::setPatience(float p) { patience = p; }
 void Customer::setOrder(Order* o) { order = o; }
 void Customer::setOrderId(int id) { orderID = id; }

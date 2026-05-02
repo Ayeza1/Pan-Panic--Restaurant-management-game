@@ -5,7 +5,7 @@ using namespace std;
 
 extern int level; //global
 enum SlotStates { Idle, Occupied, Done,Burned };
-enum CustomerState { Inactive, Walking, Waiting, Served, Left};
+enum CustomerState { Inactive, Walking,Deciding, Waiting, Served, Left};
 
 class MenuItem {
 	string name;
@@ -88,15 +88,17 @@ public:
 };
 
 class Station {
-	SlotStates states[4];//during construction size is decided states:isle, cooking, burnt
-	float cookTimer[4];
-	float burnTimer[4];
-	MenuItem* itemtomake[4];
+	SlotStates states[3];//during construction size is decided states:isle, cooking, burnt
+
+	float cookTimer[3];
+	float burnTimer[3];
+	MenuItem* itemtomake[3];
 	int id;
 	int slots; //total number of slots of the station
 	//add a burn timer which starts after the cooktimer is over and order hasnt been delivered
 public:
-	Station(int id,int slots);
+	Station(int id=0,int slots=1);
+
 	int freeSlot();
 	void startCooking(MenuItem* item); //once id matches, graphics, loop through all states, find first ready and turn it false, starts corresponding timer
 	void update(float deltatime);
@@ -126,8 +128,13 @@ class Customer {
 	CustomerState state;
 	float speed = 200.f;
 	int queuePos;
+	float decidetime;
+	float decidetimer;
+
 public:
+	bool counted;
 	Customer();
+	~Customer();
 	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
 	void update(float time);
 	//void patienceDisplay();
@@ -139,6 +146,7 @@ public:
 	CustomerState getState();
 	void setName(string n);
 	void setPatience(float p);
+	float getPatienceLeft();
 	void setOrder(Order* o);
 	void setOrderId(int id);
 	void setTarget(sf::Vector2f pos);
@@ -146,6 +154,8 @@ public:
 	void setPos(sf::Vector2f pos);
 	void setQueuePos(int s);
 	int getQueuePos();
+
+
 };
 
 class Restaurant {
@@ -188,8 +198,9 @@ public:
 	Food& getBurger();
 	Food getFries();
 	Drinks getCola();
-	float getTimeLeft();
-	void setTimeLeft(float t);
+	//float getTimeLeft();
+	//void setTimeLeft(float t);
+	
 };
 
 class ScoreManager {
@@ -198,7 +209,6 @@ class ScoreManager {
 public:
 	//float calculateScore(float patienceLeft, float maxPatience, float basePrice);
 	//void addEarnings(float amount);
-	//int getTotalScore();
 	float getTotalEarnings();
 	int getCurrentScore();
 	void setTotalEarnings(float s);

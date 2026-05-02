@@ -1,18 +1,19 @@
 ﻿#include <SFML/Graphics.hpp>
 #include <iostream>
+#include <string>
 #include "classes.h"
 using namespace std;
 using namespace sf;
+
+int score = 0;
 enum GameState { HOME, GAME };
 bool fryerisFull = false;
-bool juiceisfull = false;
-bool icedjuice = false;
 int friesbox1state = 0;
 int friesbox2state = 0;
 int friesbox3state = 0;
-enum BurgerState{ Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
-bool pattyOnStation = false, pattyCooked = false;
-int pattySlot = -1;
+
+enum BurgerState { Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
+
 BurgerState plates[4] = { Empty, Empty, Empty, Empty };
 int drink1state = 0;
 int drink2state = 0;
@@ -20,14 +21,23 @@ int drink3state = 0;
 
 int main()
 {
-    GameState currentState = HOME;
+    GameState currentState = HOME; 
+   
+
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
+    RectangleShape topBar({ 1900.f, 80.f }); 
+    topBar.setFillColor(Color(50, 50, 50));        
+    topBar.setPosition({ 0.f, 0.f });                
+   
+  
     FloatRect drink1({ 1490.f, 640.f }, { 100.f, 200.f });
     FloatRect drink2({ 1550.f, 640.f }, { 100.f, 200.f });
     FloatRect drink3({ 1610.f, 640.f }, { 100.f, 200.f });
 
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
   
+    //Timers
+   
    // TEXTURES 
     Texture stationTexture, lawnTexture;
     Texture panTexture;
@@ -58,7 +68,10 @@ int main()
     //sauces
     Texture ketchupTexture;
     Texture mustardTexture;
-
+    //order items
+    Texture orderPopUpTexture;
+    Texture satisfiedPopUpTexture;
+    Texture angryPopUpTexture;
 
     //Utensils Texture
     Texture emptydrinkTexture;
@@ -78,6 +91,32 @@ int main()
     Texture cus4NeutralTexture, cus4HappyTexture, cus4SatisfiedTexture, cus4AngryTexture, cus4DecideTexture;
     Texture cus5NeutralTexture, cus5HappyTexture, cus5SatisfiedTexture, cus5AngryTexture, cus5DecideTexture;
 
+
+    Texture* neutralTex[5] = {
+    &cus1NeutralTexture, &cus2NeutralTexture,
+    &cus3NeutralTexture, &cus4NeutralTexture,
+    &cus5NeutralTexture
+    };
+
+    Texture* decideTex[5] = {
+        &cus1DecideTexture, &cus2DecideTexture,
+        &cus3DecideTexture, &cus4DecideTexture,
+        &cus5DecideTexture
+    };
+
+    Texture* happyTex[5] = {
+        &cus1HappyTexture, &cus2HappyTexture,
+        &cus3HappyTexture, &cus4HappyTexture,
+        &cus5HappyTexture
+    };
+
+    Texture* angryTex[5] = {
+        &cus1AngryTexture, &cus2AngryTexture,
+        &cus3AngryTexture, &cus4AngryTexture,
+        &cus5AngryTexture
+    };
+
+  
     // Load textures
     if (!stationTexture.loadFromFile("assets/cooking_stationL.png")) {
         cout << "Error loading cooking_stationL.png" << endl;
@@ -321,8 +360,31 @@ int main()
         cout << "Error loading iced drink.png" << endl;
         return -1;
     }
+    //popUp
+    if (!orderPopUpTexture.loadFromFile("assets/order.png")) {
+        cout << "Error loading order.png" << endl;
+        return -1;
+    }
+    
+    //Text
 
+    Font font;
+    if (!font.openFromFile("assets/font.ttf"))
+    {
+        cout << "Error loading font\n";
+    }
+   
+    Text levelText(font, "Level: 1", 30);
+    levelText.setFillColor(Color::White);
+    levelText.setPosition({ 20.f, 20.f });
 
+    Text scoreText(font, "Score: 0", 30);
+    scoreText.setFillColor(Color::White);
+    scoreText.setPosition({ 1600.f, 20.f });
+
+	Text customersServedText(font, "Customers Served: 0", 30);
+	customersServedText.setFillColor(Color::White);
+	customersServedText.setPosition({ 800.f, 20.f });
 
 
     // SPRITES 
@@ -426,34 +488,28 @@ int main()
 
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
-    Sprite cus1HappySprite(cus1HappyTexture);
-    Sprite cus1SatisfiedSprite(cus1SatisfiedTexture);
-    Sprite cus1AngrySprite(cus1AngryTexture);
-    Sprite cus1DecideSprite(cus1DecideTexture);
+    
     //cus2
     Sprite cus2NeutralSprite(cus2NeutralTexture);
-    Sprite cus2HappySprite(cus2HappyTexture);
-    Sprite cus2SatisfiedSprite(cus2SatisfiedTexture);
-    Sprite cus2AngrySprite(cus2AngryTexture);
-    Sprite cus2DecideSprite(cus2DecideTexture);
+    
     //cus3
     Sprite cus3NeutralSprite(cus3NeutralTexture);
-    Sprite cus3HappySprite(cus3HappyTexture);
-    Sprite cus3SatisfiedSprite(cus3SatisfiedTexture);
-    Sprite cus3AngrySprite(cus3AngryTexture);
-    Sprite cus3DecideSprite(cus3DecideTexture);
+    
     //cus4
     Sprite cus4NeutralSprite(cus4NeutralTexture);
-    Sprite cus4HappySprite(cus4HappyTexture);
-    Sprite cus4SatisfiedSprite(cus4SatisfiedTexture);
-    Sprite cus4AngrySprite(cus4AngryTexture);
-    Sprite cus4DecideSprite(cus4DecideTexture);
+    
     //cus5
     Sprite cus5NeutralSprite(cus5NeutralTexture);
-    Sprite cus5HappySprite(cus5HappyTexture);
-    Sprite cus5SatisfiedSprite(cus5SatisfiedTexture);
-    Sprite cus5AngrySprite(cus5AngryTexture);
-    Sprite cus5DecideSprite(cus5DecideTexture);
+   
+
+    Sprite* cusSprites[5] = {
+        &cus1NeutralSprite,
+        &cus2NeutralSprite,
+        &cus3NeutralSprite,
+        &cus4NeutralSprite,
+        &cus5NeutralSprite
+    };
+
     // SCALING & POSITION
     //Home Screen
     float scaleX_home = 1900.f / homeTexture.getSize().x; float scaleY_home = 950.f / homeTexture.getSize().y;
@@ -495,6 +551,13 @@ int main()
     cus5NeutralSprite.setScale({ scaleFactor5, scaleFactor5 });
     float posY5 = counterTopY - (cus5NeutralSprite.getGlobalBounds().size.y * 1.05f);
 
+    Sprite panPattySprites[3] = {
+        Sprite(uncookedpattyTexture),
+        Sprite(uncookedpattyTexture),
+        Sprite(uncookedpattyTexture)
+    };
+    bool hasPanPatty[3] = { false, false, false };
+
 
     cus1NeutralSprite.setPosition({ -200.f, posY1 });
     cus2NeutralSprite.setPosition({ -200.f, posY2 });
@@ -521,6 +584,15 @@ int main()
     pan2.setPosition({ 475.f, 635.f });
     pan3.setPosition({ 585.f, 705.f });
 
+
+    float panPattyScale = 120.f / uncookedpattyTexture.getSize().x;
+    panPattySprites[0].setScale({ panPattyScale, panPattyScale });
+    panPattySprites[0].setPosition(pan1.getPosition());
+    panPattySprites[1].setScale({ panPattyScale, panPattyScale });
+    panPattySprites[1].setPosition(pan2.getPosition());
+    panPattySprites[2].setScale({ panPattyScale, panPattyScale });
+    panPattySprites[2].setPosition(pan3.getPosition());
+
     // Fryer
     float frierScale = 200.f / fryerTexture.getSize().x;
     fryerSprite.setScale({ frierScale, frierScale });
@@ -530,7 +602,7 @@ int main()
     fryerwithfriesSprite.setScale({ frierScale, frierScale });
     fryerwithfriesSprite.setPosition({ 90.f, 590.f });
 
-
+    Sprite orderPopUpSprite(orderPopUpTexture);
 
     //Food
     float cheeseScale = 100.f / cheeseTexture.getSize().x;
@@ -914,46 +986,79 @@ int main()
                         }
 
                         // patty topan
-                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos)
-                            && !pattyOnStation && !pattyCooked)
+                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos))
                         {
                             int slot = stove->freeSlot();
                             if (slot != -1)
                             {
                                 stove->startCooking(&g.getBurger());
-                                pattyOnStation = true;
-                                pattySlot = slot;
-                                if (slot == 0)   
-                                    uncookedPatty1Sprite.setPosition(pan1.getPosition());
-                                else if (slot == 1)
-                                    uncookedPatty1Sprite.setPosition(pan2.getPosition());
-                                else          
-                                    uncookedPatty1Sprite.setPosition(pan3.getPosition());
+                                hasPanPatty[slot] = true;
+                                panPattySprites[slot].setColor(sf::Color::White); // reset color
                             }
                             else cout << "No free pan!" << endl;
                         }
 
+
                         // patty to plate
-                        else if (uncookedPatty1Sprite.getGlobalBounds().contains(mousePos) && pattyCooked)
+                        else if (hasPanPatty[0] && panPattySprites[0].getGlobalBounds().contains(mousePos))
                         {
-                            bool placed = false;
-                            for (int i = 0; i < 4; i++)
+                            if (*stove->getStates(0) == SlotStates::Done)
                             {
-                                if (plates[i] == hasBun)
+                                bool placed = false;
+                                for (int i = 0; i < 4; i++)
                                 {
-                                    plates[i] = hasPatty;
-                                    placed = true;
-                                    pattyCooked = false;
-                                    stove->resetSlot(pattySlot);
-                                    pattySlot = -1;
-                                    uncookedPatty1Sprite.setPosition({ 580.f, 855.f });
-                                    uncookedPatty1Sprite.setColor(sf::Color::White);
-                                    break;
+                                    if (plates[i] == hasBun)
+                                    {
+                                        plates[i] = hasPatty;
+                                        placed = true;
+                                        hasPanPatty[0] = false;
+                                        stove->resetSlot(0);
+                                        break;
+                                    }
                                 }
+                                if (!placed) cout << "Place bun first!" << endl;
                             }
-                            if (!placed) cout << "Place bun first!" << endl;
                         }
 
+                        else if (hasPanPatty[1] && panPattySprites[1].getGlobalBounds().contains(mousePos))
+                        {
+                            if (*stove->getStates(1) == SlotStates::Done)
+                            {
+                                bool placed = false;
+                                for (int i = 0; i < 4; i++)
+                                {
+                                    if (plates[i] == hasBun)
+                                    {
+                                        plates[i] = hasPatty;
+                                        placed = true;
+                                        hasPanPatty[1] = false;
+                                        stove->resetSlot(1);
+                                        break;
+                                    }
+                                }
+                                if (!placed) cout << "Place bun first!" << endl;
+                            }
+                        }
+
+                        else if (hasPanPatty[2] && panPattySprites[2].getGlobalBounds().contains(mousePos))
+                        {
+                            if (*stove->getStates(2) == SlotStates::Done)
+                            {
+                                bool placed = false;
+                                for (int i = 0; i < 4; i++)
+                                {
+                                    if (plates[i] == hasBun)
+                                    {
+                                        plates[i] = hasPatty;
+                                        placed = true;
+                                        hasPanPatty[2] = false;
+                                        stove->resetSlot(2);
+                                        break;
+                                    }
+                                }
+                                if (!placed) cout << "Place bun first!" << endl;
+                            }
+                        }
                         // CHEESE
                         else if (cheese1Sprite.getGlobalBounds().contains(mousePos) || cheese2Sprite.getGlobalBounds().contains(mousePos))
                         {
@@ -1105,6 +1210,8 @@ int main()
 
 
         }
+        
+
 
         window.clear(Color::Black);
 
@@ -1114,13 +1221,48 @@ int main()
         }
         else if (currentState == GAME)
         {
+            
+            //Level Logic
+            if (level == 1)
+                levelText.setString("Level 1: Easy");
+            else if (level == 2)
+                levelText.setString("Level 2: Medium");
+            else if (level == 3)
+                levelText.setString("Level 3: Hard");
+
+            //Customer logic
+            customersServedText.setString("Customers Served: " + std::to_string(res->getCustCount()));
+
+            //Score Logic
+            for (int i = 0; i < res->getMaxC(); i++)
+            {
+                if (c[i].orderComplete() && !c[i].counted)
+                {
+                    c[i].counted = true;
+
+                    res->setCustCount(res->getCustCount() + 1);
+                    score += 10;
+                }
+            }
+            scoreText.setString("Score: " + std::to_string(score));
+
+ 
             cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;
             window.draw(lawnSprite);
             window.draw(stationSprite);
+            window.draw(topBar);
+            window.draw(levelText);
+            window.draw(scoreText);
+			window.draw(customersServedText);
 
             window.draw(pan1);
             window.draw(pan2);
             window.draw(pan3);
+            
+
+            
+
+           
             //fryer
             if (fryerisFull) {
                 window.draw(fryerwithfriesSprite);
@@ -1128,12 +1270,68 @@ int main()
             else {
                 window.draw(fryerSprite);
             }
-            //customers
-            window.draw(cus1NeutralSprite);
-            window.draw(cus2NeutralSprite);
-            window.draw(cus3NeutralSprite);
-            window.draw(cus4NeutralSprite);
-            window.draw(cus5NeutralSprite);
+            //customer1
+            for (int i = 0; i < maxC; i++)
+            {
+                if (c[i].getState() == Walking)
+                    cusSprites[i]->setTexture(*neutralTex[i]);
+
+                else if (c[i].getState() == Deciding)
+                    cusSprites[i]->setTexture(*decideTex[i]);
+
+                else if (c[i].getState() == Waiting)
+                {
+                    if (c[i].getPatienceLeft() < c[i].getPatience() * 0.4)
+                        cusSprites[i]->setTexture(*angryTex[i]);
+                    else
+                        cusSprites[i]->setTexture(*neutralTex[i]);
+                }
+
+                else if (c[i].getState() == Served)
+                    cusSprites[i]->setTexture(*happyTex[i]);
+            }
+            for (int i = 0; i < maxC; i++)
+            {
+                if (c[i].getState() != Left)
+                    window.draw(*cusSprites[i]);
+            }
+            for (int i = 0; i < maxC; i++)
+            {
+                if (c[i].getState() == Waiting)
+                {
+                    Vector2f pos = (*cusSprites[i]).getPosition();
+
+                    float SCC = 125.f / orderPopUpTexture.getSize().x;
+                    orderPopUpSprite.setScale({ SCC ,SCC });
+                    orderPopUpSprite.setPosition({ pos.x + 140.f, pos.y - 90.f });
+                    window.draw(orderPopUpSprite);
+
+                    Order* o = c[i].getOrder();
+                    MenuItem* items = o->getItems();
+
+                    for (int j = 0; j < o->getNumItems(); j++)
+                    {
+                        Sprite item(fullBurgerTexture);
+
+                        string name = items[j].getName();
+
+                        if (name == "Burger")
+                            item.setTexture(fullBurgerTexture);
+                        else if (name == "Fries")
+                            item.setTexture(friesTexture);
+                        else if (name == "Cola")
+                            item.setTexture(fulldrinkTexture);
+
+                        float ISC = 125.f / item.getGlobalBounds().size.x;
+                        item.setScale({ ISC, ISC });
+                        item.setPosition({ pos.x + 155.f + j * 60.f, pos.y - 70.f });
+
+                        //item.setPosition(Vector2f(pos.x + 60.f + j * 60.f, pos.y - 60.f));
+
+                        window.draw(item);
+                    }
+                }
+            }
 
 
             window.draw(cheese1Sprite);
@@ -1144,6 +1342,8 @@ int main()
             window.draw(bun2Sprite);
             window.draw(uncookedPatty1Sprite);
             window.draw(uncookedPatty2Sprite);
+
+            
             //empty drink
             if(drink1state == 0) {
                 window.draw(emptyDrink1Sprite);
@@ -1315,95 +1515,65 @@ int main()
                 cCount++;
                 spawnTimer = spawnInterval;
             }
+          
+
             for (int i = 0; i < maxC; i++)
             {
-                if (i == 0)
+
+                if (c[i].getState() == Waiting && c[i].orderComplete())
                 {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
-                    {
-                        c[i].updatePosition(deltaTime, cus1NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
-                    }
-                    //if (c[i].getState() == Waiting);
-                        // c[i].updatePatience(deltaTime);
+                    c[i].setState(Served);
                 }
-                else if (i == 1)
+
+                if (c[i].getState() == Walking || c[i].getState() == Served)
                 {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
+
+                    float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
+
+                    c[i].updatePosition(deltaTime, *cusSprites[i], { -100.f, posY[i] });
+
+
+                    if (c[i].getState() == Left)
                     {
-                        c[i].updatePosition(deltaTime, cus5NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
+                        queue[c[i].getQueuePos()] = false;
                     }
-                    //if (c[i].getState() == Waiting);
-                       // c[i].updatePatience(deltaTime);
                 }
-                else if (i == 2)
+
+                if (c[i].getState() == Deciding || c[i].getState() == Waiting)
                 {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
-                    {
-                        c[i].updatePosition(deltaTime, cus3NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
-                    }
-                    //if (c[i].getState() == Waiting);
-                        //c[i].updatePatience(deltaTime);
-                }
-                else if (i == 3)
-                {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
-                    {
-                        c[i].updatePosition(deltaTime, cus4NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
-                    }
-                    //if (c[i].getState() == Waiting);
-                       // c[i].updatePatience(deltaTime);
-                }
-                else if (i == 4)
-                {
-                    if (c[i].getState() == Walking || c[i].getState() == Served)
-                    {
-                        c[i].updatePosition(deltaTime, cus2NeutralSprite, { -100.f, posY1 });
-                        if (c[i].getState() == Left)
-                        {
-                            queue[c[i].getQueuePos()] = false;
-                        }
-                    }
-                    //if (c[i].getState() == Waiting);
-                       // c[i].updatePatience(deltaTime);
+                    c[i].update(deltaTime);
                 }
             }
 
             stove->update(deltaTime);
 
-            if (pattyOnStation) {
-                if (*stove->getStates(pattySlot) == SlotStates::Done) {
-                    pattyCooked = true;
-                    pattyOnStation = false;
-                    uncookedPatty1Sprite.setColor(Color(180, 100, 50));
-                }
-                if (*stove->getStates(pattySlot) == SlotStates::Burned) {
-                    pattyOnStation = false;
-                    pattyCooked = false;
-                    stove->resetSlot(pattySlot);
-                    pattySlot = -1;
-                    uncookedPatty1Sprite.setPosition({ 580.f,855.f });
-                    uncookedPatty1Sprite.setColor(sf::Color::White);
-                    cout << "Burned! Try again." << endl;
+            for (int slot = 0; slot < 3; slot++)
+            {
+                if (hasPanPatty[slot])
+                {
+                    if (*stove->getStates(slot) == SlotStates::Done)
+                    {
+                        // turn brown to show it's cooked
+                        panPattySprites[slot].setColor(Color(180, 100, 50));
+                    }
+                    if (*stove->getStates(slot) == SlotStates::Burned)
+                    {
+                        // patty burned - remove it
+                        hasPanPatty[slot] = false;
+                        panPattySprites[slot].setColor(sf::Color::White);
+                        stove->resetSlot(slot);
+                        cout << "Slot " << slot << " burned! Try again." << endl;
+                    }
                 }
             }
 
+            if (hasPanPatty[0]) window.draw(panPattySprites[0]);
+            if (hasPanPatty[1]) window.draw(panPattySprites[1]);
+            if (hasPanPatty[2]) window.draw(panPattySprites[2]);
         }
         window.display();
     }
 }
+
+
+//cout <<res.getcuscount() << endl;  for customer count testing   int getCustCount();
