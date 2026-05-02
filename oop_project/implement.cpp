@@ -191,7 +191,7 @@ void Customer::update(float time) {
 	if (patienceleft <= 0)
 		patienceleft = 0;
 	}
-	if (state == Deciding) {
+    if (state == Deciding) {
 		decidetimer += time;
 		if (decidetimer >= decidetime) {
 			state = Waiting;
