@@ -36,6 +36,8 @@ int main()
 
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
   
+    //Timers
+   
    // TEXTURES 
     Texture stationTexture, lawnTexture;
     Texture panTexture;
@@ -1135,16 +1137,13 @@ int main()
 
         window.clear(Color(50, 50, 50));
 
-
-
-        window.clear(Color::Black);
-
         if (currentState == HOME)
         {
             window.draw(homeSprite);
         }
         else if (currentState == GAME)
         {
+            
             //Level Logic
             if (level == 1)
                 levelText.setString("Level 1: Easy");
@@ -1154,7 +1153,8 @@ int main()
                 levelText.setString("Level 3: Hard");
 
             //Customer logic
-          
+            customersServedText.setString(to_string(res->getCustCount()));
+
 
  
             cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;
@@ -1168,6 +1168,11 @@ int main()
             window.draw(pan1);
             window.draw(pan2);
             window.draw(pan3);
+            
+
+            
+
+           
             //fryer
             if (fryerisFull) {
                 window.draw(fryerwithfriesSprite);

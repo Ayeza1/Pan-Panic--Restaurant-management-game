@@ -88,10 +88,11 @@ public:
 };
 
 class Station {
-	SlotStates states[4];//during construction size is decided states:isle, cooking, burnt
-	float cookTimer[4];
-	float burnTimer[4];
-	MenuItem* itemtomake[4];
+	SlotStates states[3];//during construction size is decided states:isle, cooking, burnt
+
+	float cookTimer[3];
+	float burnTimer[3];
+	MenuItem* itemtomake[3];
 	int id;
 	int slots; //total number of slots of the station
 	//add a burn timer which starts after the cooktimer is over and order hasnt been delivered

@@ -5,11 +5,12 @@ string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saar
 MenuItem::MenuItem(string name, float price, float cookingTime, bool ready, int id) : name(name), price(price), cookingTime(cookingTime), ready(ready), stationid(id) {}
 Food::Food(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
 Drinks::Drinks(string name, float price, float cookingTime, bool ready, int id) : MenuItem(name, price, cookingTime, ready, id) {}
+
 Station::Station(int id , int slots) : id(id), slots(slots)
 {
-	for (int i = 0; i < 4; i++) {
+	for (int i = 0; i < 3; i++) {
 		states[i] = SlotStates::Idle;
-		cookTimer[i] = 0;
+		cookTimer[i] = 0.;
 		burnTimer[i] = 0;
 		itemtomake[i] = nullptr;
 	}
@@ -20,6 +21,8 @@ Restaurant::Restaurant()
 	stations[0] = Station(1);//fryer
 	stations[1] = Station(2);//stove
 	stations[2] = Station(3);//drink dispenser
+	custCount = 0;
+	maxC = 0;
 	if (level == 1)
 	{
 		maxC = 4;
@@ -94,8 +97,8 @@ float MenuItem::cookTime()
 
 void Station::resetSlot(int slot) {
 	states[slot] = SlotStates::Idle;
-	cookTimer[slot] = 0;
-	burnTimer[slot] = 0;
+	cookTimer[slot] = 0.0f;
+	burnTimer[slot] = 0.0f;
 	itemtomake[slot] = nullptr;
 }
 void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f spawnPoint)
@@ -235,7 +238,8 @@ void Station::startCooking(MenuItem* item)
 	if (slot != -1)
 	{
 		states[slot] = SlotStates::Occupied;
-		cookTimer[slot] = item->getCookingTime();
+		cookTimer[slot] = 0.0f;
+		burnTimer[slot] = 0.0f;
 		itemtomake[slot]=item;
 	}
 }
@@ -281,6 +285,7 @@ void Station::update(float deltaTime) {
 		}
 	}
 }
+
 
 float MenuItem::getCookingTime() { return cookingTime; }
 bool MenuItem::getState() { return ready; }
