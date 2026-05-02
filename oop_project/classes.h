@@ -210,14 +210,23 @@ public:
 
 class ScoreManager {
 	float totalEarnings;
-	int currentScore;
+	//int currentEarning;
+	ScoreManager() { totalEarnings = 0; }
+	ScoreManager(const ScoreManager&) = delete;
+	ScoreManager& operator=(const ScoreManager&) = delete;
 public:
-	//float calculateScore(float patienceLeft, float maxPatience, float basePrice);
-	//void addEarnings(float amount);
+	static ScoreManager& getInstance() {
+		static ScoreManager scoreobj;
+		return scoreobj;
+	}
+	float findBurgerEarning(float patiencerem, float maxPatience, float basePrice, int numIng);
+	float findFriesEarning(float patienceRem, float maxPatience, bool hasSalt);
+	float findDrinkEarning(float patienceRem, float maxPatience, bool hasIce);
+	void addEarnings(float earn);
 	float getTotalEarnings();
-	int getCurrentScore();
+	//int getCurrentEarning();
 	void setTotalEarnings(float s);
-	void setCurrentScore(float s);
+	//void setCurrentScore(float s);
  };
 
 
