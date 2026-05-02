@@ -2,6 +2,9 @@
 #include <iostream>
 #include <string>
 #include "classes.h"
+
+#include <ctime>
+
 using namespace std;
 using namespace sf;
 enum GameState { HOME, GAME };
@@ -19,6 +22,7 @@ int drink3state = 0;
 
 int main()
 {
+srand(time(0));
     GameState currentState = HOME; 
    
 
@@ -1139,6 +1143,85 @@ int main()
                                 }
                                 // if already has tomato, skip (prevents double add)
                             }
+                            //
+                           
+                        }
+
+
+                        for (int i = 0; i < maxC; i++)
+                        {
+                            if (c[i].getState() == Waiting)
+                            {
+                                if (cusSprites[i]->getGlobalBounds().contains(mousePos))
+                                {
+                                    Order* o = c[i].getOrder();
+                                    MenuItem** items = o->getItems();
+
+                                    bool hasBurger = false;
+                                    bool hasFries = false;
+                                    bool hasDrink = false;
+
+                                    int needBurger = 0, needFries = 0, needDrink = 0;
+
+                                    for (int j = 0; j < o->getNumItems(); j++)
+                                    {
+                                        string name = items[j]->getName();
+
+                                        if (name == "Burger") needBurger++;
+                                        else if (name == "Fries") needFries++;
+                                        else if (name == "Cola") needDrink++;
+                                    }
+
+                                    int haveBurger = 0, haveFries = 0, haveDrink = 0;
+
+                                    for (int k = 0; k < 4; k++)
+                                    {
+                                        if (plates[k] == full)
+                                            haveBurger++;
+                                    }
+
+                                    if (friesbox1state == 2) haveFries++;
+                                    if (friesbox2state == 2) haveFries++;
+                                    if (friesbox3state == 2) haveFries++;
+
+                                    if (drink1state == 2) haveDrink++;
+                                    if (drink2state == 2) haveDrink++;
+                                    if (drink3state == 2) haveDrink++;
+
+                                    if (haveBurger >= needBurger &&
+                                        haveFries >= needFries &&
+                                        haveDrink >= needDrink)
+                                    {
+                                        for (int b = 0; b < needBurger; b++)
+                                        {
+                                            for (int k = 0; k < 4; k++)
+                                            {
+                                                if (plates[k] == full)
+                                                {
+                                                    plates[k] = Empty;
+                                                    break;
+                                                }
+                                            }
+                                        }
+
+                                        for (int f = 0; f < needFries; f++)
+                                        {
+                                            if (friesbox1state == 2) friesbox1state = 0;
+                                            else if (friesbox2state == 2) friesbox2state = 0;
+                                            else if (friesbox3state == 2) friesbox3state = 0;
+                                        }
+
+                                        for (int d = 0; d < needDrink; d++)
+                                        {
+                                            if (drink1state == 2) drink1state = 0;
+                                            else if (drink2state == 2) drink2state = 0;
+                                            else if (drink3state == 2) drink3state = 0;
+                                        }
+
+                                        c[i].setState(Served);
+                                    }
+                                }
+                            }
                         }
                     }
 
@@ -1169,14 +1252,14 @@ int main()
                     {
                         Vector2f mousePos = window.mapPixelToCoords(event->getIf<Event::MouseButtonPressed>()->position);
 
-                        if (drink1.contains(mousePos))
+                        if (drink1.contains(mousePos) && drink1state==0)
                         {
                             drink1state = 1;
                         }
-                        else if (drink2.contains(mousePos)) {
+                        else if (drink2.contains(mousePos) && drink2state==0) {
                             drink2state=1;
                         }
-                        else if (drink3.contains(mousePos)) {
+                        else if (drink3.contains(mousePos) && drink3state==0) {
                             drink3state=1;
                         }
                     }
@@ -1199,8 +1282,12 @@ int main()
                             else if (drink3state == 1) {
                                 drink3state = 2;
                             }
+
+                           
                         }
                     }
+
+                   
                 }
             }
 
@@ -1264,6 +1351,12 @@ int main()
                         cusSprites[i]->setTexture(*neutralTex[i]);
                 }
 
+                else if (c[i].getState() == Angry)
+                {
+                    cusSprites[i]->setTexture(*angryTex[i]);
+                }
+
+
                 else if (c[i].getState() == Served)
                     cusSprites[i]->setTexture(*happyTex[i]);
             }
@@ -1284,26 +1377,30 @@ int main()
                     window.draw(orderPopUpSprite);
 
                     Order* o = c[i].getOrder();
-                    MenuItem* items = o->getItems();
+                    MenuItem** items = o->getItems();
+
+
+
+                    int n = o->getNumItems();
+                    float spacing = 55.f;
+                    float startY = pos.y - 80.f - ((n - 1) * spacing) / 2.f;
 
                     for (int j = 0; j < o->getNumItems(); j++)
                     {
                         Sprite item(fullBurgerTexture);
 
-                        string name = items[j].getName();
+                        string name = items[j]->getName();
 
                         if (name == "Burger")
                             item.setTexture(fullBurgerTexture);
                         else if (name == "Fries")
-                            item.setTexture(friesTexture);
+                            item.setTexture(saltedFriesTexture);
                         else if (name == "Cola")
-                            item.setTexture(fulldrinkTexture);
+                            item.setTexture(iceddrinkTexture);
 
                         float ISC = 125.f / item.getGlobalBounds().size.x;
                         item.setScale({ ISC, ISC });
-                        item.setPosition({ pos.x + 155.f + j * 60.f, pos.y - 70.f });
-
-                        //item.setPosition(Vector2f(pos.x + 60.f + j * 60.f, pos.y - 60.f));
+                        item.setPosition({ pos.x + 150.f,startY + j * spacing+55.f });
 
                         window.draw(item);
                     }
@@ -1502,7 +1599,23 @@ int main()
                     c[i].setState(Served);
                 }
 
-                if (c[i].getState() == Walking || c[i].getState() == Served)
+                if (c[i].getState() == Served)
+                {
+                    float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
+
+                    c[i].setTarget({ 2200.f, posY[i] });
+                }
+
+
+                if (c[i].getState() == Served || c[i].getState() == Angry)
+                {
+                    float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
+
+                    c[i].setTarget({ 2200.f, posY[i] });  
+                }
+              
+
+                if (c[i].getState() == Walking || c[i].getState() == Served||c[i].getState() == Angry)
                 {
 
                     float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
@@ -1530,12 +1643,10 @@ int main()
                 {
                     if (*stove->getStates(slot) == SlotStates::Done)
                     {
-                        // turn brown to show it's cooked
                         panPattySprites[slot].setColor(Color(180, 100, 50));
                     }
                     if (*stove->getStates(slot) == SlotStates::Burned)
                     {
-                        // patty burned - remove it
                         hasPanPatty[slot] = false;
                         panPattySprites[slot].setColor(sf::Color::White);
                         stove->resetSlot(slot);
