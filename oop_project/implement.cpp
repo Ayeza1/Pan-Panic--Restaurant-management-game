@@ -155,6 +155,9 @@ void Customer::update(float time) {
 	}
 	if (patienceleft <= 0)
 		patienceleft = 0;
+
+
+	
 }
 
 Order::Order() {

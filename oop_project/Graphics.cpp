@@ -17,6 +17,7 @@ BurgerState plates[4] = { Empty, Empty, Empty, Empty };
 int drink1state = 0;
 int drink2state = 0;
 int drink3state = 0;
+enum CustomerMood { Neutral, Decide, Satisfied, Happy,Angry };
 
 int main()
 {
