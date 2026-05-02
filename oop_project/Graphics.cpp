@@ -820,26 +820,6 @@ int main()
         spawnInterval = 11;
     }
     //bool quit = false;
-    /*CircleShape circle1(70.f);
-    circle1.setScale(Vector2f(1.2f, 1.5f));
-    circle1.setFillColor(sf::Color(232, 220, 195));
-    circle1.setPosition({ -200.f, posY1 + 50 });
-    CircleShape circle2(70.f);
-    circle2.setScale(Vector2f(1.2f, 1.5f));
-    circle2.setFillColor(sf::Color(232, 220, 195));
-    circle2.setPosition({ -200.f, posY2 + 50 });
-    CircleShape circle3(70.f);
-    circle3.setScale(Vector2f(1.2f, 1.5f));
-    circle3.setFillColor(sf::Color(232, 220, 195));
-    circle3.setPosition({ -200.f, posY3 + 50 });
-    CircleShape circle4(70.f);
-    circle4.setScale(Vector2f(1.2f, 1.5f));
-    circle4.setFillColor(sf::Color(232, 220, 195));
-    circle4.setPosition({ -200.f, posY4 + 50 });
-    CircleShape circle5(70.f);
-    circle5.setScale(Vector2f(1.2f, 1.5f));
-    circle5.setFillColor(sf::Color(232, 220, 195));
-    circle5.setPosition({ -200.f, posY5 + 50 });*/
 
 
     while (window.isOpen())

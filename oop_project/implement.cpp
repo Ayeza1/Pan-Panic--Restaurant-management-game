@@ -24,7 +24,7 @@ Restaurant::Restaurant()
 	maxC = 0;
 	if (level == 1)
 	{
-		maxC = 4;
+		maxC = 3;
 		for (int i = 0; i < 3; i++)
 		{
 			customers[i].setPatience(20);
