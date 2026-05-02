@@ -55,7 +55,8 @@ Restaurant::Restaurant()
 Customer::Customer() {
 	patienceleft = 0;
 	patience = 0;
-	
+	decidetime = 2.0f;
+	decidetimer = 0.f;
 	order = nullptr;
 	orderID = 0;
 	name = "";
@@ -141,7 +142,12 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 			{
 				position = target;
 				sprite.setPosition(position);
-				state = Waiting;
+				//state = Waiting;
+
+				state = Deciding;
+				decidetimer -= deltaTime;
+				
+
 			}
 			else if (state == Served)
 			{
@@ -158,6 +164,32 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 			sprite.setPosition(position);
 		}
 	}
+}
+bool Order::match(int burgers, int fries, int drinks)
+{
+	int needBurger = 0, needFries = 0, needDrink = 0;
+
+	for (int i = 0; i < numItems; i++)
+	{
+
+		if (items[i] == nullptr) continue;
+
+		string name = items[i]->getName();
+
+		if (name == "Burger") needBurger++;
+		else if (name == "Fries") needFries++;
+		else if (name == "Cola") needDrink++;
+	}
+
+	if (burgers >= needBurger &&
+		fries >= needFries &&
+		drinks >= needDrink)
+	{
+		status = true;
+		return true;
+	}
+
+	return false;
 }
 void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spawn)
 {
@@ -220,18 +252,33 @@ Order::Order() {
 	}
 }
 
-void Order::generateOrder(int id, MenuBook& m) {//randomly generate an item from the menubook and add it to the items array
-	//menubookobject passedfrom game to restaurant and restaurant to ordero
-	numItems = (rand() % level) + 1; 
-	status = false;
-	for (int i = 0; i < 3; i++) {
-		cooked[i] = false;
-	}
-	for (int i = 0; i < numItems; i++) {
-		items[i] = m.getitem();  
+void Order::generateOrder(int id, MenuBook& m)
+{
+	numItems = (rand() % level) + 1;
+
+	for (int i = 0; i < 3; i++)
+		items[i] = nullptr;  
+
+	for (int i = 0; i < numItems; i++)
+	{
+		items[i] = m.getitem();
 	}
 }
 	
+bool Customer::Serve(int burgers, int fries, int drinks)
+{
+	if (state != Waiting || order == nullptr)
+		return false;
+
+	if (order->match(burgers, fries, drinks))
+	{
+		state = Served;
+		return true;
+	}
+
+	return false;
+}
+
 
 bool Order::Complete() {
 	if (numItems == 0)
@@ -256,18 +303,20 @@ void Game::nextLevel() //function to move to next level, tentative
 		//game ends
 	}
 }
-
-bool Customer::orderComplete() //function to check if order is cooked and matched to correct customer
+bool Customer::orderComplete(int burgers, int fries, int drinks)
 {
-	if (order && order->Complete() && state!=CustomerState::Served)
+	if (state != Waiting || order == nullptr)
+		return false;
+
+	if (order->match(burgers, fries, drinks))
 	{
-		//graphics for delivering order to customer
-		state=Served;
+		state = Served;
 		return true;
 	}
-	
+
 	return false;
 }
+
 //Station* Restaurant::getStation(MenuItem item)
 //{
 //	for (int i = 0; i < 4; i++)
