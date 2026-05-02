@@ -1219,8 +1219,7 @@ int main()
                 levelText.setString("Level 3: Hard");
 
             //Customer logic
-            customersServedText.setString(to_string(res->getCustCount()));
-
+            customersServedText.setString("Customers Served: " + std::to_string(res->getCustCount()));
 
  
             cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;

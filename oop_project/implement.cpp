@@ -21,6 +21,8 @@ Restaurant::Restaurant()
 	stations[0] = Station(1);//fryer
 	stations[1] = Station(2);//stove
 	stations[2] = Station(3);//drink dispenser
+	custCount = 0;
+	maxC = 0;
 	if (level == 1)
 	{
 		maxC = 4;
@@ -60,8 +62,6 @@ Customer::Customer() {
 	name = "";
 	state = Inactive;
 	queuePos = -1;
-	decidetime = 2.0f;
-	decidetimer = 0;
 }
 
 MenuBook::MenuBook(int size) : size(size) 
@@ -113,10 +113,7 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 			{
 				position = target;
 				sprite.setPosition(position);
-				state = Deciding;
-				decidetimer = 0;
-				present = true;
-
+				state = Waiting;
 			}
 			else if (state == Served)
 			{
@@ -153,34 +150,12 @@ void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spaw
 	}
 }
 
-float Customer::getPatienceLeft() {
-	return patienceleft;
-}
-
-
 void Customer::update(float time) {
 	if (present && !served) {
 		patienceleft -= time;
 	}
-	if (patienceleft <= 0) {
+	if (patienceleft <= 0)
 		patienceleft = 0;
-	}
-	if (state == Deciding) {
-		decidetimer += time;
-		if (decidetimer >= decidetime) {
-			state = Waiting;
-			patienceleft = patience;
-		}
-	}
-	else if (state == Waiting) {
-		patienceleft -= time;
-		if (patienceleft <= 0) {
-			patienceleft = 0;
-			state = Served;
-		}
-	}
-
-	
 }
 
 Order::Order() {
@@ -263,16 +238,15 @@ void Station::startCooking(MenuItem* item)
 	if (slot != -1)
 	{
 		states[slot] = SlotStates::Occupied;
-		cookTimer[slot] = item->getCookingTime();
-		itemtomake[slot] = new MenuItem(*item);
+		cookTimer[slot] = 0.0f;
+		burnTimer[slot] = 0.0f;
+		itemtomake[slot]=item;
 	}
-	else
-		return;
 }
 
 Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 150, 5, false, 2), cola("Cola", 100, 5, false, 3) {
 	cout << "gamme constructor called\n";
-	string burgerIng[] = {"Bun", "Patty", "Cheese", "Lettuce", "Tomato"};
+	string burgerIng[] = {"Bun", "Patty"};
 	string friesIng[] = {"Fries", "Salt"};
 	string colaIng[] = {"Cola", "Ice"};
 	burger.addIngredients(burgerIng, 2);
@@ -332,6 +306,8 @@ int Station::getSlots() { return slots; }
 int Station::getId() { return id; }
 string Customer::getName() { return name; }
 float Customer::getPatience() { return patience; }
+float Customer::getPatienceLeft() { return patienceleft; }
+
 Order* Customer::getOrder() { return order; }
 int Customer::getOrderId() { return orderID; }
 CustomerState Customer::getState() { return state; }
