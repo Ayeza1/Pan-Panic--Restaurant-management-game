@@ -941,7 +941,6 @@ int main()
     bool queue[5] = { false,false, false, false, false };
     int cCount = 0;
     int maxC = res->getMaxC();
-    //maxC = 4;//g.getRestaurant()->getMaxC();
     float spawnTimer = 0, spawnInterval = 0;
     if (level == 1)
     {
