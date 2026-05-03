@@ -379,14 +379,14 @@ srand(time(0));
     levelText.setFillColor(Color::White);
     levelText.setPosition({ 20.f, 20.f });
 
-    Text scoreText(font, "Score: 0", 30);
+    Text scoreText(font, "Earning: $0", 30);
     scoreText.setFillColor(Color::White);
     scoreText.setPosition({ 1600.f, 20.f });
 
 	Text customersServedText(font, "Customers Served: 0", 30);
 	customersServedText.setFillColor(Color::White);
 	customersServedText.setPosition({ 800.f, 20.f });
-
+   
 
 
 
@@ -908,6 +908,8 @@ srand(time(0));
     //bool quit = false;
     //bool quit = false;
     Station* stove = res->getStations(0);
+    int served = g->getRestaurant()->getCustCount();
+
 
 
     //Menu book
@@ -1426,6 +1428,9 @@ srand(time(0));
                 levelText.setString("Level 3: Hard");
 
             //Customer logic
+            res->setCustCount(res->getCustCount() + 1);
+           
+            customersServedText.setString("Customers Served: " + std::to_string(served));
           
 
  
