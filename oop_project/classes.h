@@ -91,6 +91,8 @@ public:
 	void setOrderID(int id);
 	void setNumItems(int n);
 	void setCooked(bool c, int ind);
+	bool match(int burgers, int fries, int drinks);
+
 };
 
 class Station {
@@ -143,7 +145,7 @@ public:
 	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
 	void update(float time);
 	//void patienceDisplay();
-	bool orderComplete();
+	bool orderComplete(int burgers, int fries, int drinks);
 	string getName();
 	float getPatience();
 	Order* getOrder();
@@ -159,6 +161,8 @@ public:
 	void setPos(sf::Vector2f pos);
 	void setQueuePos(int s);
 	int getQueuePos();
+	bool Serve(int burgers, int fries, int drinks);
+
 
 
 };
@@ -191,6 +195,7 @@ class Game {
 	Food burger;
 	Food fries;
 	Drinks cola;
+
 	//float timeLeft;
 public:
 	Game();
@@ -201,14 +206,15 @@ public:
 	Restaurant* getRestaurant();
 	MenuBook& getMenuList();
 	Food& getBurger();
-	Food getFries();
-	Drinks getCola();
+	Food& getFries();
+	Drinks& getCola();
 	//float getTimeLeft();
 	//void setTimeLeft(float t);
 	
 };
 
 class ScoreManager {
+
 	float totalEarnings;
 	//int currentEarning;
 	ScoreManager() { totalEarnings = 0; }
@@ -219,9 +225,9 @@ public:
 		static ScoreManager scoreobj;
 		return scoreobj;
 	}
-	float findBurgerEarning(float patiencerem, float maxPatience, float basePrice, int numIng);
-	float findFriesEarning(float patienceRem, float maxPatience, bool hasSalt);
-	float findDrinkEarning(float patienceRem, float maxPatience, bool hasIce);
+	float findBurgerEarning(float patiencerem, float maxPatience, float minPrice, int numIng);
+	float findFriesEarning(float patienceRem, float maxPatience,float minprice, bool hasSalt);
+	float findDrinkEarning(float patienceRem, float maxPatience,float minPrice, bool hasIce);
 	void addEarnings(float earn);
 	float getTotalEarnings();
 	//int getCurrentEarning();

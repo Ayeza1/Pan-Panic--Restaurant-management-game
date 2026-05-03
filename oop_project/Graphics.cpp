@@ -893,11 +893,11 @@ srand(time(0));
         spawnInterval = 11;
     }
     //bool quit = false;
+    Station* stove = res->getStations(0);
 
     while (window.isOpen())
     {
         float deltaTime = clock.restart().asSeconds();
-        Station* stove = res->getStations(0);
         
 
         while (const optional event = window.pollEvent())
@@ -1234,36 +1234,14 @@ srand(time(0));
                                     }
                                 }
                             }
-                            // if already has tomato, skip (prevents double add)
+                            
                         }
-
-
-
-
                         for (int i = 0; i < maxC; i++)
                         {
                             if (c[i].getState() == Waiting)
                             {
                                 if (cusSprites[i]->getGlobalBounds().contains(mousePos))
                                 {
-                                    Order* o = c[i].getOrder();
-                                    MenuItem** items = o->getItems();
-
-                                    bool hasBurger = false;
-                                    bool hasFries = false;
-                                    bool hasDrink = false;
-
-                                    int needBurger = 0, needFries = 0, needDrink = 0;
-
-                                    for (int j = 0; j < o->getNumItems(); j++)
-                                    {
-                                        string name = items[j]->getName();
-
-                                        if (name == "Burger") needBurger++;
-                                        else if (name == "Fries") needFries++;
-                                        else if (name == "Cola") needDrink++;
-                                    }
-
                                     int haveBurger = 0, haveFries = 0, haveDrink = 0;
 
                                     for (int k = 0; k < 4; k++)
@@ -1280,23 +1258,19 @@ srand(time(0));
                                     if (drink2state == 2) haveDrink++;
                                     if (drink3state == 2) haveDrink++;
 
-                                    if (haveBurger >= needBurger &&
-                                        haveFries >= needFries &&
-                                        haveDrink >= needDrink)
+                                    if (c[i].Serve(haveBurger, haveFries, haveDrink))
                                     {
-                                        for (int b = 0; b < needBurger; b++)
+
+                                        for (int k = 0; k < 4; k++)
                                         {
-                                            for (int k = 0; k < 4; k++)
+                                            if (plates[k] == full)
                                             {
-                                                if (plates[k] == full)
-                                                {
-                                                    plates[k] = Empty;
-                                                    break;
-                                                }
+                                                plates[k] = Empty;
+                                                break;
                                             }
                                         }
 
-                                        for (int f = 0; f < needFries; f++)
+                                       /* for (int f = 0; f < needFries; f++)
                                         {
                                             if (friesbox1state == 2) friesbox1state = 0;
                                             else if (friesbox2state == 2) friesbox2state = 0;
@@ -1307,17 +1281,29 @@ srand(time(0));
                                             if (drink1state == 2) drink1state = 0;
                                             else if (drink2state == 2) drink2state = 0;
                                             else if (drink3state == 2) drink3state = 0;
-                                        }
+                                        }*/
+                                        if (friesbox1state == 2) friesbox1state = 0;
+                                        else if (friesbox2state == 2) friesbox2state = 0;
+                                        else if (friesbox3state == 2) friesbox3state = 0;
 
-                                        c[i].setState(Served);
+                                        if (drink1state == 2) drink1state = 0;
+                                        else if (drink2state == 2) drink2state = 0;
+                                        else if (drink3state == 2) drink3state = 0;
                                     }
+
+                                     /*   c[i].setState(Served);
+                                    }*/
                                 }
                             }
                         }
+
+
                     }
                 }
 
-            }
+
+                    
+                }
 
             if (event->is<Event::MouseButtonPressed>()) {
                 auto* mouseEvent = event->getIf<Event::MouseButtonPressed>();
@@ -1691,11 +1677,6 @@ srand(time(0));
 
             for (int i = 0; i < maxC; i++)
             {
-
-                if (c[i].getState() == Waiting && c[i].orderComplete())
-                {
-                    c[i].setState(Served);
-                }
 
                 if (c[i].getState() == Served)
                 {
