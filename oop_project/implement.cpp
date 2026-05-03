@@ -141,6 +141,7 @@ void Station::resetSlot(int slot) {
 }
 void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f spawnPoint)
 {
+	patienceleft = patience - deltaTime;
 	if (position != target)
 	{
 		sf::Vector2f distance = target - position;
@@ -155,10 +156,8 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 
 				state = Deciding;
 				decidetimer -= deltaTime;
-				
-
 			}
-			else if (state == Served)
+			else if (state == Served || state == Angry)
 			{
 				/*position = target;
 				sprite.setPosition(spawnPoint);*/
@@ -353,11 +352,10 @@ void Game::nextLevel() //function to move to next level, tentative
 		delete restaurant;
 		restaurant = new Restaurant();
 	}
-	else
+	/*else
 	{
-		return;
-		//game ends
-	}
+		level++;
+	}*/
 }
 //bool Customer::orderComplete(int burgers, int fries, int drinks)
 //{
@@ -407,7 +405,7 @@ Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 15
 	string burgerIng[] = {"Bun", "Patty","Cheese","Lettuce","Tomato"};
 	string friesIng[] = {"Fries", "Salt"};
 	string colaIng[] = {"Cola", "Ice"};
-	burger.addIngredients(burgerIng, 2);
+	burger.addIngredients(burgerIng, 5);
 	cout << "burger ing added\n";
 	fries.addIngredients(friesIng, 2);
 	cout << "fries ing added\n";
@@ -534,6 +532,7 @@ int Station::getId() { return id; }
 string Customer::getName() { return name; }
 float Customer::getPatience() { return patience; }
 float Customer::getPatienceLeft() { return patienceleft; }
+sf::Vector2f Customer::getTarget() { return target; }
 
 Order* Customer::getOrder() { return order; }
 int Customer::getOrderId() { return orderID; }

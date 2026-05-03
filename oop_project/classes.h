@@ -162,6 +162,7 @@ public:
 	Order* getOrder();
 	int getOrderId();
 	CustomerState getState();
+	sf::Vector2f getTarget();
 	void setName(string n);
 	void setPatience(float p);
 	float getPatienceLeft();
