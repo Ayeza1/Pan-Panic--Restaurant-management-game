@@ -534,6 +534,7 @@ int Station::getId() { return id; }
 string Customer::getName() { return name; }
 float Customer::getPatience() { return patience; }
 float Customer::getPatienceLeft() { return patienceleft; }
+sf::Vector2f Customer::getTarget() { return target; }
 
 Order* Customer::getOrder() { return order; }
 int Customer::getOrderId() { return orderID; }
