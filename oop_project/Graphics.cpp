@@ -32,20 +32,7 @@ srand(time(0));
     RectangleShape topBar({ 1900.f, 80.f }); 
     topBar.setFillColor(Color(50, 50, 50));        
     topBar.setPosition({ 0.f, 0.f });   
-             
-	/*RectangleShape D1({ 60.f, 150.f });
-	D1.setFillColor(Color(200, 200, 0));
-	D1.setPosition({ 1550.f, 620.f });
-
-	RectangleShape D2({ 60.f, 150.f });
-	D2.setFillColor(Color(200, 0, 200));
-	D2.setPosition({ 1615.f, 620.f });
-
-	RectangleShape D3({ 60.f, 150.f });
-	D3.setFillColor(Color(200, 0, 0));
-	D3.setPosition({ 1675.f, 620.f });*/
-
-  
+   
     FloatRect drink1({ 1550.f, 620.f }, { 60.f, 150.f });
     FloatRect drink2({ 1615.f, 620.f }, { 60.f, 150.f });
     FloatRect drink3({ 1675.f, 620.f }, { 60.f, 150.f });
@@ -99,11 +86,11 @@ srand(time(0));
 
 
     // Customer textures
-    Texture cus1NeutralTexture, cus1HappyTexture, cus1SatisfiedTexture, cus1AngryTexture, cus1DecideTexture;
-    Texture cus2NeutralTexture, cus2HappyTexture, cus2SatisfiedTexture, cus2AngryTexture, cus2DecideTexture;
-    Texture cus3NeutralTexture, cus3HappyTexture, cus3SatisfiedTexture, cus3AngryTexture, cus3DecideTexture;
-    Texture cus4NeutralTexture, cus4HappyTexture, cus4SatisfiedTexture, cus4AngryTexture, cus4DecideTexture;
-    Texture cus5NeutralTexture, cus5HappyTexture, cus5SatisfiedTexture, cus5AngryTexture, cus5DecideTexture;
+    Texture cus1NeutralTexture, cus1HappyTexture, cus1AngryTexture, cus1DecideTexture;
+    Texture cus2NeutralTexture, cus2HappyTexture, cus2AngryTexture, cus2DecideTexture;
+    Texture cus3NeutralTexture, cus3HappyTexture, cus3AngryTexture, cus3DecideTexture;
+    Texture cus4NeutralTexture, cus4HappyTexture,  cus4AngryTexture, cus4DecideTexture;
+    Texture cus5NeutralTexture, cus5HappyTexture, cus5AngryTexture, cus5DecideTexture;
 
 
     Texture* neutralTex[5] = {
@@ -165,10 +152,7 @@ srand(time(0));
         cout << "Error loading cus1 happy.png" << endl;
         return -1;
     }
-    if (!cus1SatisfiedTexture.loadFromFile("assets/cus1 satisfied.png")) {
-        cout << "Error loading cus1 satisfied.png" << endl;
-        return -1;
-    }
+   
     if (!cus1AngryTexture.loadFromFile("assets/cus1 angry.png")) {
         cout << "Error loading cus1 angry.png" << endl;
         return -1;
@@ -186,10 +170,7 @@ srand(time(0));
         cout << "Error loading cus2 happy.png" << endl;
         return -1;
     }
-    if (!cus2SatisfiedTexture.loadFromFile("assets/cus2 satisfied.png")) {
-        cout << "Error loading cus2 satisfied.png" << endl;
-        return -1;
-    }
+    
     if (!cus2AngryTexture.loadFromFile("assets/cus2 angry.png")) {
         cout << "Error loading cus2 angry.png" << endl;
         return -1;
@@ -207,10 +188,7 @@ srand(time(0));
         cout << "Error loading cus3 happy.png" << endl;
         return -1;
     }
-    if (!cus3SatisfiedTexture.loadFromFile("assets/cus3 satisfied.png")) {
-        cout << "Error loading cus3 satisfied.png" << endl;
-        return -1;
-    }
+    
     if (!cus3AngryTexture.loadFromFile("assets/cus3 angry.png")) {
         cout << "Error loading cus3 angry.png" << endl;
         return -1;
@@ -228,10 +206,7 @@ srand(time(0));
         cout << "Error loading cus4 happy.png" << endl;
         return -1;
     }
-    if (!cus4SatisfiedTexture.loadFromFile("assets/cus4 satisfied.png")) {
-        cout << "Error loading cus4 satisfied.png" << endl;
-        return -1;
-    }
+    
     if (!cus4AngryTexture.loadFromFile("assets/cus4 angry.png")) {
         cout << "Error loading cus4 angry.png" << endl;
         return -1;
@@ -249,10 +224,7 @@ srand(time(0));
         cout << "Error loading cus5 happy.png" << endl;
         return -1;
     }
-    if (!cus5SatisfiedTexture.loadFromFile("assets/cus5 satisfied.png")) {
-        cout << "Error loading cus5 satisfied.png" << endl;
-        return -1;
-    }
+   
     if (!cus5AngryTexture.loadFromFile("assets/cus5 angry.png")) {
         cout << "Error loading cus5 angry.png" << endl;
         return -1;
