@@ -353,11 +353,10 @@ void Game::nextLevel() //function to move to next level, tentative
 		delete restaurant;
 		restaurant = new Restaurant();
 	}
-	else
+	/*else
 	{
-		return;
-		//game ends
-	}
+		level++;
+	}*/
 }
 //bool Customer::orderComplete(int burgers, int fries, int drinks)
 //{

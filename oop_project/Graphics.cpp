@@ -15,7 +15,6 @@ int friesbox2state = 0;
 int friesbox3state = 0;
 
 enum BurgerState { Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
-
 BurgerState plates[4] = { Empty, Empty, Empty, Empty };
 int drink1state = 0;
 int drink2state = 0;
@@ -88,7 +87,11 @@ srand(time(0));
     sf::Music bgMusic;
     bgMusic.openFromFile("assets/music.mp3");
     bgMusic.setLooping(true);   
-    bgMusic.setVolume(50.f);   
+    bgMusic.setVolume(40.f);   
+    //game end sound effect 
+    SoundBuffer endBuffer;
+    endBuffer.loadFromFile("assets/gameend.mp3");
+    Sound endSound(endBuffer);
 
    // TEXTURES 
     Texture stationTexture, lawnTexture;
@@ -630,10 +633,10 @@ srand(time(0));
 
 
     sf::Vector2f queueSpots[5] = {
+        {660.f,  posY2},
         {1040.f, posY3},
         {280.f,  posY1},
         {1420.f, posY4},
-        {660.f,  posY2},
         {880.f,  posY5}  
     };
 
@@ -1929,7 +1932,7 @@ srand(time(0));
                 }
 
 
-                if (c[i].getState() == Served)
+                if (c[i].getState() == Served || c[i].getState()==Angry)
                 {
                     float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
                     c[i].setTarget({ 2200.f, posY[i] });
@@ -1951,13 +1954,13 @@ srand(time(0));
                         wrongSound.play();
                         c[i].setTarget({ 2200.f, posY[i] });
                     }
-                        float earn = ScoreManager::getInstance().findBurgerEarning(
-                            c[i].getPatienceLeft(), c[i].getPatience(),
-                            250.f, g->getBurger().getIngCount()
-                        );
-                        ScoreManager::getInstance().addEarnings(earn);
-                    }
+                    float earn = ScoreManager::getInstance().findBurgerEarning(
+                        c[i].getPatienceLeft(), c[i].getPatience(),
+                        250.f, g->getBurger().getIngCount()
+                    );
+                    ScoreManager::getInstance().addEarnings(earn);
                 }
+                
 
 
                 if (c[i].getState() == Walking || c[i].getState() == Served || c[i].getState() == Angry)
@@ -1996,7 +1999,7 @@ srand(time(0));
 
                         cCount = 0;
                         served = 0;
-                        spawnTimer = spawnInterval;
+                        spawnTimer = 0;
 
                         for (int k = 0; k < 4; k++)
                             plates[k] = Empty;
@@ -2016,6 +2019,7 @@ srand(time(0));
                         levelUpSound.play();
                     }
                     else {
+                        endSound.play();
                         window.close();
                     }
                 }
@@ -2050,7 +2054,7 @@ srand(time(0));
             if (hasPanPatty[2]) window.draw(panPattySprites[2]);
         }
         window.display();
-
+        
     }
     
 }
