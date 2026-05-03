@@ -1839,36 +1839,29 @@ while (window.isOpen())
                 float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
                 c[i].setTarget({ 2200.f, posY[i] });
 
-                /*if (c[i].getState() == Served && !c[i].counted) {
-                    served++;
-                    c[i].counted = true;
-                }*/
                 if (c[i].getState() == Served && !c[i].counted) {
                     served++;
                     c[i].counted = true;
 
-                    c[i].setTarget({ 2200.f, posY[i] });
-
+                    float earn = ScoreManager::getInstance().findBurgerEarning(
+                        c[i].getPatienceLeft(), c[i].getPatience(),
+                        g->getBurger().getPrice(),
+                        g->getBurger().getIngCount()
+                    );
+                    ScoreManager::getInstance().addEarnings(earn);
                 }
+
                 if (c[i].getState() == Angry && c[i].getTarget().x != 2200.f)
                 {
-                    float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
                     wrongSound.play();
                     c[i].setTarget({ 2200.f, posY[i] });
+                    // no earnings for angry customers
                 }
-                float earn = ScoreManager::getInstance().findBurgerEarning(
-                    c[i].getPatienceLeft(), c[i].getPatience(),
-                    250.f, g->getBurger().getIngCount()
-                );
-                ScoreManager::getInstance().addEarnings(earn);
             }
-
-
 
 
             if (c[i].getState() == Walking || c[i].getState() == Served || c[i].getState() == Angry)
             {
-
                 float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
 
                 c[i].updatePosition(deltaTime, *cusSprites[i], { -100.f, posY[i] });
@@ -1913,6 +1906,17 @@ while (window.isOpen())
                     drink1state = 0;
                     drink2state = 0;
                     drink3state = 0;
+                   panPattyDone[0] = false;
+                    panPattyDone[1] = false;
+                    panPattyDone[2] = false;
+
+                    hasPanPatty[0] = false;
+                    hasPanPatty[1] = false;
+                    hasPanPatty[2] = false;
+
+                    panPattySprites[0].setColor(sf::Color::White);
+                    panPattySprites[1].setColor(sf::Color::White);
+                    panPattySprites[2].setColor(sf::Color::White);
 
                     res = g->getRestaurant();
                     m = &g->getMenuList();
