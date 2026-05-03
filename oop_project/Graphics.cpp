@@ -33,18 +33,7 @@ int main()
     topBar.setFillColor(Color(50, 50, 50));
     topBar.setPosition({ 0.f, 0.f });
 
-    /*RectangleShape D1({ 60.f, 150.f });
-    D1.setFillColor(Color(200, 200, 0));
-    D1.setPosition({ 1550.f, 620.f });
-
-    RectangleShape D2({ 60.f, 150.f });
-    D2.setFillColor(Color(200, 0, 200));
-    D2.setPosition({ 1615.f, 620.f });
-
-    RectangleShape D3({ 60.f, 150.f });
-    D3.setFillColor(Color(200, 0, 0));
-    D3.setPosition({ 1675.f, 620.f });*/
-
+  
 
     FloatRect drink1({ 1550.f, 620.f }, { 60.f, 150.f });
     FloatRect drink2({ 1615.f, 620.f }, { 60.f, 150.f });
