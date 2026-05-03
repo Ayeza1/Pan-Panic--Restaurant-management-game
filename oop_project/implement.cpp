@@ -38,7 +38,7 @@ Restaurant::Restaurant()
 		maxC = 4;
 		for (int i = 0; i < 4; i++)
 		{
-			customers[i].setPatience(17);
+			customers[i].setPatience(20);
 			customers[i].setOrderId(i);
 		}
 	}
@@ -467,8 +467,8 @@ float ScoreManager::findBurgerEarning(float patiencerem, float maxPatience, floa
 		earn += 60;
 	else if (numIng == 5)
 		earn += 100;
-	else
-		earn -= 100;
+	/*else
+		earn -= 100;*/
 	if (earn < 0)
 		earn = 0;
 	return earn;
@@ -571,6 +571,7 @@ void Order::setOrderID(int id) { orderID = id; }
 void Order::setNumItems(int n) { numItems = n; }
 void Order::setCooked(bool c, int i) { cooked[i] = c; }
 
+
 void Station::setStates(SlotStates s, int i) { states[i] = s; }
 void Station::setCookTimer(float t, int i) { cookTimer[i] = t; }
 void Station::setBurnTimer(float t, int i) { burnTimer[i] = t; }
@@ -589,7 +590,7 @@ void Restaurant::setCustomers(Customer c, int i) { customers[i] = c; }
 void Restaurant::setStations(Station s, int i) { stations[i] = s; }
 void Restaurant::setLevel(int l) { level = l; }
 void Restaurant::setMaxC(int m) { maxC = m; }
-void Restaurant::setCustCount() { custCount++; }
+void Restaurant::setCustCount(int c) { custCount = c; }
 //void Game::setTimeLeft(float t) { timeLeft = t; }
 void ScoreManager::setTotalEarnings(float s) { totalEarnings = s; }
 //void ScoreManager::setCurrentScore(float s) { currentScore = s; }
