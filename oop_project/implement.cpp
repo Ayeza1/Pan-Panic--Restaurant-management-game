@@ -570,6 +570,7 @@ void Order::setOrderID(int id) { orderID = id; }
 void Order::setNumItems(int n) { numItems = n; }
 void Order::setCooked(bool c, int i) { cooked[i] = c; }
 
+
 void Station::setStates(SlotStates s, int i) { states[i] = s; }
 void Station::setCookTimer(float t, int i) { cookTimer[i] = t; }
 void Station::setBurnTimer(float t, int i) { burnTimer[i] = t; }
@@ -588,7 +589,7 @@ void Restaurant::setCustomers(Customer c, int i) { customers[i] = c; }
 void Restaurant::setStations(Station s, int i) { stations[i] = s; }
 void Restaurant::setLevel(int l) { level = l; }
 void Restaurant::setMaxC(int m) { maxC = m; }
-void Restaurant::setCustCount() { custCount++; }
+void Restaurant::setCustCount(int c) { custCount = c; }
 //void Game::setTimeLeft(float t) { timeLeft = t; }
 void ScoreManager::setTotalEarnings(float s) { totalEarnings = s; }
 //void ScoreManager::setCurrentScore(float s) { currentScore = s; }
