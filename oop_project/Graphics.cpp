@@ -30,12 +30,24 @@ srand(time(0));
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
     RectangleShape topBar({ 1900.f, 80.f }); 
     topBar.setFillColor(Color(50, 50, 50));        
-    topBar.setPosition({ 0.f, 0.f });                
-   
+    topBar.setPosition({ 0.f, 0.f });   
+             
+	/*RectangleShape D1({ 60.f, 150.f });
+	D1.setFillColor(Color(200, 200, 0));
+	D1.setPosition({ 1550.f, 620.f });
+
+	RectangleShape D2({ 60.f, 150.f });
+	D2.setFillColor(Color(200, 0, 200));
+	D2.setPosition({ 1615.f, 620.f });
+
+	RectangleShape D3({ 60.f, 150.f });
+	D3.setFillColor(Color(200, 0, 0));
+	D3.setPosition({ 1675.f, 620.f });*/
+
   
-    FloatRect drink1({ 1490.f, 640.f }, { 100.f, 200.f });
-    FloatRect drink2({ 1550.f, 640.f }, { 100.f, 200.f });
-    FloatRect drink3({ 1610.f, 640.f }, { 100.f, 200.f });
+    FloatRect drink1({ 1550.f, 620.f }, { 60.f, 150.f });
+    FloatRect drink2({ 1615.f, 620.f }, { 60.f, 150.f });
+    FloatRect drink3({ 1675.f, 620.f }, { 60.f, 150.f });
 
     RenderWindow window(VideoMode({ 1900, 950 }), "Pan Panic!");
   
@@ -973,7 +985,15 @@ srand(time(0));
                         Vector2f mousePos = window.mapPixelToCoords(mouseEvent->position);
 
                         if (fryerSprite.getGlobalBounds().contains(mousePos)) {
-                            if (fryerisFull) {
+                            if (fryerisFull  && friesbox1state != 0 && friesbox2state != 0 && friesbox3state != 0) {
+                                fryerisFull = fryerisFull;
+                            }
+                            else {
+                                fryerisFull = !fryerisFull;
+
+                            }
+
+                            if (!fryerisFull) {
                                 if (friesbox1state == 2 || friesbox1state == 1) {
                                     if (friesbox2state == 2 || friesbox2state == 1) {
                                         if (friesbox3state == 2 || friesbox3state == 1) {
@@ -992,13 +1012,7 @@ srand(time(0));
                                     friesbox1state = 1;
                                 }
                             }
-                            if (fryerisFull && friesbox1state != 0 && friesbox2state != 0 && friesbox3state != 0) {
-                                fryerisFull = fryerisFull;
-                            }
-                            else {
-                                fryerisFull = !fryerisFull;
-
-                            }
+                            
 
                         }
                         // need bun first then patty then toppings
@@ -1274,68 +1288,126 @@ srand(time(0));
                             }
                             
                         }
+
+                        int targetCustomer = -1;
+
+
                         for (int i = 0; i < maxC; i++)
                         {
                             if (c[i].getState() == Waiting)
                             {
-                                if (cusSprites[i]->getGlobalBounds().contains(mousePos))
-                                {
-                                    int haveBurger = 0, haveFries = 0, haveDrink = 0;
-
-                                    for (int k = 0; k < 4; k++)
-                                    {
-                                        if (plates[k] == full)
-                                            haveBurger++;
-                                    }
-
-                                    if (friesbox1state == 2) haveFries++;
-                                    if (friesbox2state == 2) haveFries++;
-                                    if (friesbox3state == 2) haveFries++;
-
-                                    if (drink1state == 2) haveDrink++;
-                                    if (drink2state == 2) haveDrink++;
-                                    if (drink3state == 2) haveDrink++;
-
-                                    if (c[i].Serve(haveBurger, haveFries, haveDrink))
-                                    {
-
-                                        for (int k = 0; k < 4; k++)
-                                        {
-                                            if (plates[k] == full)
-                                            {
-                                                plates[k] = Empty;
-                                                break;
-                                            }
-                                        }
-
-                                       /* for (int f = 0; f < needFries; f++)
-                                        {
-                                            if (friesbox1state == 2) friesbox1state = 0;
-                                            else if (friesbox2state == 2) friesbox2state = 0;
-                                            else if (friesbox3state == 2) friesbox3state = 0;
-                                        }
-                                        for (int d = 0; d < needDrink; d++)
-                                        {
-                                            if (drink1state == 2) drink1state = 0;
-                                            else if (drink2state == 2) drink2state = 0;
-                                            else if (drink3state == 2) drink3state = 0;
-                                        }*/
-                                        if (friesbox1state == 2) friesbox1state = 0;
-                                        else if (friesbox2state == 2) friesbox2state = 0;
-                                        else if (friesbox3state == 2) friesbox3state = 0;
-
-                                        if (drink1state == 2) drink1state = 0;
-                                        else if (drink2state == 2) drink2state = 0;
-                                        else if (drink3state == 2) drink3state = 0;
-                                    }
-
-                                     /*   c[i].setState(Served);
-                                    }*/
-                                }
+                                targetCustomer = i;
+                                break;
                             }
                         }
 
 
+                        if (targetCustomer != -1) 
+                        {
+
+                            if (friesboxSprite.getGlobalBounds().contains(mousePos) && friesbox1state > 0)
+                            {
+                                if (c[targetCustomer].Serve(0, 1, 0)) {
+                                friesbox1state = 0;
+                               }
+                            }
+                            else if (friesbox1Sprite.getGlobalBounds().contains(mousePos) && friesbox2state > 0)
+                            {
+
+                                if (c[targetCustomer].Serve(0, 1, 0))
+                                {
+                                    friesbox2state = 0;
+                                }
+
+                            }
+                            else if (friesbox2Sprite.getGlobalBounds().contains(mousePos) && friesbox3state > 0)
+                            {
+
+                                if (c[targetCustomer].Serve(0, 1, 0))
+                                {
+                                    friesbox3state = 0;
+                                }
+
+                            }
+
+
+                            if (drink1.contains(mousePos) && drink1state == 0)
+                            {
+                                drink1state = 1;
+                            }
+                            else if (drink2.contains(mousePos) && drink2state == 0) {
+                                drink2state = 1;
+                            }
+                            else if (drink3.contains(mousePos) && drink3state == 0) {
+                                drink3state = 1;
+                            }
+
+                            else if (drink1.contains(mousePos) && drink1state > 0)
+                            {
+
+                                if (c[targetCustomer].Serve(0, 0, 1))
+                                {
+                                    drink1state = 0;
+                                }
+
+                            }
+                            else if (drink2.contains(mousePos) && drink2state > 0)
+                            {
+
+                                if (c[targetCustomer].Serve(0, 0, 1))
+                                {
+                                    drink2state = 0;
+                                }
+
+                            }
+                            else if (drink3.contains(mousePos) && drink3state > 0)
+                            {
+
+                                if (c[targetCustomer].Serve(0, 0, 1))
+                                {
+                                    drink3state = 0;
+                                }
+
+                            }
+
+
+
+                            else if (Bun4Sprite.getGlobalBounds().contains(mousePos) && plates[0] == full)
+                            {
+
+                                if (c[targetCustomer].Serve(1, 0, 0))
+                                {
+                                    plates[0] = Empty;
+                                }
+
+                            }
+                            else if (Bun3Sprite.getGlobalBounds().contains(mousePos) && plates[1] == full)
+                            {
+
+                                if (c[targetCustomer].Serve(1, 0, 0))
+                                {
+                                    plates[1] = Empty;
+                                }
+
+                            }
+                            else if (Bun2Sprite.getGlobalBounds().contains(mousePos) && plates[2] == full)
+                            {
+                                if (c[targetCustomer].Serve(1, 0, 0))
+                                {
+                                    plates[2] = Empty;
+                                }
+
+                            }
+                            else if (Bun1Sprite.getGlobalBounds().contains(mousePos) && plates[3] == full)
+                            {
+                                if (c[targetCustomer].Serve(1, 0, 0))
+                                {
+                                    plates[3] = Empty;
+                                }
+
+                            }
+
+                        }
                     }
 
 
@@ -1361,7 +1433,7 @@ srand(time(0));
                         }
                     }
                 }
-                if (event->is<Event::MouseButtonPressed>())
+                /*if (event->is<Event::MouseButtonPressed>())
                 {
                     if (event->getIf<Event::MouseButtonPressed>()->button == Mouse::Button::Left)
                     {
@@ -1378,7 +1450,7 @@ srand(time(0));
                             drink3state=1;
                         }
                     }
-                }
+                }*/
 
 
                 if (event->is<Event::MouseButtonPressed>()) {
@@ -1807,13 +1879,43 @@ srand(time(0));
                         queue[c[i].getQueuePos()] = false;
                     }
                 }
-
+                
                 if (c[i].getState() == Deciding || c[i].getState() == Waiting)
                 {
                     c[i].update(deltaTime);
                 }
+                bool levelDone = (cCount >= maxC);
+                if (levelDone) {
+                    for (int i = 0; i < maxC; i++) {
+                        if (c[i].getState() != Left && c[i].getState() != Inactive) {
+                            levelDone = false;
+                            break;
+                        }
+                    }
+                }
+                if (levelDone && currentState == GAME) {
+                    if (level < 3) {
+                        g->nextLevel();
+                        cCount = 0;
+                        spawnTimer = spawnInterval;
+                        for (int k = 0; k < 4; k++)
+                            plates[k] = Empty;
+                        friesbox1state = 0; friesbox2state = 0; friesbox3state = 0;
+                        drink1state = 0; drink2state = 0; drink3state = 0;
+                        res = g->getRestaurant();
+                        m = &g->getMenuList();
+                        c = res->getCustomers();
+                        stove = res->getStations(0);
+                        maxC = res->getMaxC();
+                    }
+                    else {
+                        window.close(); // level 3 done, game ends
+                    }
+                }
             }
-
+			/*window.draw(D1);
+			window.draw(D2);
+            window.draw(D3);*/
             stove->update(deltaTime);
 
             for (int slot = 0; slot < 3; slot++)
