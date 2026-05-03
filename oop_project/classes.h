@@ -224,10 +224,11 @@ class ScoreManager {
 
 	float totalEarnings;
 	//int currentEarning;
+public:
 	ScoreManager() { totalEarnings = 0; }
 	ScoreManager(const ScoreManager&) = delete;
 	ScoreManager& operator=(const ScoreManager&) = delete;
-public:
+
 	static ScoreManager& getInstance() {
 		static ScoreManager scoreobj;
 		return scoreobj;

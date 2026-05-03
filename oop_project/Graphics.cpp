@@ -395,9 +395,14 @@ srand(time(0));
     scoreText.setFillColor(Color::White);
     scoreText.setPosition({ 1600.f, 20.f });
 
+    Text TOTALCUSTtext(font, "Total Customers: 0", 30);
+    TOTALCUSTtext.setFillColor(Color::White);
+    TOTALCUSTtext.setPosition({ 480.f, 20.f });
+
+
 	Text customersServedText(font, "Customers Served: 0", 30);
 	customersServedText.setFillColor(Color::White);
-	customersServedText.setPosition({ 800.f, 20.f });
+	customersServedText.setPosition({ 1100.f, 20.f });
    
 
 
@@ -1243,28 +1248,7 @@ srand(time(0));
                         // TOMATO click
                         else if (tomatoSprite.getGlobalBounds().contains(mousePos))
                         {
-                            /*for (int i = 0; i < 4; i++)
-                            {
-                                if (plates[i] == hasPatty)
-                                {
-                                    plates[i] = hasTomato;
-                                    break;
-                                }
-                                else if (plates[i] == hasCheese)
-                                {
-                                    plates[i] = hasCheese_Tomato;
-                                    break;
-                                }
-                                else if (plates[i] == hasLettuce)
-                                {
-                                    plates[i] = hasTomato_lettuce;
-                                    break;
-                                }
-                                else if (plates[i] == hasCheese_Lettuce)
-                                {
-                                    plates[i] = full;
-                                    break;
-                                }*/
+                            
                             int idx = findFirst(plates, 4, hasPatty);   //using template
                             if (idx != -1)
                                 plates[idx] = hasTomato;
@@ -1434,24 +1418,7 @@ srand(time(0));
                         }
                     }
                 }
-                /*if (event->is<Event::MouseButtonPressed>())
-                {
-                    if (event->getIf<Event::MouseButtonPressed>()->button == Mouse::Button::Left)
-                    {
-                        Vector2f mousePos = window.mapPixelToCoords(event->getIf<Event::MouseButtonPressed>()->position);
-
-                        if (drink1.contains(mousePos) && drink1state==0)
-                        {
-                            drink1state = 1;
-                        }
-                        else if (drink2.contains(mousePos) && drink2state==0) {
-                            drink2state=1;
-                        }
-                        else if (drink3.contains(mousePos) && drink3state==0) {
-                            drink3state=1;
-                        }
-                    }
-                }*/
+                
 
 
                 if (event->is<Event::MouseButtonPressed>()) {
@@ -1493,17 +1460,28 @@ srand(time(0));
         else if (currentState == GAME)
         {
             //Level Logic
-            if (level == 1)
+            if (level == 1) {
+
                 levelText.setString("Level 1: Easy");
-            else if (level == 2)
+                TOTALCUSTtext.setString("Total Customers: 3");
+            }
+            else if (level == 2) {
                 levelText.setString("Level 2: Medium");
-            else if (level == 3)
+                TOTALCUSTtext.setString("Total Customers: 4");
+            }
+            else if (level == 3) {
                 levelText.setString("Level 3: Hard");
+                TOTALCUSTtext.setString("Total Customers: 5");
+            }
 
             //Customer logic
             res->setCustCount(res->getCustCount() + 1);
-           
             customersServedText.setString("Customers Served: " + std::to_string(served));
+
+            //Score Logic
+            scoreText.setString("Earning: $" + to_string((int)ScoreManager::getInstance().getTotalEarnings()));
+
+			
           
 
  
@@ -1514,6 +1492,7 @@ srand(time(0));
             window.draw(levelText);
             window.draw(scoreText);
 			window.draw(customersServedText);
+            window.draw(TOTALCUSTtext);
 
             window.draw(pan1);
             window.draw(pan2);
@@ -1522,6 +1501,7 @@ srand(time(0));
 			//menu book
             window.draw(rect);
             window.draw(menuText);
+
             MenuItem** items = m->getMenu();
             int count = m->getCount();
             items[0]->setPrice(10);
@@ -1819,18 +1799,6 @@ srand(time(0));
             spawnTimer -= deltaTime;
             if (spawnTimer <= 0 && cCount < maxC)
             {
-                /*for (int i = 0; i < 4; i++)
-                {
-                    if (queue[i] == false)
-                    {
-                        c[cCount].setQueuePos(i);
-                        cout << "adding cusotmer cust count=" << cCount << endl;
-                        res->addCustomer(*m, queueSpots[i], spawnPoint);
-                        cout << "customer added\n";
-                        queue[i] = true;
-                        break;
-                    }
-                }*/
                 int idx = findFirst(queue, 4, false);
                 if (idx != -1)
                 {
@@ -1862,8 +1830,22 @@ srand(time(0));
                 if (c[i].getState() == Served || c[i].getState() == Angry)
                 {
                     float posY[5] = { posY1, posY2, posY3, posY4, posY5 };
+                    c[i].setTarget({ 2200.f, posY[i] });
 
-                    c[i].setTarget({ 2200.f, posY[i] });  
+                    /*if (c[i].getState() == Served && !c[i].counted) {
+                        served++;
+                        c[i].counted = true;
+                    }*/
+                    if (c[i].getState() == Served && !c[i].counted) {
+                        served++;
+                        c[i].counted = true;
+
+                        float earn = ScoreManager::getInstance().findBurgerEarning(
+                            c[i].getPatienceLeft(), c[i].getPatience(),
+                            250.f, g->getBurger().getIngCount()
+                        );
+                        ScoreManager::getInstance().addEarnings(earn);
+                    }
                 }
               
 
@@ -1898,6 +1880,7 @@ srand(time(0));
                     if (level < 3) {
                         g->nextLevel();
                         cCount = 0;
+                        served = 0;
                         spawnTimer = spawnInterval;
                         for (int k = 0; k < 4; k++)
                             plates[k] = Empty;

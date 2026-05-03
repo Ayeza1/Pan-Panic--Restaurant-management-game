@@ -467,8 +467,8 @@ float ScoreManager::findBurgerEarning(float patiencerem, float maxPatience, floa
 		earn += 60;
 	else if (numIng == 5)
 		earn += 100;
-	else
-		earn -= 100;
+	/*else
+		earn -= 100;*/
 	if (earn < 0)
 		earn = 0;
 	return earn;
