@@ -1373,7 +1373,7 @@ srand(time(0));
 
 
 
-                            else if (Bun4Sprite.getGlobalBounds().contains(mousePos) && plates[0] == full)
+                            else if (Bun4Sprite.getGlobalBounds().contains(mousePos) && plates[0] >= hasPatty)
                             {
 
                                 if (c[targetCustomer].Serve(1, 0, 0))
@@ -1382,7 +1382,7 @@ srand(time(0));
                                 }
 
                             }
-                            else if (Bun3Sprite.getGlobalBounds().contains(mousePos) && plates[1] == full)
+                            else if (Bun3Sprite.getGlobalBounds().contains(mousePos) && plates[1] >= hasPatty)
                             {
 
                                 if (c[targetCustomer].Serve(1, 0, 0))
@@ -1391,7 +1391,7 @@ srand(time(0));
                                 }
 
                             }
-                            else if (Bun2Sprite.getGlobalBounds().contains(mousePos) && plates[2] == full)
+                            else if (Bun2Sprite.getGlobalBounds().contains(mousePos) && plates[2] >= hasPatty)
                             {
                                 if (c[targetCustomer].Serve(1, 0, 0))
                                 {
@@ -1399,7 +1399,7 @@ srand(time(0));
                                 }
 
                             }
-                            else if (Bun1Sprite.getGlobalBounds().contains(mousePos) && plates[3] == full)
+                            else if (Bun1Sprite.getGlobalBounds().contains(mousePos) && plates[3] >= hasPatty)
                             {
                                 if (c[targetCustomer].Serve(1, 0, 0))
                                 {
