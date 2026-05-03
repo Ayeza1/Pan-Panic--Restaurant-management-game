@@ -999,6 +999,7 @@ while (window.isOpen())
                     if (playButton.contains(mousePos))
                     {
                         currentState = GAME;
+                        bgMusic.setVolume(15.f);
 
                     }
                 }
