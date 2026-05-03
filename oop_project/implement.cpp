@@ -38,7 +38,7 @@ Restaurant::Restaurant()
 		maxC = 4;
 		for (int i = 0; i < 4; i++)
 		{
-			customers[i].setPatience(17);
+			customers[i].setPatience(20);
 			customers[i].setOrderId(i);
 		}
 	}

@@ -584,13 +584,15 @@ srand(time(0));
     cus5NeutralSprite.setPosition({ -200.f, posY5 });
 
 
-    sf::Vector2f queueSpots[4] = {  //arary of positions in the queue
-         sf::Vector2f(1040.f, posY3),
-         sf::Vector2f(280.f, posY1),
-         sf::Vector2f(1420.f, posY4),
-         sf::Vector2f(660.f, posY2)
 
+    sf::Vector2f queueSpots[5] = {
+        {1040.f, posY3},
+        {280.f,  posY1},
+        {1420.f, posY4},
+        {660.f,  posY2},
+        {880.f,  posY5}  
     };
+
 
     // Pans
     float panScale = 150.f / panTexture.getSize().x;
@@ -902,8 +904,10 @@ srand(time(0));
     cout << "menubook created\n";
     Customer* c = g->getRestaurant()->getCustomers();
     cout << "customer created\n";
-    bool queue[4] = { false, false, false, false };
-    int cCount = 0, maxC = 4;//g.getRestaurant()->getMaxC();
+    bool queue[5] = { false,false, false, false, false };
+    int cCount = 0;
+    int maxC = res->getMaxC();
+    //maxC = 4;//g.getRestaurant()->getMaxC();
     float spawnTimer = 0, spawnInterval = 0;
     if (level == 1)
     {
@@ -1627,6 +1631,10 @@ srand(time(0));
 
                     for (int j = 0; j < o->getNumItems(); j++)
                     {
+
+                        if (items[j] == nullptr) {
+                            continue;
+                        }
                         Sprite item(fullBurgerTexture);
 
                         string name = items[j]->getName();
@@ -1892,12 +1900,23 @@ srand(time(0));
                 if (levelDone && currentState == GAME) {
                     if (level < 3) {
                         g->nextLevel();
+
+                        if (level == 2) spawnInterval = 13;
+                        else if (level == 3) spawnInterval = 11;
+
                         cCount = 0;
                         spawnTimer = spawnInterval;
+
                         for (int k = 0; k < 4; k++)
                             plates[k] = Empty;
-                        friesbox1state = 0; friesbox2state = 0; friesbox3state = 0;
-                        drink1state = 0; drink2state = 0; drink3state = 0;
+
+                        friesbox1state = 0;
+                        friesbox2state = 0;
+                        friesbox3state = 0;
+                        drink1state = 0;
+                        drink2state = 0;
+                        drink3state = 0;
+
                         res = g->getRestaurant();
                         m = &g->getMenuList();
                         c = res->getCustomers();
@@ -1905,7 +1924,7 @@ srand(time(0));
                         maxC = res->getMaxC();
                     }
                     else {
-                        window.close(); // level 3 done, game ends
+                        window.close();
                     }
                 }
             }
