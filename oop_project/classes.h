@@ -193,7 +193,7 @@ public:
 	void setStations(Station s, int i);
 	void setLevel(int l);
 	void setMaxC(int m);
-	void setCustCount(int c);
+	void setCustCount();
 };
 
 class Game {

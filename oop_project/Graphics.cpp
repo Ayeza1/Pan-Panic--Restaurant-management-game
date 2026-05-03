@@ -1301,6 +1301,16 @@ srand(time(0));
                             }
                         }
 
+                        if (drink1.contains(mousePos) && drink1state == 0)
+                        {
+                            drink1state = 1;
+                        }
+                        else if (drink2.contains(mousePos) && drink2state == 0) {
+                            drink2state = 1;
+                        }
+                        else if (drink3.contains(mousePos) && drink3state == 0) {
+                            drink3state = 1;
+                        }
 
                         if (targetCustomer != -1) 
                         {
@@ -1331,16 +1341,7 @@ srand(time(0));
                             }
 
 
-                            if (drink1.contains(mousePos) && drink1state == 0)
-                            {
-                                drink1state = 1;
-                            }
-                            else if (drink2.contains(mousePos) && drink2state == 0) {
-                                drink2state = 1;
-                            }
-                            else if (drink3.contains(mousePos) && drink3state == 0) {
-                                drink3state = 1;
-                            }
+                          
 
                             else if (drink1.contains(mousePos) && drink1state > 0)
                             {
