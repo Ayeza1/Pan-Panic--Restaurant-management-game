@@ -141,6 +141,7 @@ void Station::resetSlot(int slot) {
 }
 void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f spawnPoint)
 {
+	patienceleft = patience - deltaTime;
 	if (position != target)
 	{
 		sf::Vector2f distance = target - position;
@@ -155,10 +156,8 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 
 				state = Deciding;
 				decidetimer -= deltaTime;
-				
-
 			}
-			else if (state == Served)
+			else if (state == Served || state == Angry)
 			{
 				/*position = target;
 				sprite.setPosition(spawnPoint);*/

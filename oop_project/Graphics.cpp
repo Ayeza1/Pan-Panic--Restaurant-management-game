@@ -75,7 +75,8 @@ srand(time(0));
     sf::Music bgMusic;
     bgMusic.openFromFile("assets/music.mp3");
     bgMusic.setLooping(true);   
-    bgMusic.setVolume(40.f);   
+    bgMusic.setVolume(40.f);  
+    bgMusic.play();
     //game end sound effect 
     SoundBuffer endBuffer;
     endBuffer.loadFromFile("assets/gameend.mp3");
@@ -998,7 +999,6 @@ srand(time(0));
                         if (playButton.contains(mousePos))
                         {
                             currentState = GAME;
-                            bgMusic.play();
 
                         }
                     }
@@ -2004,7 +2004,9 @@ srand(time(0));
                         levelUpSound.play();
                     }
                     else {
+                        bgMusic.stop();
                         endSound.play();
+                        sleep(seconds(2.f));
                         window.close();
                     }
                 }
