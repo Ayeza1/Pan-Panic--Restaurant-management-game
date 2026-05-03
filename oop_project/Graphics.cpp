@@ -12,6 +12,7 @@ bool fryerisFull = false;
 int friesbox1state = 0;
 int friesbox2state = 0;
 int friesbox3state = 0;
+bool justFilledDrink = false;
 
 enum BurgerState { Empty, hasBun, hasPatty, hasCheese, hasLettuce, hasTomato, hasCheese_Tomato, hasCheese_Lettuce, hasTomato_lettuce, full };
 
@@ -1289,21 +1290,29 @@ srand(time(0));
                             }
                         }
 
+                       
                         if (drink1.contains(mousePos) && drink1state == 0)
                         {
                             drink1state = 1;
+
+                            justFilledDrink = true;
+
                         }
                         else if (drink2.contains(mousePos) && drink2state == 0) {
                             drink2state = 1;
+
+                            justFilledDrink = true;
                         }
                         else if (drink3.contains(mousePos) && drink3state == 0) {
                             drink3state = 1;
-                        }
 
+                            justFilledDrink = true;
+
+                        }
                         if (targetCustomer != -1) 
                         {
 
-                            if (friesboxSprite.getGlobalBounds().contains(mousePos) && friesbox1state > 0)
+                            if (friesboxSprite.getGlobalBounds().contains(mousePos) && friesbox1state > 0 )
                             {
                                 if (c[targetCustomer].Serve(0, 1, 0)) {
                                 friesbox1state = 0;
@@ -1331,7 +1340,7 @@ srand(time(0));
 
                           
 
-                            else if (drink1.contains(mousePos) && drink1state > 0)
+                            else if (drink1.contains(mousePos) && drink1state > 0 && !justFilledDrink)
                             {
 
                                 if (c[targetCustomer].Serve(0, 0, 1))
@@ -1340,7 +1349,7 @@ srand(time(0));
                                 }
 
                             }
-                            else if (drink2.contains(mousePos) && drink2state > 0)
+                            else if (drink2.contains(mousePos) && drink2state > 0 && !justFilledDrink)
                             {
 
                                 if (c[targetCustomer].Serve(0, 0, 1))
@@ -1349,7 +1358,7 @@ srand(time(0));
                                 }
 
                             }
-                            else if (drink3.contains(mousePos) && drink3state > 0)
+                            else if (drink3.contains(mousePos) && drink3state > 0 && !justFilledDrink)
                             {
 
                                 if (c[targetCustomer].Serve(0, 0, 1))
@@ -1397,10 +1406,13 @@ srand(time(0));
                             }
 
                         }
+                       
+
+
                     }
 
 
-                    
+                    justFilledDrink = false;
                 }
 
                 if (event->is<Event::MouseButtonPressed>()) {
