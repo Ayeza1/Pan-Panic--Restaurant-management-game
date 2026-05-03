@@ -1,4 +1,4 @@
-#include "classes.h"
+﻿#include "classes.h"
 
 int level = 1;
 string names[] = { "Ayeza", "Eeman", "Zainab", "Ayesha", "Aima", "Alizeh", "Saaria", "Ruhaan", "Haseeb", "Ashar", "Iqbal", "Usman" };
@@ -288,15 +288,51 @@ bool Customer::Serve(int burgers, int fries, int drinks)
 	if (state != Waiting || order == nullptr)
 		return false;
 
-	if (order->match(burgers, fries, drinks))
+	int servedSomething = 0;
+
+	MenuItem** items = order->getItems();
+
+	for (int i = 0; i < order->getNumItems(); i++)
 	{
-		state = Served;
-		return true;
+		if (items[i] == nullptr) continue;
+
+		string name = items[i]->getName();
+
+		if (name == "Burger" && burgers > 0)
+		{
+			items[i] = nullptr;
+			burgers--;
+			servedSomething++;
+		}
+		else if (name == "Fries" && fries > 0)
+		{
+			items[i] = nullptr;
+			fries--;
+			servedSomething++;
+		}
+		else if (name == "Cola" && drinks > 0)
+		{
+			items[i] = nullptr;
+			drinks--;
+			servedSomething++;
+		}
 	}
 
-	return false;
-}
+	bool allDone = true;
+	for (int i = 0; i < order->getNumItems(); i++)
+	{
+		if (items[i] != nullptr)
+		{
+			allDone = false;
+			break;
+		}
+	}
 
+	if (allDone)
+		state = Served;
+
+	return servedSomething > 0;
+}
 
 bool Order::Complete() {
 	if (numItems == 0)
