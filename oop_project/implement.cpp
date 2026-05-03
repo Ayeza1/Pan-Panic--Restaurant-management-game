@@ -328,8 +328,10 @@ bool Customer::Serve(int burgers, int fries, int drinks)
 		}
 	}
 
-	if (allDone)
+	if (allDone) {
 		state = Served;
+	}
+	
 
 	return servedSomething > 0;
 }
@@ -586,7 +588,7 @@ void Restaurant::setCustomers(Customer c, int i) { customers[i] = c; }
 void Restaurant::setStations(Station s, int i) { stations[i] = s; }
 void Restaurant::setLevel(int l) { level = l; }
 void Restaurant::setMaxC(int m) { maxC = m; }
-void Restaurant::setCustCount(int c) { custCount = c; }
+void Restaurant::setCustCount() { custCount++; }
 //void Game::setTimeLeft(float t) { timeLeft = t; }
 void ScoreManager::setTotalEarnings(float s) { totalEarnings = s; }
 //void ScoreManager::setCurrentScore(float s) { currentScore = s; }
