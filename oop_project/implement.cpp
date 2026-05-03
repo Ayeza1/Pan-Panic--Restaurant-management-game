@@ -405,7 +405,7 @@ Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 15
 	string burgerIng[] = {"Bun", "Patty","Cheese","Lettuce","Tomato"};
 	string friesIng[] = {"Fries", "Salt"};
 	string colaIng[] = {"Cola", "Ice"};
-	burger.addIngredients(burgerIng, 2);
+	burger.addIngredients(burgerIng, 5);
 	cout << "burger ing added\n";
 	fries.addIngredients(friesIng, 2);
 	cout << "fries ing added\n";

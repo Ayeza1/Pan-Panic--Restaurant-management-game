@@ -23,16 +23,29 @@ int drink3state = 0;
 
 int main()
 {
-srand(time(0));
-    GameState currentState = HOME; 
-   
-   
+    srand(time(0));
+    GameState currentState = HOME;
+
+
 
     FloatRect playButton({ 800.f, 200.f }, { 300.f, 150.f });
-    RectangleShape topBar({ 1900.f, 80.f }); 
-    topBar.setFillColor(Color(50, 50, 50));        
-    topBar.setPosition({ 0.f, 0.f });   
-   
+    RectangleShape topBar({ 1900.f, 80.f });
+    topBar.setFillColor(Color(50, 50, 50));
+    topBar.setPosition({ 0.f, 0.f });
+
+    /*RectangleShape D1({ 60.f, 150.f });
+    D1.setFillColor(Color(200, 200, 0));
+    D1.setPosition({ 1550.f, 620.f });
+
+    RectangleShape D2({ 60.f, 150.f });
+    D2.setFillColor(Color(200, 0, 200));
+    D2.setPosition({ 1615.f, 620.f });
+
+    RectangleShape D3({ 60.f, 150.f });
+    D3.setFillColor(Color(200, 0, 0));
+    D3.setPosition({ 1675.f, 620.f });*/
+
+
     FloatRect drink1({ 1550.f, 620.f }, { 60.f, 150.f });
     FloatRect drink2({ 1615.f, 620.f }, { 60.f, 150.f });
     FloatRect drink3({ 1675.f, 620.f }, { 60.f, 150.f });
@@ -160,7 +173,7 @@ srand(time(0));
         &cus5AngryTexture
     };
 
-  
+
     // Load textures
     if (!stationTexture.loadFromFile("assets/cooking_stationL.png")) {
         cout << "Error loading cooking_stationL.png" << endl;
@@ -394,7 +407,7 @@ srand(time(0));
         cout << "Error loading order.png" << endl;
         return -1;
     }
-    
+
     //Text
 
     Font font;
@@ -402,12 +415,12 @@ srand(time(0));
     {
         cout << "Error loading font\n";
     }
-   
+
     Text levelText(font, "Level: 1", 30);
     levelText.setFillColor(Color::White);
     levelText.setPosition({ 20.f, 20.f });
 
-    Text scoreText(font, "Earning: $0", 30);
+    Text scoreText(font, "Earning: Rs 0", 30);
     scoreText.setFillColor(Color::White);
     scoreText.setPosition({ 1600.f, 20.f });
 
@@ -416,10 +429,10 @@ srand(time(0));
     TOTALCUSTtext.setPosition({ 480.f, 20.f });
 
 
-	Text customersServedText(font, "Customers Served: 0", 30);
-	customersServedText.setFillColor(Color::White);
-	customersServedText.setPosition({ 1100.f, 20.f });
-   
+    Text customersServedText(font, "Customers Served: 0", 30);
+    customersServedText.setFillColor(Color::White);
+    customersServedText.setPosition({ 1100.f, 20.f });
+
 
 
 
@@ -526,19 +539,19 @@ srand(time(0));
 
     // Customers
     Sprite cus1NeutralSprite(cus1NeutralTexture);
-    
+
     //cus2
     Sprite cus2NeutralSprite(cus2NeutralTexture);
-    
+
     //cus3
     Sprite cus3NeutralSprite(cus3NeutralTexture);
-    
+
     //cus4
     Sprite cus4NeutralSprite(cus4NeutralTexture);
-    
+
     //cus5
     Sprite cus5NeutralSprite(cus5NeutralTexture);
-   
+
 
     Sprite* cusSprites[5] = {
         &cus1NeutralSprite,
@@ -911,7 +924,7 @@ srand(time(0));
     try {
         g = new Game();
     }
-    catch(gameException& e){
+    catch (gameException& e) {
         cout << "Failed to initialize game: " << e.display() << " (in " << e.findwhere() << ")" << endl;
         return -1;  // exit safely
     }
@@ -921,7 +934,7 @@ srand(time(0));
     Clock clock;
     Vector2f spawnPoint(-100.f, posY1);
     MenuBook* m = &g->getMenuList();
-    
+
     cout << "menubook created\n";
     Customer* c = g->getRestaurant()->getCustomers();
     cout << "customer created\n";
@@ -942,8 +955,7 @@ srand(time(0));
     {
         spawnInterval = 11;
     }
-    //bool quit = false;
-    //bool quit = false;
+   
     Station* stove = res->getStations(0);
     int served = g->getRestaurant()->getCustCount();
     bool panPattyDone[3] = { false, false, false };
@@ -959,9 +971,9 @@ srand(time(0));
 
 
 
-   
 
-    
+
+
 
     while (window.isOpen())
     {
@@ -1051,14 +1063,7 @@ srand(time(0));
                         if (bun1Sprite.getGlobalBounds().contains(mousePos) ||
                             bun2Sprite.getGlobalBounds().contains(mousePos))
                         {
-                            /*for (int i = 0; i < 4; i++)
-                            {
-                                if (plates[i] == Empty)
-                                {
-                                    plates[i] = hasBun;
-                                    break;
-                                }
-                            }*/
+                            
                             int idx = findFirst(plates, 4, Empty); //using template
                             if (idx != -1)
                                 plates[idx] = hasBun;
@@ -1091,17 +1096,7 @@ srand(time(0));
                             if (*stove->getStates(0) == SlotStates::Done)
                             {
                                 bool placed = false;
-                                /*for (int i = 0; i < 4; i++)
-                                {
-                                    if (plates[i] == hasBun)
-                                    {
-                                        plates[i] = hasPatty;
-                                        placed = true;
-                                        hasPanPatty[0] = false;
-                                        stove->resetSlot(0);
-                                        break;\
-                                    }
-                                }*/
+                                
                                 int idx = findFirst(plates, 4, hasBun);   //using template
                                 if (idx != -1)
                                 {
@@ -1120,17 +1115,7 @@ srand(time(0));
                             if (*stove->getStates(1) == SlotStates::Done)
                             {
                                 bool placed = false;
-                                /*for (int i = 0; i < 4; i++)
-                                {
-                                    if (plates[i] == hasBun)
-                                    {
-                                        plates[i] = hasPatty;
-                                        placed = true;
-                                        hasPanPatty[1] = false;
-                                        stove->resetSlot(1);
-                                        break;
-                                    }
-                                }*/
+                                
                                 int idx = findFirst(plates, 4, hasBun);   //using template
                                 if (idx != -1)
                                 {
@@ -1149,17 +1134,7 @@ srand(time(0));
                             if (*stove->getStates(2) == SlotStates::Done)
                             {
                                 bool placed = false;
-                                /*for (int i = 0; i < 4; i++)
-                                {
-                                    if (plates[i] == hasBun)
-                                    {
-                                        plates[i] = hasPatty;
-                                        placed = true;
-                                        hasPanPatty[2] = false;
-                                        stove->resetSlot(2);
-                                        break;
-                                    }
-                                }*/
+                                
                                 int idx = findFirst(plates, 4, hasBun);  //using template
                                 if (idx != -1)
                                 {
@@ -1175,29 +1150,7 @@ srand(time(0));
                         // CHEESE
                         else if (cheese1Sprite.getGlobalBounds().contains(mousePos) || cheese2Sprite.getGlobalBounds().contains(mousePos))
                         {
-                            /*for (int i = 0; i < 4; i++)
-                            {
-                                if (plates[i] == hasPatty)
-                                {
-                                    plates[i] = hasCheese;
-                                    break;
-                                }
-                                else if (plates[i] == hasLettuce)
-                                {
-                                    plates[i] = hasCheese_Lettuce;
-                                    break;
-                                }
-                                else if (plates[i] == hasTomato)
-                                {
-                                    plates[i] = hasCheese_Tomato;
-                                    break;
-                                }
-                                else if (plates[i] == hasTomato_lettuce)
-                                {
-                                    plates[i] = full;
-                                    break;
-                                }
-                            }*/
+                            
                             int idx = findFirst(plates, 4, hasPatty);  //using template
                             if (idx != -1)
                                 plates[idx] = hasCheese;
@@ -1224,30 +1177,6 @@ srand(time(0));
                         // LETTUCE 
                         else if (lettuceSprite.getGlobalBounds().contains(mousePos))
                         {
-                            /*for (int i = 0; i < 4; i++)
-                            {
-                                if (plates[i] == hasPatty)
-                                {
-                                    plates[i] = hasLettuce;
-                                    break;
-                                }
-                                else if (plates[i] == hasCheese)
-                                {
-                                    plates[i] = hasCheese_Lettuce;
-                                    break;
-                                }
-                                else if (plates[i] == hasTomato)
-                                {
-                                    plates[i] = hasTomato_lettuce;
-                                    break;
-                                }
-                                else if (plates[i] == hasCheese_Tomato)
-                                {
-                                    plates[i] = full;
-                                    break;
-                                }
-
-                            }*/
                             int idx = findFirst(plates, 4, hasPatty);   //using template
                             if (idx != -1)
                                 plates[idx] = hasLettuce;
@@ -1274,7 +1203,7 @@ srand(time(0));
                         // TOMATO click
                         else if (tomatoSprite.getGlobalBounds().contains(mousePos))
                         {
-                            
+
                             int idx = findFirst(plates, 4, hasPatty);   //using template
                             if (idx != -1)
                                 plates[idx] = hasTomato;
@@ -1334,7 +1263,8 @@ srand(time(0));
                             bellSound.play();
 
                         }
-                        if (targetCustomer != -1) 
+
+                        if (targetCustomer != -1)
                         {
 
                             if (friesboxSprite.getGlobalBounds().contains(mousePos) && friesbox1state > 0 )
@@ -1502,7 +1432,7 @@ srand(time(0));
                         }
                     }
                 }
-                
+
 
 
                 if (event->is<Event::MouseButtonPressed>()) {
@@ -1565,10 +1495,10 @@ srand(time(0));
             customersServedText.setString("Customers Served: " + std::to_string(served));
 
             //Score Logic
-            scoreText.setString("Earning: $" + to_string((int)ScoreManager::getInstance().getTotalEarnings()));
+            scoreText.setString("Earning: Rs" + to_string((int)ScoreManager::getInstance().getTotalEarnings()));
 
-			
-          
+
+
 
 
             cout << "In GAME state, spawnTimer = " << spawnTimer << " cCount = " << cCount << endl;
@@ -1577,7 +1507,7 @@ srand(time(0));
             window.draw(topBar);
             window.draw(levelText);
             window.draw(scoreText);
-			window.draw(customersServedText);
+            window.draw(customersServedText);
             window.draw(TOTALCUSTtext);
 
             window.draw(pan1);
@@ -1587,52 +1517,50 @@ srand(time(0));
             //menu book
             window.draw(rect);
             window.draw(menuText);
-
             MenuItem** items = m->getMenu();
             int count = m->getCount();
-            items[0]->setPrice(10);
-            items[1]->setPrice(5);
-            items[2]->setPrice(3);
+            items[0]->setPrice(100);
+            items[1]->setPrice(150);
+            items[2]->setPrice(150);
 
 
+         
 
+            
 
+            float startX = 1720.f;
+            float currentY = 160.f;   
 
             for (int i = 0; i < count; i++)
             {
-                MenuItem** items = m->getMenu();
-                int count = m->getCount();
+                MenuItem* item = items[i];
 
-                float startX = 1720.f;
-                float startY = 160.f;
-                float spacing = 90.f;
+                
+                string ingText = "";
+                string* ing = item->getIngredients();
+                int ingCount = item->getIngCount();
 
-                for (int i = 0; i < count; i++)
+                for (int j = 0; j < ingCount; j++)
                 {
-                    MenuItem* item = items[i];
-
-                    string ingText = "";
-                    string* ing = item->getIngredients();
-                    int ingCount = item->getIngCount();
-
-                    for (int j = 0; j < ingCount; j++) {
-                        ingText += ing[j];
-                        if (j < ingCount - 1)
-                            ingText += ", ";
-                    }
-
-                    string fullText =
-                        item->getName() +
-                        " - $" + to_string((int)item->getPrice()) + "\n" + ingText;
-
-                    sf::Text text(font, "", 24);   // ensure font is valid
-                    text.setFillColor(sf::Color::Black);
-                    text.setString(fullText);
-
-                    text.setPosition({ startX, startY + i * spacing });
-
-                    window.draw(text);
+                    ingText += "- " + ing[j];
+                    if (j < ingCount - 1)
+                        ingText += "\n";
                 }
+
+                string fullText =
+                    item->getName() +
+                    " - Rs " + to_string((int)item->getPrice()) +
+                    "\n" + ingText;
+
+                sf::Text text(font, fullText, 22);
+                text.setFillColor(sf::Color::Black);
+                text.setPosition({ startX, currentY });
+
+                window.draw(text);
+
+               
+                float height = text.getGlobalBounds().size.y;
+                currentY += height + 20.f;  
             }
 
 
@@ -1939,13 +1867,14 @@ srand(time(0));
                         wrongSound.play();
                         c[i].setTarget({ 2200.f, posY[i] });
                     }
-                    float earn = ScoreManager::getInstance().findBurgerEarning(
-                        c[i].getPatienceLeft(), c[i].getPatience(),
-                        250.f, g->getBurger().getIngCount()
-                    );
-                    ScoreManager::getInstance().addEarnings(earn);
+                        float earn = ScoreManager::getInstance().findBurgerEarning(
+                            c[i].getPatienceLeft(), c[i].getPatience(),
+                            250.f, g->getBurger().getIngCount()
+                        );
+                        ScoreManager::getInstance().addEarnings(earn);
+                    }
                 }
-                
+
 
 
                 if (c[i].getState() == Walking || c[i].getState() == Served || c[i].getState() == Angry)
@@ -2011,9 +1940,7 @@ srand(time(0));
                     }
                 }
             }
-            /*window.draw(D1);
-            window.draw(D2);
-            window.draw(D3);*/
+            
             stove->update(deltaTime);
 
             for (int slot = 0; slot < 3; slot++)
@@ -2047,4 +1974,3 @@ srand(time(0));
 }
 
 
-//cout <<res.getcuscount() << endl;  for customer count testing   int getCustCount();
