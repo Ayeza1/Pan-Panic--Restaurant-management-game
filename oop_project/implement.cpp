@@ -400,7 +400,7 @@ void Station::startCooking(MenuItem* item)
 	itemtomake[slot] = item;
 }
 
-Game::Game():menulist(3), burger("Burger", 250, 10, false, 1), fries("Fries", 150, 5, false, 2), cola("Cola", 100, 5, false, 3) {
+Game::Game():menulist(3), burger("Burger", 250, 5, false, 1), fries("Fries", 150, 5, false, 2), cola("Cola", 100, 5, false, 3) {
 	cout << "gamme constructor called\n";
 	string burgerIng[] = {"Bun", "Patty","Cheese","Lettuce","Tomato"};
 	string friesIng[] = {"Fries", "Salt"};
