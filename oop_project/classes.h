@@ -1,12 +1,13 @@
 #pragma once
 #include<iostream>
+#include <exception>
 #include <SFML/Graphics.hpp>
 using namespace std;
 
 extern int level; //global
 enum SlotStates { Idle, Occupied, Done,Burned };
 enum CustomerState { Inactive, Walking,Deciding,Angry, Waiting, Served, Left};
-class gameException {
+class gameException:public exception {
 	string dispmsg;
 	string source;
 public:

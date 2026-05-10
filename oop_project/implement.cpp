@@ -219,7 +219,7 @@ void Restaurant::addCustomer(MenuBook& m, sf::Vector2f target, sf::Vector2f spaw
 			}
 			catch (gameException& e) {
 				cout << "Order generation failed: " << e.display() << endl;
-				customers[i].setState(Inactive); // roll back the customer
+				customers[i].setState(Inactive); //send the customer back
 			}	
 			break;
 		}
