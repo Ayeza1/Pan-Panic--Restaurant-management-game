@@ -94,18 +94,12 @@ void Food::addIngredients(string arr[], int n)
 	NoOfIng = n;
 	MenuItem::addIngredients(arr, n);
 
-	/*for (int i = 0; i < n; i++)
-	{
-		ingredients[i] = arr[i];
-	}*/
+	
 }
 void Drinks::addIngredients(string arr[], int n = 2)
 {
 	MenuItem::addIngredients(arr, n);
-	/*for (int i = 0; i < n; i++)
-	{
-		ingredients[i] = arr[i];
-	}*/
+	
 }
 string MenuItem::getName()
 {
@@ -152,15 +146,14 @@ void Customer::updatePosition(float deltaTime, sf::Sprite& sprite, sf::Vector2f 
 			{
 				position = target;
 				sprite.setPosition(position);
-				//state = Waiting;
+				
 
 				state = Deciding;
 				decidetimer -= deltaTime;
 			}
 			else if (state == Served || state == Angry)
 			{
-				/*position = target;
-				sprite.setPosition(spawnPoint);*/
+				
 				state = Left;
 
 			}
@@ -352,36 +345,7 @@ void Game::nextLevel() //function to move to next level, tentative
 		delete restaurant;
 		restaurant = new Restaurant();
 	}
-	/*else
-	{
-		level++;
-	}*/
 }
-//bool Customer::orderComplete(int burgers, int fries, int drinks)
-//{
-//	if (state != Waiting || order == nullptr)
-//		return false;
-//
-//	if (order->match(burgers, fries, drinks))
-//	{
-//		state = Served;
-//		return true;
-//	}
-//
-//	return false;
-//}
-
-
-
-//Station* Restaurant::getStation(MenuItem item)
-//{
-//	for (int i = 0; i < 4; i++)
-//	{
-//		if (stations[i].getId() == item.getStationId())
-//			return &stations[i];
-//	}
-//	return nullptr;
-//}
 int Station::freeSlot()
 {
 	return findFirst(states, slots, SlotStates::Idle); //using template

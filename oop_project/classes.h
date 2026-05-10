@@ -155,8 +155,7 @@ public:
 	~Customer();
 	void updatePosition(float timer, sf::Sprite& sprites, sf::Vector2f spawnPoint);
 	void update(float time);
-	//void patienceDisplay();
-	//bool orderComplete(int burgers, int fries, int drinks);
+	
 	bool Serve(int burgers, int fries, int drinks);
 	string getName();
 	float getPatience();
@@ -205,27 +204,23 @@ class Game {
 	Food fries;
 	Drinks cola;
 
-	//float timeLeft;
+
 public:
 	Game();
-	//void run();
-	//void arrival();
-	//void orderComplete();
+	
 	void nextLevel();
 	Restaurant* getRestaurant();
 	MenuBook& getMenuList();
 	Food& getBurger();
 	Food& getFries();
 	Drinks& getCola();
-	//float getTimeLeft();
-	//void setTimeLeft(float t);
+	
 	
 };
 
 class ScoreManager {
 
 	float totalEarnings;
-	//int currentEarning;
 public:
 	ScoreManager() { totalEarnings = 0; }
 	ScoreManager(const ScoreManager&) = delete;
@@ -240,9 +235,7 @@ public:
 	float findDrinkEarning(float patienceRem, float maxPatience,float minPrice, bool hasIce);
 	void addEarnings(float earn);
 	float getTotalEarnings();
-	//int getCurrentEarning();
 	void setTotalEarnings(float s);
-	//void setCurrentScore(float s);
  };
 
 template <typename T>
