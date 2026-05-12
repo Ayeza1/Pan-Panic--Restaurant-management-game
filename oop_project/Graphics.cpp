@@ -1512,11 +1512,6 @@ while (window.isOpen())
         items[1]->setPrice(150);
         items[2]->setPrice(150);
 
-
-
-
-
-
         float startX = 1720.f;
         float currentY = 160.f;
 
